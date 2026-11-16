@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#234d46">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SS5117隨身卡">
+<title>SS5117｜隨身溫習卡</title>
+<style>
+:root{--bg:#f3f5f2;--paper:#fff;--ink:#20352f;--muted:#64736c;--brand:#234d46;--line:#dae3dc;--soft:#eaf1eb;--gold:#996300;--red:#a53442}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Microsoft JhengHei",sans-serif;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit}
+button,select{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 12px}
+button{cursor:pointer;touch-action:manipulation;min-height:46px}
+button:disabled{opacity:.45;cursor:default}
+button.active,button.primary{background:var(--brand);color:white;border-color:var(--brand)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #d49b35;outline-offset:3px}
+a{color:var(--brand)}
+header{background:var(--brand);color:#fff;padding:20px 17px 15px}
+header>div,main{max-width:720px;margin:auto}
+h1{font-size:1.35rem;margin:0}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+main{padding:14px 14px 110px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.toolbar>*{flex:1}
+.toolbar select{min-width:135px;width:100%}
+.muted{font-size:.88rem;color:var(--muted)}
+.small{font-size:.8rem}
+.hidden{display:none!important}
+.pill{display:inline-block;background:var(--soft);padding:3px 9px;border-radius:20px;font-size:.79rem;margin:0 5px 5px 0}
+.pill.priority{background:#fff1d2;color:#7b5200}
+.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#star{flex-shrink:0;font-size:1.2rem;padding:5px 13px}
+#stem{font-size:1.2rem;line-height:1.65;margin:18px 0 21px;font-weight:650}
+.card{padding:20px;min-height:310px}
+.answer{border-top:1px dashed var(--line);margin-top:18px;padding-top:17px}
+.answer-title{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.answer-en{font-size:1.08rem;font-weight:650;margin:6px 0 17px}
+.explanation{background:var(--soft);border-radius:12px;padding:14px;margin-top:8px}
+.explanation p{margin:5px 0}
+.wide{width:100%}
+.choices{display:grid;gap:9px}
+.choice{text-align:left;line-height:1.5;display:flex;gap:10px;padding:13px}
+.choice strong{flex-shrink:0}
+.choice.correct{background:#e4f5e8;border-color:#68a67b;color:#164c2b;opacity:1}
+.choice.wrong{background:#ffedf0;border-color:#cb7a86;color:#802b38;opacity:1}
+.status{font-weight:650;margin:10px 0}
+.rating{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
+.rating button{font-size:.9rem;padding:9px 5px}
+.progress{height:7px;background:#e1e8e1;border-radius:8px;overflow:hidden;margin:9px 0}
+.progress>div{height:100%;background:#4b8a71;transition:width .2s}
+.counts{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#f3f5f2f5;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.bottom>div{max-width:692px;display:flex;gap:8px;margin:auto}
+.bottom button{flex:1;font-weight:650}
+.notice{background:#fff6df;padding:12px;border-radius:10px;font-size:.87rem}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:.88rem}
+#empty{text-align:center;padding:35px 15px}
+#position{font-variant-numeric:tabular-nums}
+.source-note{font-size:.79rem;color:var(--muted);margin-top:14px}
+body.large #stem{font-size:1.45rem}
+body.large .answer-en,body.large .explanation,body.large .choice{font-size:1.15rem}
+@media(min-width:650px){main{padding-top:20px}.card{padding:28px}#stem{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>SS5117｜隨身溫習卡</h1><p>English questions · 中文解說 · 一次一個重點</p></div></header>
+<main>
+<section class="panel">
+<div class="topline"><strong>我的隨身溫習</strong><span id="position" class="muted">載入中…</span></div>
+<div class="toolbar">
+<select id="unit" aria-label="選擇課題"><option value="all">全部課題</option></select>
+<select id="scope" aria-label="篩選範圍">
+<option value="all">全部概念</option>
+<option value="priority">老師重點：L6／L7／補充</option>
+<option value="star">我的收藏</option>
+<option value="notmastered">尚未掌握</option>
+<option value="review">需要重溫</option>
+<option value="new">未標記</option>
+<option value="mastered">已掌握</option>
+</select>
+</div>
+<div class="toolbar">
+<button id="flashMode" class="active">溫習卡</button><button id="mcMode">MC練習</button>
+<button id="fontBtn" aria-pressed="false">大字模式</button>
+</div>
+<div class="toolbar"><button id="conceptBtn" class="active">Concept 概念題</button><button id="caseBtn">Application 情境題</button></div>
+<div class="progress" aria-hidden="true"><div id="bar" style="width:0%"></div></div>
+<div id="counts" class="counts"></div>
+</section>
+<section id="loading" class="panel">
+正在讀取現有網站題庫……
+<p class="muted">第一次使用需要網絡，並須把street.html與index.html放在同一個資料夾。</p>
+</section>
+<section id="empty" class="panel hidden">
+<h2>目前沒有符合條件的卡片</h2>
+<p class="muted">可以改選其他課題或篩選範圍。</p>
+<button id="showAll">顯示全部</button>
+</section>
+<article id="card" class="panel card hidden" aria-label="Revision card">
+<div class="topline"><div><span id="unitLabel" class="pill"></span><span id="priorityLabel" class="pill priority hidden">老師重點</span><span id="levelLabel" class="pill"></span></div><button id="star" aria-label="收藏此概念" aria-pressed="false">☆</button></div>
+<div id="stem" lang="en"></div>
+<div id="choices" class="choices hidden"></div>
+<button id="reveal" class="primary wide">顯示答案＋中文解說</button>
+<div id="answer" class="answer hidden" aria-live="polite">
+<div id="mcStatus" class="status hidden"></div>
+<div class="answer-title">CORRECT ANSWER</div>
+<div id="answerEn" class="answer-en" lang="en"></div>
+<div class="explanation"><strong>中文解說</strong><p id="explanation"></p></div>
+<p class="muted small">自評只表示你的熟悉程度，不代表官方能力認證。</p>
+<div class="rating">
+<strong class="muted">這個概念，我現在……</strong>
+<div class="toolbar">
+<button data-level="new">未熟悉</button><button data-level="review">需要重溫</button><button data-level="mastered">已掌握 ✓</button>
+</div>
+<button id="rateNext" class="wide">保留標記，下一張 →</button>
+</div>
+</div>
+<p id="sourceNote" class="source-note"></p>
+</article>
+<section class="panel">
+<details><summary>建議的街上溫習方法</summary>
+<p><strong>等車時：</strong>選「老師重點」→「溫習卡」，先在心中回答英文問題，再揭示答案及中文解說。</p>
+<p><strong>乘車時：</strong>切換「MC練習」，每次完成幾題；不熟悉的概念加上收藏，或標記「需要重溫」。</p>
+<p><strong>考前：</strong>選「尚未掌握」或「需要重溫」，再切換情境題，檢查是否懂得應用。</p>
+<p><strong>安全提醒：</strong>請停下來或坐好才使用，不要一邊過馬路、駕駛或操作機械一邊溫習。</p>
+</details>
+<details><summary>題庫、離線限制及學習紀錄</summary>
+<p>本頁只讀取同資料夾index.html的題庫文字，不執行該頁程式，也不修改原有測驗網站。每單元最多取25組核心概念，共200張概念卡；概念題與情境題共用收藏及熟悉度標記。</p>
+<p>依據現有題庫，不是新增加的官方試題。部分講義文字不完整，延伸內容及PCS／CSWE版本限制與原網站相同。老師重點按使用者轉述標示，並非出題保證。</p>
+<p>成功讀取後，題庫會嘗試暫存在本瀏覽器。若之後讀取網絡失敗，而本頁仍能開啟，會嘗試使用暫存；這不是完整離線安裝，不能保證沒有網絡時仍可重新打開網頁。建議有網絡時先開啟，並保留分頁。</p>
+<p>收藏、自評及目前卡片保存在這部裝置的瀏覽器，不會傳送到伺服器，也不會自動與其他裝置或原測驗網站同步。清除瀏覽資料、私密模式或瀏覽器限制可能使紀錄消失。</p>
+<p>可用瀏覽器的「加入主畫面」建立捷徑；捷徑不等於已安裝可保證離線的應用程式。</p>
+<div class="toolbar"><button id="refreshBank">重新讀取題庫</button><button id="exportBtn">匯出紀錄</button></div>
+<div class="toolbar"><button id="resetBtn">清除本頁學習紀錄</button><a href="./index.html">返回原本測驗網站</a></div>
+</details>
+<p id="loadStatus" class="muted small"></p>
+<p id="storageStatus" class="notice hidden">瀏覽器不允許儲存，目前紀錄只會保留在這次開啟期間。</p>
+</section>
+</main>
+<nav class="bottom" aria-label="卡片導覽"><div><button id="prev">← 上一張</button><button id="random">隨機排序 ⇄</button><button id="next" class="primary">下一張 →</button></div></nav>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STATE_KEY="ss5117-street-state-v1";
+const BANK_KEY="ss5117-street-bank-v1";
+const priorities=new Set(["l6","l7","focus"]);
+const levels={new:"未熟悉",review:"需要重溫",mastered:"已掌握"};
+let storageOK=true;
+function readJSON(key,fallback){
+  try{const value=localStorage.getItem(key);return value?JSON.parse(value):fallback}catch(e){return fallback}
+}
+let state=readJSON(STATE_KEY,{});
+if(!state||typeof state!=="object"||Array.isArray(state))state={};
+if(!state.marks||typeof state.marks!=="object"||Array.isArray(state.marks))state.marks={};
+state.unit=typeof state.unit==="string"?state.unit:"all";
+state.scope=typeof state.scope==="string"?state.scope:"all";
+state.mode=state.mode==="mc"?"mc":"flash";
+state.type=state.type==="case"?"case":"concept";
+let units=[],cards=[],queue=[],position=0,revealed=false,selected=null,currentOptions=[];
+function persist(){
+  try{localStorage.setItem(STATE_KEY,JSON.stringify(state))}
+  catch(e){storageOK=false}
+  $("storageStatus").classList.toggle("hidden",storageOK);
+}
+function mark(id){
+  const m=state.marks[id];
+  return m&&typeof m==="object"?m:{level:"new",star:false};
+}
+function updateMark(id,patch){
+  state.marks[id]={...mark(id),...patch};
+  persist();
+}
+function current(){return queue[position]||null}
+function shuffle(a){
+  const copy=a.slice();
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function eligible(c){
+  const m=mark(c.id);
+  if(state.unit!=="all"&&c.unit!==state.unit)return false;
+  switch(state.scope){
+    case "priority":return priorities.has(c.unit);
+    case "star":return !!m.star;
+    case "notmastered":return m.level!=="mastered";
+    case "review":return m.level==="review";
+    case "new":return !m.level||m.level==="new";
+    case "mastered":return m.level==="mastered";
+    default:return true;
+  }
+}
+function rebuild(remember=false){
+  const wanted=remember?state.current:null;
+  queue=cards.filter(eligible);
+  position=wanted?Math.max(0,queue.findIndex(c=>c.id===wanted)):0;
+  render();
+}
+function renderCounts(){
+  const pool=cards.filter(c=>state.unit==="all"||c.unit===state.unit);
+  const mastered=pool.filter(c=>mark(c.id).level==="mastered").length;
+  const review=pool.filter(c=>mark(c.id).level==="review").length;
+  const stars=pool.filter(c=>mark(c.id).star).length;
+  $("counts").textContent=`範圍內 ${pool.length}個概念 · 已掌握 ${mastered} · 待重溫 ${review} · 收藏 ${stars}`;
+  $("bar").style.width=(pool.length?mastered/pool.length*100:0)+"%";
+}
+function updateLabels(){
+  const c=current();if(!c)return;
+  const m=mark(c.id);
+  $("star").textContent=m.star?"★":"☆";
+  $("star").setAttribute("aria-pressed",String(!!m.star));
+  $("star").setAttribute("aria-label",m.star?"取消收藏此概念":"收藏此概念");
+  $("levelLabel").textContent=levels[m.level]||levels.new;
+  document.querySelectorAll("[data-level]").forEach(b=>b.classList.toggle("active",b.dataset.level===(m.level||"new")));
+  renderCounts();
+}
+function render(){
+  revealed=false;selected=null;
+  $("loading").classList.add("hidden");
+  const c=current();
+  $("card").classList.toggle("hidden",!c);
+  $("empty").classList.toggle("hidden",!!c);
+  $("prev").disabled=!c||position===0;
+  $("next").disabled=!c||position>=queue.length-1;
+  $("random").disabled=queue.length<2;
+  $("position").textContent=c?`${position+1} / ${queue.length}`:"0 / 0";
+  $("flashMode").classList.toggle("active",state.mode==="flash");
+  $("mcMode").classList.toggle("active",state.mode==="mc");
+  $("conceptBtn").classList.toggle("active",state.type==="concept");
+  $("caseBtn").classList.toggle("active",state.type==="case");
+  document.body.classList.toggle("large",!!state.large);
+  $("fontBtn").classList.toggle("active",!!state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(!!state.large));
+  renderCounts();
+  if(!c)return;
+  state.current=c.id;persist();
+  $("unitLabel").textContent=c.title;
+  $("priorityLabel").classList.toggle("hidden",!priorities.has(c.unit));
+  $("stem").textContent=state.type==="case"?c.case:c.concept;
+  $("sourceNote").textContent=c.note;
+  $("answer").classList.add("hidden");
+  $("mcStatus").classList.add("hidden");
+  $("answerEn").textContent=c.correct;
+  $("explanation").textContent=c.explanation;
+  $("reveal").classList.toggle("hidden",state.mode==="mc");
+  $("choices").classList.toggle("hidden",state.mode!=="mc");
+  $("choices").replaceChildren();
+  if(state.mode==="mc"){
+    currentOptions=shuffle([{text:c.correct,correct:true},...c.distractors.map(text=>({text,correct:false}))]);
+    currentOptions.forEach((o,i)=>{
+      const b=document.createElement("button");
+      b.className="choice";b.lang="en";b.dataset.index=i;
+      const label=document.createElement("strong");label.textContent="ABCD"[i]+".";
+      const text=document.createElement("span");text.textContent=o.text;
+      b.append(label,text);b.addEventListener("click",()=>choose(i));
+      $("choices").appendChild(b);
+    });
+  }
+  updateLabels();
+}
+function reveal(){
+  if(!current())return;
+  revealed=true;
+  $("answer").classList.remove("hidden");
+  $("reveal").classList.add("hidden");
+  updateLabels();
+}
+function choose(i){
+  if(selected!==null)return;
+  selected=i;
+  const good=currentOptions[i].correct;
+  [...$("choices").children].forEach((b,j)=>{
+    b.disabled=true;
+    if(currentOptions[j].correct)b.classList.add("correct");
+    else if(j===i)b.classList.add("wrong");
+  });
+  $("mcStatus").textContent=good?"✓ 答對了":"這次未答對，看看以下解說";
+  $("mcStatus").style.color=good?"#176743":"#a53442";
+  $("mcStatus").classList.remove("hidden");
+  reveal();
+}
+function move(step){
+  if(!queue.length)return;
+  const next=position+step;
+  if(next<0||next>=queue.length)return;
+  position=next;render();
+  $("card").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function nextAfterRating(){
+  const c=current();if(!c)return;
+  const original=queue.slice(),oldPosition=position;
+  const nextID=original.slice(oldPosition+1).find(eligible)?.id;
+  const previousID=original.slice(0,oldPosition).reverse().find(eligible)?.id;
+  queue=original.filter(eligible);
+  if(!queue.length){position=0;render();return}
+  if(nextID)position=queue.findIndex(x=>x.id===nextID);
+  else if(!eligible(c))position=previousID?queue.findIndex(x=>x.id===previousID):0;
+  else position=Math.min(queue.length-1,queue.findIndex(x=>x.id===c.id)+1);
+  render();
+  if(current())$("card").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function parseBank(html){
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const script=[...doc.querySelectorAll("script")].map(x=>x.textContent||"").find(t=>/const\s+units\s*=\s*\[/.test(t));
+  if(!script)throw new Error("找不到原網站的units題庫。請確認index.html仍為現有英文MC版本。");
+  const start=script.search(/const\s+units\s*=\s*\[/);
+  const end=script.indexOf("function hash",start);
+  const source=script.slice(start,end>=0?end:undefined);
+  const output=[];let active=null;
+  const header=/^\s*\{\s*id:\s*"([^"]+)"\s*,\s*title:\s*"([^"]+)"\s*,\s*date:\s*"([^"]+)"\s*,\s*note:\s*"([^"]*)"\s*,\s*rows:\s*\[/;
+  for(const line of source.split(/\r?\n/)){
+    const h=line.match(header);
+    if(h){active={id:h[1],title:h[2],date:h[3],note:h[4],rows:[]};output.push(active);continue}
+    if(!active)continue;
+    const trimmed=line.trim().replace(/,\s*$/,"");
+    if(!trimmed.startsWith('["'))continue;
+    let row;
+    try{row=JSON.parse(trimmed)}catch(e){throw new Error("題庫某一行無法讀取，請先確認原網站題庫沒有被修改為其他格式。")}
+    if(!Array.isArray(row)||row.length!==7||row.some(x=>typeof x!=="string"))throw new Error("題庫格式不符：每組應有七個文字欄位。");
+    active.rows.push(row);
+  }
+  if(output.length!==8||output.some(u=>u.rows.length<25))throw new Error("題庫不完整：未能讀到8個單元及每單元至少25組概念。");
+  output.forEach(u=>u.rows=u.rows.slice(0,25));
+  return output;
+}
+function validateCache(value){
+  return value&&Array.isArray(value.units)&&value.units.length===8&&value.units.every(u=>
+    u&&typeof u.id==="string"&&typeof u.title==="string"&&Array.isArray(u.rows)&&u.rows.length===25&&
+    u.rows.every(r=>Array.isArray(r)&&r.length===7&&r.every(x=>typeof x==="string")));
+}
+function install(data){
+  units=data;
+  cards=units.flatMap(u=>u.rows.map((r,i)=>({
+    id:u.id+"-"+String(i+1).padStart(2,"0"),unit:u.id,title:u.title,note:u.note||"",
+    concept:r[0],case:r[1],correct:r[2],distractors:r.slice(3,6),explanation:r[6]
+  })));
+  $("unit").replaceChildren();
+  const all=document.createElement("option");all.value="all";all.textContent="全部課題";$("unit").appendChild(all);
+  units.forEach(u=>{const o=document.createElement("option");o.value=u.id;o.textContent=u.title;$("unit").appendChild(o)});
+  if(state.unit!=="all"&&!units.some(u=>u.id===state.unit))state.unit="all";
+  if(![...$("scope").options].some(o=>o.value===state.scope))state.scope="all";
+  $("unit").value=state.unit;$("scope").value=state.scope;
+  rebuild(true);
+}
+let loading=false;
+async function loadBank(force=false){
+  if(loading)return;
+  loading=true;$("refreshBank").disabled=true;
+  $("loadStatus").textContent="正在核對原網站題庫……";
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{
+    const url=new URL("./index.html",location.href);
+    if(force)url.searchParams.set("revision",Date.now().toString());
+    const response=await fetch(url,{cache:"no-store",signal:controller.signal});
+    if(!response.ok)throw new Error("HTTP "+response.status);
+    const parsed=parseBank(await response.text());
+    install(parsed);
+    const cache={savedAt:new Date().toISOString(),units:parsed};
+    try{localStorage.setItem(BANK_KEY,JSON.stringify(cache))}catch(e){storageOK=false}
+    $("loadStatus").textContent="已讀取原網站：200個核心概念／400個英文題幹。";
+  }catch(error){
+    const cached=readJSON(BANK_KEY,null);
+    if(validateCache(cached)){
+      install(cached.units);
+      $("loadStatus").textContent="暫時無法更新，正使用本機暫存題庫。暫存日期："+(cached.savedAt?new Date(cached.savedAt).toLocaleString():"不詳")+"。";
+    }else{
+      $("loading").classList.remove("hidden");
+      $("loading").replaceChildren();
+      const title=document.createElement("strong");title.textContent="暫時無法讀取題庫";
+      const p=document.createElement("p");p.className="muted";p.textContent="請確認本檔名為street.html，與index.html放在同一repository及資料夾，並透過GitHub Pages網址開啟。";
+      const msg=document.createElement("p");msg.className="muted small";msg.textContent="診斷："+error.message;
+      $("loading").append(title,p,msg);
+      $("loadStatus").textContent="連線恢復後可按「重新讀取題庫」。";
+    }
+  }finally{
+    clearTimeout(timeout);loading=false;$("refreshBank").disabled=false;
+    $("storageStatus").classList.toggle("hidden",storageOK);
+  }
+}
+$("unit").addEventListener("change",e=>{state.unit=e.target.value;persist();rebuild()});
+$("scope").addEventListener("change",e=>{state.scope=e.target.value;persist();rebuild()});
+$("flashMode").onclick=()=>{state.mode="flash";persist();render()};
+$("mcMode").onclick=()=>{state.mode="mc";persist();render()};
+$("conceptBtn").onclick=()=>{state.type="concept";persist();render()};
+$("caseBtn").onclick=()=>{state.type="case";persist();render()};
+$("fontBtn").onclick=()=>{
+  state.large=!state.large;persist();
+  document.body.classList.toggle("large",!!state.large);
+  $("fontBtn").classList.toggle("active",!!state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(!!state.large));
+};
+$("star").onclick=()=>{const c=current();if(c){updateMark(c.id,{star:!mark(c.id).star});updateLabels()}};
+$("reveal").onclick=reveal;
+document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{
+  const c=current();if(!c||!revealed)return;
+  updateMark(c.id,{level:b.dataset.level});updateLabels();
+});
+$("rateNext").onclick=nextAfterRating;
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("random").onclick=()=>{queue=shuffle(queue);position=0;render()};
+$("showAll").onclick=()=>{state.unit="all";state.scope="all";$("unit").value="all";$("scope").value="all";persist();rebuild()};
+$("refreshBank").onclick=()=>loadBank(true);
+$("resetBtn").onclick=()=>{
+  if(!confirm("只清除隨身溫習卡的收藏及熟悉度？原測驗網站紀錄不會被刪除。"))return;
+  state.marks={};persist();rebuild();
+};
+$("exportBtn").onclick=()=>{
+  const record={version:1,exportedAt:new Date().toISOString(),note:"本檔供備份及查閱；此版本沒有匯入及跨裝置同步功能。",state};
+  const blob=new Blob([JSON.stringify(record,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="ss5117-street-record.json";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+};
+document.addEventListener("keydown",e=>{
+  if(["SELECT","INPUT","TEXTAREA","BUTTON"].includes(document.activeElement?.tagName))return;
+  if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+  if(e.code==="Space"&&state.mode==="flash"&&!revealed){e.preventDefault();reveal()}
+});
+loadBank();
+</script>
+</body>
+</html>
