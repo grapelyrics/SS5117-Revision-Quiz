@@ -3,272 +3,473 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SS5117｜MC溫習與總結試卷</title>
+<title>SS5117 English MC｜中文解析</title>
 <style>
-:root{--bg:#f2f5fa;--card:#fff;--ink:#192638;--muted:#596779;--brand:#3157a4;--line:#dce3ee;--good:#14663e;--bad:#a52d35}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
-header{background:#203b70;color:white;padding:24px 20px}header>div,main{max-width:1100px;margin:auto}h1{font-size:1.65rem;margin:0 0 8px}h2{font-size:1.3rem}p{margin:8px 0}main{padding:18px}
-.panel,.question{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
-.muted,.meta{color:var(--muted);font-size:.9rem}.notice{background:#fff7dc;border-left:4px solid #d79c1d;padding:14px;margin:14px 0}.tabs,.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button,select,input{font:inherit}button{background:white;border:1px solid #aebbd1;border-radius:8px;padding:8px 13px;color:var(--ink);cursor:pointer}button:hover{background:#eaf0fa}button.active,.primary{background:var(--brand);color:white;border-color:var(--brand)}button:disabled{opacity:.6;cursor:default}
-.option{display:flex;gap:10px;align-items:flex-start;padding:11px;margin:8px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}.option:hover{background:#f5f8fc}.option input{margin-top:7px;flex-shrink:0}.option.correct{background:#e9f6ee;border-color:#4a9b68}.option.wrong{background:#fff0f0;border-color:#c96b6b}
-.feedback{padding:12px;background:#f1f5fb;border-radius:8px;margin-top:12px}.feedback.good{border-left:4px solid var(--good)}.feedback.bad{border-left:4px solid var(--bad)}
-.hidden{display:none!important}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats span{background:#edf2fa;padding:8px 12px;border-radius:7px}.pill{display:inline-block;border-radius:12px;background:#edf2fa;font-size:.8rem;padding:2px 8px;margin-right:5px}a{color:#214e9d}details{margin:10px 0}summary{cursor:pointer;font-weight:600}
-#result{border-left:4px solid var(--brand)}.empty{padding:25px;text-align:center}.timer{font-variant-numeric:tabular-nums;font-weight:bold}
-@media(max-width:600px){main{padding:10px}.panel,.question{padding:15px}h1{font-size:1.35rem}button{font-size:.9rem;padding:8px 10px}.tabs button{flex:1 1 44%}}
-@media print{header{background:white;color:black;padding:0}main{max-width:none;padding:0}.no-print,.tabs,.toolbar,#intro,#dashboard,#result{display:none!important}.question{break-inside:avoid;border-radius:0;padding:12px;margin-bottom:8px}.option{padding:4px;border:0;margin:3px 0}.option.correct,.option.wrong{background:white;border:0}.feedback{background:white}body{background:white;font-size:12pt}.meta{font-size:9pt}}
+:root{--bg:#f3f5fa;--paper:#fff;--text:#1d2b40;--muted:#59687b;--blue:#3154a0;--line:#dce3ee;--green:#176743;--red:#a52d39}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"Microsoft JhengHei",sans-serif}
+header{background:#223c72;color:#fff;padding:25px 18px}header>div,main{max-width:1100px;margin:auto}h1{font-size:1.65rem;margin:0}h2{font-size:1.25rem;margin:4px 0 10px}h3{font-size:1.08rem;margin:6px 0 14px}p{margin:8px 0}main{padding:18px}
+.panel,.question{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:21px;margin-bottom:16px}.muted,.meta{font-size:.9rem;color:var(--muted)}
+.notice{background:#fff7dd;border-left:4px solid #d7a32d;padding:13px;margin:12px 0}.tabs,.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{font:inherit}button,select{border:1px solid #b2bfd4;border-radius:8px;background:white;color:var(--text);padding:8px 12px}button{cursor:pointer}button:hover{background:#edf2fb}button.active,button.primary{background:var(--blue);border-color:var(--blue);color:#fff}button:disabled{opacity:.55;cursor:default}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:8px;padding:11px;margin:9px 0;cursor:pointer}.option:hover{background:#f6f8fd}.option input{margin:7px 0 0;flex-shrink:0}.option.correct{background:#eaf7ef;border-color:#4e9e71}.option.wrong{background:#fff0f0;border-color:#cb7780}
+.feedback{background:#f0f4fb;border-left:4px solid var(--blue);border-radius:6px;padding:13px;margin-top:12px}.feedback.good{border-color:var(--green)}.feedback.bad{border-color:var(--red)}
+.hidden{display:none!important}.stats{display:flex;gap:8px;flex-wrap:wrap}.stats span,.pill{background:#edf2fa;padding:6px 10px;border-radius:7px}.pill{font-size:.8rem;padding:2px 7px;display:inline-block;margin:0 5px 5px 0}
+a{color:#244f9a}summary{cursor:pointer;font-weight:600}details{margin:12px 0}.empty{text-align:center;padding:30px}.timer{font-variant-numeric:tabular-nums;font-weight:700}
+#result{border-left:4px solid var(--blue)}.jump{position:fixed;bottom:15px;right:15px;box-shadow:0 2px 10px #0002}
+@media(max-width:600px){main{padding:10px}.panel,.question{padding:15px}h1{font-size:1.32rem}.tabs button{flex:1 1 44%;font-size:.88rem}button,select{font-size:.9rem}}
+@media print{body{background:#fff;font-size:11pt}header{background:#fff;color:#000;padding:0}main{padding:0;max-width:none}.no-print,#intro,#controls,#result,.feedback,.meta .pill{display:none!important}.question{break-inside:avoid;border-radius:0;margin-bottom:8px;padding:10px}.option{padding:3px;border:0;margin:3px 0}.option.correct,.option.wrong{background:#fff;border:0}input{appearance:none}.meta{font-size:9pt}}
 </style>
 </head>
 <body>
-<header><div><h1>SS5117｜Social Work as a Profession</h1><p>MC專用溫習：8個單元 × 50題 ＋ 5份總結試卷</p></div></header>
+<header><div><h1>SS5117｜English MC Practice</h1><p>英文題目及選項 · 作答後繁體中文解析</p></div></header>
 <main>
 <section id="intro" class="panel">
-<h2>使用說明與資料界線</h2>
-<p>每單元包含25題概念辨識及25題情境應用，共400題。每題四個選項，只有一個最佳答案。題目順序及答案位置固定，便於持續儲存進度。</p>
-<div class="notice"><strong>重點提醒：</strong>按照使用者轉述，老師強調29/10、5/11課堂，尤其PCS、SWRB及CSWE。因此另設補充單元，總結試卷亦提高相關範圍比重。這不是老師確認的考試題庫，也不代表正式試卷題數或時間。</div>
-<details><summary>內容依據、限制及WhatsApp Tutorial參考</summary>
-<p>依據上載Course Outline及可讀講義：L1、L2、L4、L5、L6、L7、L8。未提供Lecture 3，因此不設該單元。部分講義可讀文字被截斷，未能確認完整投影片、圖片及口頭補充。</p>
-<p>題目中「延伸」表示一般專業概念或情境應用，不應理解為老師必然講授的內容。L8的能力階段、CSWE能力框架及學習方法包含延伸解說。PCS補充以文件用途、資格認可與能力整合為主，沒有杜撰具体時數、比例或條文編號。</p>
-<p>WhatsApp圖片用作題型參考：錯誤陳述、專業組織、實際支援、專業判斷、資格認可及專業界線。圈選不視為官方答案。圖片第一題的組織名稱及第四題的院校認可問題，須核對正式名稱、指定課程、年份及認可名單，沒有直接照抄為已核實題。</p>
-<p>香港SWRB是Social Workers Registration Board；不要與紐西蘭同縮寫機構混淆。CSWE題目使用2022 EPAS框架；不同版本措辭可能有別。</p>
+<h2>題庫說明</h2>
+<p>7個課題＋1個重點補充單元，每單元50題，共400題。每單元有25個核心概念，各設一道概念題及一道應用題。所有題目均為四選一，選出一個最佳答案。</p>
+<div class="notice"><strong>老師提醒的重點：</strong>按使用者轉述，29/10及5/11課堂，尤其PCS、SWRB、CSWE，需要加強溫習。總結試卷每份50題：L1、L2、L4、L5、L8各5題；L6、L7各7題；重點補充11題。五卷之間不重複抽題。</div>
+<details><summary>資料來源、適用版本與限制</summary>
+<p>依據上載Course Outline及Lecture 1、2、4、5、6、7、8的可見文字。沒有Lecture 3。部分講義的文字被截斷，未能核對全部投影片、圖像及老師口頭內容。</p>
+<p>題庫不是官方試題，也不保證覆蓋正式考試。各單元說明列出延伸範圍；情境、干擾選項及應用問題由本溫習網站編寫。</p>
+<p>PCS以用途、資格認可及文件辨識為主，沒有編造未核實的實習時數、比例或條文編號。CSWE能力題採用2022 EPAS，與其他版本的措辭可能不同。</p>
+<p>WhatsApp Tutorial圖片作為題型及方向參考，不把手寫圈選當作官方答案。院校認可須核對指定課程、資格、年份及條件；組織題須核對正式名稱。</p>
+<p>講義舊年份的CPD數據及制度描述不視為2026年的即時資料。法律題只測試一般專業原則，不以未核實的現行門檻作答案。</p>
 <ul>
-<li><a href="https://www.swrb.org.hk/" target="_blank" rel="noopener">香港SWRB：從網站查閱Code of Practice、PCS及認可資格名單</a></li>
+<li><a href="https://www.swrb.org.hk/" target="_blank" rel="noopener">香港SWRB：PCS、Code of Practice、認可資格及註冊資料</a></li>
 <li><a href="https://www.cswe.org/accreditation-standards-epas" target="_blank" rel="noopener">CSWE：Educational Policy and Accreditation Standards</a></li>
 <li><a href="https://www.ifsw.org/what-is-social-work/global-definition-of-social-work/" target="_blank" rel="noopener">IFSW：Global Definition of Social Work</a></li>
 </ul>
 </details>
-<details><summary>GitHub Pages發布方法</summary>
-<ol><li>將本檔儲存為index.html，建立GitHub repository，例如ss5117。</li><li>上載index.html至main分支根目錄。</li><li>在Settings → Pages，選Deploy from a branch → main → /(root) → Save。</li><li>網站發布後，網址通常為https://你的帳戶名稱.github.io/ss5117/。</li><li>如需獨立試卷頁，按下「下載試卷1–5」逐一下載exam-1.html至exam-5.html，再上載至同一repository。</li><li>獨立試卷網址為上述網址加exam-1.html等。每份都是自足HTML，不依賴主頁或外部題庫。</li></ol>
-<p>本頁不會代你登入GitHub或實際發布。儲存進度只在同一裝置、瀏覽器及網址中有效，手機與電腦不會自動同步。</p>
+<details><summary>操作方法及GitHub Pages固定網址</summary>
+<ol>
+<li>課題練習：選答案後即時顯示英文正確選項及中文解析；如要重新作答，按「重做目前單元」。</li>
+<li>總結試卷：可在交卷前改答案；交卷後才顯示分數及中文解析。計時只供參考，沒有自動交卷。</li>
+<li>進度儲存在目前瀏覽器。不同裝置、瀏覽器或網址不會自動同步；私密模式或清除瀏覽資料可能令紀錄消失。</li>
+<li>將本檔儲存為index.html，上載至GitHub repository，例如ss5117。</li>
+<li>到Settings → Pages → Deploy from a branch → main → /(root) → Save。</li>
+<li>發布後網址通常為https://你的帳戶名稱.github.io/ss5117/。實際網址以GitHub顯示為準。</li>
+<li>總結試卷分頁提供「下載試卷1–5」。下載的exam-1.html至exam-5.html都是獨立HTML，無須額外題庫或程式庫，可分別上載。</li>
+<li>獨立試卷網址為主網站網址加exam-1.html等。各檔案保留此網站程式，但只開放指定試卷。</li>
+</ol>
+<p>本網站不會代你建立GitHub帳戶、repository或實際發布。離線雙擊HTML亦可使用，但瀏覽器對本機檔案的進度儲存支援可能不同。</p>
 </details>
 </section>
-<section id="dashboard" class="panel no-print">
-<div class="toolbar"><button id="practiceMode" class="active">課題練習</button><button id="examMode">總結試卷</button><button id="exportProgress">匯出學習紀錄</button><button id="clearAll">清除全部紀錄</button></div>
+<section id="controls" class="panel no-print">
+<div id="modeButtons" class="toolbar"><button id="practiceMode">課題練習</button><button id="examMode">總結試卷</button></div>
 <nav id="tabs" class="tabs" aria-label="課題分頁"></nav>
-<nav id="examTabs" class="tabs hidden" aria-label="總結試卷"></nav>
+<nav id="examTabs" class="tabs hidden" aria-label="試卷分頁"></nav>
 <div id="unitInfo"></div>
-<div id="stats" class="stats"></div>
+<div id="stats" class="stats" aria-live="polite"></div>
 <div class="toolbar">
-<select id="filter" aria-label="練習篩選"><option value="all">全部題目</option><option value="unanswered">未作答</option><option value="wrong">錯題重溫</option><option value="concept">概念辨識</option><option value="case">情境應用</option></select>
-<button id="resetUnit">重做本單元／試卷</button>
-<button id="submitExam" class="primary hidden">交卷及查看解析</button>
-<button id="printQuestions">列印目前內容</button>
-<button id="downloadExam" class="hidden">下載本試卷獨立HTML</button>
+<select id="filter" aria-label="篩選題目">
+<option value="all">全部題目</option><option value="unanswered">未作答</option><option value="wrong">錯題／漏答重溫</option><option value="concept">概念辨識</option><option value="case">情境應用</option>
+</select>
+<button id="resetUnit">重做目前單元</button><button id="submitExam" class="primary hidden">交卷及查看解析</button>
+<button id="printBtn">列印題目</button><button id="exportProgress">匯出學習紀錄</button><button id="clearAll">清除本網站紀錄</button>
 </div>
 <div id="exports" class="toolbar hidden"></div>
-<p class="muted" id="modeHint"></p>
+<p id="hint" class="muted"></p>
+<p id="storageWarning" class="notice hidden">瀏覽器不允許儲存進度，目前只保留本次開啟期間的紀錄。</p>
 </section>
-<section id="result" class="panel hidden"></section>
-<div id="questions"></div>
+<section id="result" class="panel hidden" aria-live="polite"></section>
+<section id="questions" aria-label="Multiple-choice questions"></section>
 </main>
+<button class="jump no-print" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 頁首</button>
 <script>
 "use strict";
+const FIXED_EXAM = 0;
+const ORIGINAL_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 /*
- * 資料格式：
- * [概念題幹, 情境題幹, 正確答案, 干擾1, 干擾2, 干擾3, 解析]
- * 每個核心概念產生兩個不同題幹，不以重複編號湊題數。
- * 五份總結試卷由400題中抽取250題；五卷互不重複。
- */
-const units=[
-{id:"l1",title:"L1｜甚麼是社會工作",date:"3/9",source:"Lecture 1可見文字；專業界線、優勢及結構介入包含延伸。",rows:[
-["社會工作的全球定義包括甚麼？","服務同時改善個人生活及不公平制度，最符合甚麼？","促進福祉及社會改變","只發放金錢","只處理行政","只提供娛樂","社會工作兼顧人與結構，不限於福利派發。"],
-["社工與義工的主要區別是甚麼？","有人熱心幫忙但沒有社工資格，不能因此視為甚麼？","受專業規管的社工","熱心助人者","社區參與者","支援網絡成員","助人意願不等於專業資格；正式社工實務涉及專業責任。"],
-["RSW代表甚麼？","機構要求應徵者具備RSW身分，是要求甚麼？","Registered Social Worker","Research Support Worker","Registered School Worker","Regional Service Warden","RSW指註冊社會工作者。"],
-["香港社工註冊規管機構是哪個？","要核對某人是否為香港註冊社工，應找哪個機構？","SWRB","CSWE","IFSW","學校家教會","香港SWRB負責社工註冊及相關專業規管。"],
-["「助人自助」最接近甚麼？","社工協助案主掌握申請及解難能力，目標是甚麼？","提升自主及能力","永久代辦一切","令案主服從","取消所有支援","助人自助不等於拒絕支援，而是協助發展能力和自主。"],
-["社工與案主的關係主要是甚麼？","案主要求社工像私人好友般隨時陪伴，應釐清甚麼？","有界線的專業關係","沒有界線的友誼","商業買賣關係","家族親屬關係","信任與關懷可以存在於有界線的專業關係。"],
-["哪項對社會工作範圍的描述不正確？","同事稱安排補習不可能是社工工作，哪項觀點有誤？","社工永不提供實際支援","社工可支援家庭","社工可連結資源","社工可促進公平","是否屬合適介入要看需要、目標及角色，不能一概排除實際支援。"],
-["社會工作的服務對象包括甚麼？","服務涵蓋個人輔導、小組及社區倡議，涉及哪些對象？","個人、群體及社區","只有低收入者","只有病人","只有青少年","服務可以涵蓋不同層面的個人、群體與社區。"],
-["專業社會工作需要整合甚麼？","社工既分析問題又考慮倫理及溝通，整合的是甚麼？","知識、價值及技巧","熱誠與直覺而已","規則與數字而已","資歷與權威而已","知識、價值、技巧是專業實務共同基礎。"],
-["社會公義主要關注甚麼？","社工指出殘疾人士遭制度性排斥，關注的是甚麼？","公平及不平等的改善","所有人必須相同","只獎勵高收入者","避免討論制度","公平須考慮不同處境及取得資源的障礙。"],
-["尊重尊嚴表示甚麼？","社工不因案主貧窮而貶低其意見，体现甚麼？","承認人的固有價值","按財富評定價值","只尊重服從者","以社工喜好評價","人的尊嚴不取決於收入、貢獻或是否符合社工期望。"],
-["充權最適當的意思是甚麼？","案主參與服務決定並掌握可用資源，屬於甚麼？","增加掌控與參與能力","社工控制所有選擇","強迫案主獨力解決","保證永無困難","充權重視參與、資源及對生活的掌控。"],
-["「不尋常的常識」強調甚麼？","社工以日常理解配合理論、倫理及反思，体现甚麼？","專業化及反思的理解","單靠個人意見","不需要訓練","拒絕日常經驗","按Tutorial題意，日常理解須透過專業知識及反思判斷運用。"],
-["精神健康復元支援可以包括甚麼？","案主情緒困擾且缺乏支援，哪種服務較合適？","情緒支援及資源連結","只要求意志堅強","完全取代醫療","拒絕社區支援","社工可支援情緒及社會需要，並與其他服務合作。"],
-["社會工作是否只屬學術學科？","學生稱社工只有課堂理論，應如何修正？","也是以實務為本的專業","完全沒有實務","只屬慈善活動","只屬行政職務","全球定義同時指出實務專業與學術學科。"],
-["「北斗星」在課堂中指向甚麼？","討論1976年電視劇如何呈現香港社工，是討論甚麼？","社工的公共形象","社工註冊考試","CSWE認可制度","PCS實習標準","講義以《北斗星》說明早期香港社工的影視形象。"],
-["Baby P案例可引發甚麼反思？","討論兒童保護失誤及公眾批評，最相關的是甚麼？","專業責任及公共信任","社工只需宣傳","保密永無例外","只靠個人善意","此題為延伸：兒童保護案例可用於反思責任、制度及公共信任。"],
-["社會工作對人與結構的立場是甚麼？","失業者受心理壓力與就業制度影響，應如何理解？","兼顧個人及結構因素","只歸咎人格","只看社工感受","排除制度因素","社會工作不將生活挑戰全部化約為個人缺陷。"],
-["尊重多樣性意味甚麼？","案主家庭形式不同於社工家庭，社工應如何理解？","尊重差異並避免偏見","要求所有家庭一致","先判斷誰較正常","拒絕非主流家庭","尊重多樣性是全球定義核心原則之一。"],
-["集體責任最接近甚麼？","改善弱勢處境不只靠案主本人，也靠社會支持，体现甚麼？","社會共同承擔責任","所有責任由案主負","社工代替所有制度","任何人均無責任","社會福祉與共同責任相關，不宜只歸責個人。"],
-["社工可否與現有案主發生性接觸？","現有案主主動提出性接觸，社工應採取哪種立場？","不得發生性接觸","對方同意便可以","下班後便可以","不收費便可以","Tutorial強調現有案主性接觸禁制；同意不會消除專業權力不對等。"],
-["結束服務是否自動消除倫理風險？","剛結案就發展親密關係，哪種判斷較合適？","仍須考慮界線與剝削風險","結案即完全安全","更改職稱便安全","口頭同意便無風險","延伸：前案主仍可能受原有權力及依賴影響；勿把結案視為倫理免責。"],
-["人權取向最支持哪項？","少數群體被拒絕使用公共服務，社工應重視甚麼？","基本權利及服務可及性","多數人的喜好優先","排斥少數群體","收入決定基本權利","人權取向重視基本權利及對歧視、排斥的回應。"],
-["專業責任意味甚麼？","社工的判斷可能影響案主安全，應承認甚麼？","須對實務決定負責","善意可免除責任","只對宣傳負責","不必留下紀錄","專業工作須有合理判斷、問責及適當紀錄。"],
-["評估合適支援應以甚麼為中心？","有人提出辦補習班，社工首先應考慮甚麼？","需要、目標與介入理據","活動是否最熱鬧","是否最容易拍照","是否社工自己喜歡","活動名稱不能決定專業性；要看需要、目標、價值及評估。"]
+ Each row:
+ [English concept question, English application question,
+  correct answer, distractor 1, distractor 2, distractor 3, Chinese explanation].
+ Two distinct stems per concept; 25 rows = 50 questions per unit.
+*/
+const units = [
+{id:"l1",title:"L1｜What Is Social Work?",date:"3/9",note:"依據Lecture 1可見文字；倫理界線、人權及結構介入的情境包含延伸。",rows:[
+["Which aim is central to the global definition of social work?","A service supports individuals and challenges exclusionary structures. Which aim does this reflect?","Enhancing well-being and promoting social change","Distributing money as the only intervention","Replacing all other helping professions","Maintaining every existing social arrangement","全球定義同時重視福祉、社會改變、凝聚及充權，不把社工限於派發援助。"],
+["What distinguishes professional social work from informal helping?","A helpful neighbour has no social work qualification. What should not be assumed?","Helping alone establishes professional social work status","Informal support can benefit people","Neighbours may provide emotional support","Community relationships may be valuable","助人行為本身不等於專業資格。社工身分涉及教育、註冊及專業責任；本題問不應作出的假設。"],
+["What does RSW stand for in Hong Kong?","A vacancy requires an RSW. Which status is being requested?","Registered Social Worker","Research Support Worker","Registered School Warden","Regional Service Worker","RSW是Registered Social Worker，即註冊社會工作者。"],
+["Which body regulates social worker registration in Hong Kong?","Where should someone verify a person's Hong Kong social worker registration?","Social Workers Registration Board","Council on Social Work Education","A school parent-teacher association","A local residents' committee","香港SWRB負責社工註冊及相關規管。CSWE不是香港註冊機構。"],
+["What best describes helping people to help themselves?","A worker helps a client develop skills to manage future applications. What is the main aim?","Building autonomy and capacity","Creating permanent dependence","Withholding all practical assistance","Making every decision for the client","助人自助是發展能力與自主，不等於拒絕實際援助，也不等於代辦一切。"],
+["How is a social worker–client relationship best understood?","A client expects unlimited private companionship. What should the worker clarify?","The boundaries of a professional relationship","An obligation to become a close personal friend","A permanent family relationship","A relationship without any role limits","專業關係可有信任及關懷，但須釐清角色、服務範圍及界線。"],
+["Which statement about social work is incorrect?","A colleague says arranging tutorial support can never be social work. Which claim is mistaken?","Practical assistance is never part of social work","Social work may support family well-being","Social work may connect people with resources","Social work may promote social inclusion","Tutorial圖片亦考核這類絕對化說法。實際支援是否合適，須看需要、介入目標及專業角色。"],
+["Who may be clients of social work?","A programme combines individual support, group sessions and community action. Who is included?","Individuals, groups and communities","Only people receiving cash assistance","Only patients in hospitals","Only children enrolled in schools","社工服務對象不只一類人口，可涵蓋個人、群體及社區。"],
+["What forms a common foundation for social work practice?","A worker combines theory, ethical commitments and interviewing methods. What is being integrated?","Knowledge, values and skills","Good intentions without training","Authority, status and personal preference","Activity counts without professional judgement","知識、價值及技巧是專業實務共同基礎，必須整合而非只具備其中一項。"],
+["What is a central concern of social justice?","A worker challenges unequal access to services for disabled residents. What is the main concern?","Fairness and unjust inequalities","Giving identical support regardless of need","Ranking human worth by income","Avoiding discussion of unequal power","公義關注公平、不平等及制度障礙。公平不一定等於所有人獲得完全一樣的支援。"],
+["What does respect for human dignity require?","A worker takes a homeless client's views seriously. Which principle is reflected?","Recognising every person's inherent worth","Valuing people according to wealth","Respecting only cooperative clients","Linking dignity to educational attainment","人的固有價值不應由收入、學歷、社會貢獻或是否服從決定。"],
+["What best describes empowerment?","Service users gain information and influence over service decisions. What is being promoted?","Greater control and meaningful participation","Stronger professional control over every choice","Withdrawal of all support","A guarantee that no difficulties will recur","充權重視參與、資源及對自身生活的掌控，不是把所有責任推回案主。"],
+["What does 'an uncommon common sense' suggest?","A worker combines everyday understanding with theory, ethics and reflection. What does this illustrate?","Ordinary understanding developed through professional judgement","Advice based only on personal opinions","Helping that requires no specialist education","Practice limited to mechanically following rules","按Tutorial題意，日常理解須經專業知識、倫理及反思判斷加以運用。"],
+["What may social work contribute to mental health recovery?","A person needs emotional support and community connections. Which response fits social work?","Addressing emotional and social needs with resource linkage","Telling the person to rely on willpower alone","Replacing every medical intervention","Ignoring relationships and community support","社工可支援情緒、關係及社區參與，並與醫療等專業合作，不是取代所有治療。"],
+["How does the global definition describe social work?","A student says social work is only classroom theory. Which correction is best?","It is both a practice-based profession and an academic discipline","It is an academic subject without practice","It is identical to any voluntary activity","It is solely an administrative occupation","全球定義同時確認社會工作是以實務為本的專業及學術學科。"],
+["Why is Beidouxing discussed in the lecture?","A class examines a 1976 television portrayal of social workers. What is the topic?","The public image of social work","The first CSWE accreditation standard","The legal definition of PCS","The calculation of service efficiency","講義以《北斗星》討論香港社工在影視中的早期公共形象。"],
+["What can a child protection failure prompt the profession to examine?","Public concern follows a serious safeguarding failure. What is an appropriate professional focus?","Accountability, systems and public trust","Publicity without changes in practice","An assumption that good intentions remove responsibility","A rule that confidentiality never has limits","延伸：講義提及Baby P；兒童保護失誤可引發對問責、制度及公共信任的反思。"],
+["How should personal difficulties and social structures be related?","An unemployed client faces distress and discriminatory recruitment. What assessment is most appropriate?","Consider both personal experiences and structural barriers","Explain everything as a personality defect","Ignore labour market conditions","Assess only whether the client is polite","社會工作重視人與結構，不應把所有困難個人化或只歸咎態度。"],
+["What does respect for diversity imply?","A client's family structure differs from the worker's. What is the best starting position?","Explore the family's experience without imposing one ideal","Require all families to follow the worker's model","Assume unfamiliar arrangements are dysfunctional","Refuse support to non-traditional households","尊重多樣性須避免把自己的家庭及文化模式當作唯一標準。"],
+["What does collective responsibility emphasise?","A community addresses hardship through public services and mutual support. Which idea is reflected?","Shared responsibility for social well-being","Exclusive blame on individuals","The removal of all personal agency","An expectation that one worker replaces every institution","集體責任指出社會福祉不只屬個人責任，也涉及制度、社群及共同承擔。"],
+["Which statement about sexual contact with a current client is correct?","A current client initiates sexual contact. What should the worker do?","Maintain the prohibition on sexual contact","Proceed because the client initiated it","Proceed if no payment is involved","Proceed outside normal working hours","Tutorial圖片強調不得與現有案主有性活動或性接觸；主動、同意或下班均不能消除專業權力差異。"],
+["Does closing a case automatically remove relationship risks?","A worker proposes an intimate relationship immediately after termination. What is the best assessment?","Boundary and exploitation risks may remain","Termination automatically makes the relationship ethical","Changing the job title removes all concerns","Verbal consent eliminates every power imbalance","延伸：結案不等於所有倫理風險消失。前案主關係仍可能受依賴及原有權力差異影響，須查香港守則及相關指引。"],
+["What is a human-rights-oriented response to exclusion?","A minority group is denied access to a public service. What should the worker examine?","Rights, discrimination and barriers to access","Whether the majority dislikes the group","Whether the group has high incomes","Whether exclusion is convenient for staff","人權取向關注權利、歧視及服務可及性，不以多數人喜好決定少數群體的基本權利。"],
+["What does professional accountability involve?","A worker makes a decision affecting client safety. What is required?","A defensible decision and appropriate responsibility","Reliance on good intentions as a complete defence","Avoidance of all written records","Transfer of all responsibility to the client","專業問責要求有合理評估、決定理據、適當紀錄及責任承擔，不是只有善意便足夠。"],
+["What should guide the choice of practical support?","A worker considers organising tuition classes. What should be assessed first?","Identified needs, goals and the intervention rationale","How attractive the event photographs will be","Whether the worker personally enjoys teaching","Whether the activity is fashionable","活動名稱本身不能決定其專業性；須看案主需要、介入理據及預期成效。"]
 ]},
-{id:"l2",title:"L2｜專業發展",date:"10/9",source:"Lecture 2可見文字；專業化限制與制度判讀包含延伸。",rows:[
-["OTOLD第一階段是甚麼？","助人活動逐漸形成專門工作，對應哪階段？","Occupation","Training","Organization","Licensing","OTOLD依次為職業、訓練、專業組織、牌照／註冊及持續發展。"],
-["OTOLD中T代表甚麼？","因從業需求增加而開辦正式課程，對應甚麼？","Training","Technology","Treatment","Tradition","Training表示正式專業訓練的發展。"],
-["OTOLD第三階段是甚麼？","從業員成立團體以促進專業及權益，對應甚麼？","Organization","Occupation","Licensing","Diagnosis","第三階段為形成專業組織。"],
-["OTOLD中L代表甚麼？","透過法例正式確認資格及註冊要求，屬於甚麼？","Licensing","Learning style","Leadership","Local charity","Licensing指牌照或註冊制度，而非普通職場學習。"],
-["OTOLD最後階段強調甚麼？","畢業後持續更新知識及技巧，對應甚麼？","Continuing Professional Development","首次就業","停止訓練","取消規管","CPD支持取得初始資格後持續維持及提升能力。"],
-["COS全名是甚麼？","講義談19世紀慈善組織社會運動，COS是甚麼？","Charity Organization Society","Council of Schooling","Community Officer Service","Clinical Outcome Scale","COS是Charity Organization Society。"],
-["SM在專業發展講義中指甚麼？","社區定居及服務運動以SM表示，其名稱是甚麼？","Settlement Movement","Service Measurement","School Management","Social Marketing","SM是Settlement Movement，與早期社區助人發展相關。"],
-["正式訓練出現的原因之一是甚麼？","專門助人工作增加，為何需要開辦課程？","回應專業人員需求","完全取消實務","只增加頭銜","避免學習技巧","專門職業增加，帶來有系統訓練及能力培育需求。"],
-["講義列香港社工教育起點年份為何？","按講義，香港大學社工教育發展可追溯至哪年？","1950年","1979年","1997年","2000年","這是Lecture 2列出的時間點，不代表所有制度同年建立。"],
-["講義列港大社工系成立年份為何？","按講義，港大Department of Social Work對應哪年？","1967年","1950年","1997年","2000年","Lecture 2列1967年為港大社工系發展時間點。"],
-["1979年Welfare Class Review涉及甚麼？","把學位及副學位資格與職級區分，涉及哪項？","職務及職級檢討","全球社工定義","CSWE成立","香港首次CPD","講義指出學位對應officer、副學位對應assistant的職級區分。"],
-["香港社工註冊條例的講義年份是哪年？","題目問Social Workers Registration Ordinance時間點，選哪年？","1997年","1950年","1967年","2000年","Lecture 2列1997年為社工註冊條例時間點。"],
-["整筆撥款在講義中的起始年份是哪年？","講義稱香港NGO整筆撥款制度自哪年起？","2000年","1950年","1967年","1979年","Lecture 2及4以2000年為整筆撥款制度時間點。"],
-["HKSWGU的主要組織性質是甚麼？","社工就僱員權益尋求工會協助，最符合哪種機構？","Trade union","註冊監管機構","美國認可機構","法庭","Hong Kong Social Workers’ General Union是工會。"],
-["SWRB與工會的主要區別是甚麼？","有人認為SWRB以會員福利為核心，應如何修正？","SWRB重視註冊及質素規管","SWRB只辦員工聯誼","SWRB只談薪酬","SWRB不涉及專業標準","SWRB不是以工會會員福利為主要目的的機構。"],
-["專業組織可發揮甚麼作用？","從業者合作交流及推動專業，屬甚麼功能？","促進專業及從業者權益","自動取代法例","取消所有問責","保證會員永不犯錯","專業組織可促進交流、專業發展及權益，但不等同法定規管。"],
-["註冊制度的主要作用之一是甚麼？","公眾需要分辨合資格從業者，制度可提供甚麼？","資格及標準的正式規管","保證服務必定成功","免除持續學習","取消專業責任","註冊建立資格及標準要求，不保證每次介入結果。"],
-["CPD为何重要？","數碼工具與研究不斷改變，社工為何要持續學習？","知識與實務會變","畢業知識永遠足夠","年資等於全部能力","學習只為宣傳","專業知識及科技會變，需要持續更新。"],
-["課堂提及的CPD制度狀態應如何閱讀？","看到舊年份的自願CPD參與率，應如何使用？","視為課堂歷史資料並查版本","直接當作當年最新數據","推論所有社工都不學習","認為制度永遠不變","講義舊數據及制度描述不能自動代表2026年最新狀態。"],
-["何者最能區分工會與監管機構？","甲協助勞工權益；乙處理註冊，應看甚麼？","法定職能與組織目的","名稱是否較長","網站顏色","是否有Facebook","組織角色須按職能判斷，不能只靠縮寫或外觀。"],
-["認可資格最應查核甚麼？","某院校有社工相關課程，能否註冊應核對甚麼？","指定資格及認可名單","院校名氣即可","廣告提及助人即可","所有課程都一樣","認可通常涉及指定資格、課程及適用條件，不能以院校名稱代替。"],
-["對OTOLD最審慎的理解是甚麼？","有人稱所有地區必須完全依同次序發展，應如何回應？","是分析路徑而非必然定律","是不可偏離的自然定律","只適用醫療","與制度無關","延伸：模型可幫助理解歷程，但不同地區可能交疊或有差異。"],
-["專業化是否只需成立協會？","一群人建立協會便稱已有完整專業制度，缺少哪種理解？","還須考慮訓練、標準與規管","會員多便足夠","標誌漂亮便足夠","不需要專門知識","專業化涉及多個制度和能力面向，不是成立組織即可完成。"],
-["通用與專門能力框架的關係是甚麼？","社工先建共同基礎，再發展學校社工能力，屬甚麼？","通用基礎上發展專門能力","專門能力取消所有倫理","通用能力只適用學生","兩者必然互相排斥","講義提及從generic practice發展至specialized practice。"],
-["學歷是否等於永久具備所有能力？","社工稱取得學位後毋須督導及學習，哪項較正確？","初始資格不取代持續發展","學位保證終身全知","督導只為懲罰","研究與實務無關","初始教育重要，但實務能力仍須透過學習、督導及反思發展。"]
+{id:"l2",title:"L2｜Development of Social Work",date:"10/9",note:"依據Lecture 2可見文字；模型限制、版本判讀及資格查核為延伸。",rows:[
+["What is the first stage in the OTOLD pathway?","Helping activities develop into a specialised form of work. Which stage is illustrated?","Occupation","Training","Organization","Licensing","OTOLD第一步是形成職業，其後為訓練、專業組織、註冊／牌照及持續發展。"],
+["What does T represent in OTOLD?","Formal courses are established to prepare practitioners. Which stage is illustrated?","Training","Technology","Tradition","Treatment","T代表Training，即有系統的專業訓練。"],
+["What is the third stage in OTOLD?","Practitioners establish a body to advance professional interests. Which stage is illustrated?","Organization","Occupation","Licensing","Continuing development","第三階段是形成專業組織。"],
+["What does L represent in OTOLD?","A formal system recognises qualifications and registration status. Which stage is illustrated?","Licensing","Localisation","Leadership","Learning style","L代表Licensing，可包括牌照或註冊制度。"],
+["What is the final stage in the OTOLD pathway?","Qualified workers continue updating their expertise throughout their careers. What is illustrated?","Continuing Professional Development","Initial occupational formation","Withdrawal of professional standards","Replacement of formal education","CPD是取得初始資格後持續維持及提升專業能力。"],
+["What does COS stand for in the history lecture?","A question concerns nineteenth-century organised charity. What is the correct expansion of COS?","Charity Organization Society","Community Officer Service","Council of Schooling","Clinical Outcome Scale","COS是Charity Organization Society，是專業發展的重要歷史脈絡。"],
+["What does SM mean in the development lecture?","A historical discussion concerns settlement-based community work. What does SM refer to?","Settlement Movement","Service Measurement","School Management","Social Marketing","SM指Settlement Movement，與早期社區及慈善服務發展有關。"],
+["Why did formal training programmes develop?","Demand for specialised helping practitioners increases. What is a reasonable institutional response?","Provide systematic preparation for practitioners","Replace practice with publicity","Eliminate the need for specialist skills","Assume goodwill guarantees competence","正式訓練回應對專門從業者的需求，提供知識、技巧及專業準備。"],
+["Which year is listed for the development of social work education at HKU?","According to Lecture 2, which date is associated with early social work education at HKU?","1950","1967","1997","2000","講義列1950年為香港大學社工教育的發展時間點。"],
+["Which year is listed for the Department of Social Work at HKU?","A lecture timeline asks for the HKU social work department milestone. Which year fits?","1967","1950","1979","2000","Lecture 2列1967年為港大社工系的時間點，勿與1950年教育發展混淆。"],
+["What is associated with the 1979 Welfare Class Review in the lecture?","A review distinguishes officer and assistant posts by qualification level. Which development is illustrated?","A review of job tasks and staff classes","The adoption of the global social work definition","The introduction of CSWE in Hong Kong","The first implementation of the Lump Sum Grant","講義指出職務及職級檢討，區分學位officer及副學位assistant類別。"],
+["Which year is associated with the Social Workers Registration Ordinance in Lecture 2?","Which date belongs to the registration ordinance milestone on the lecture timeline?","1997","1950","1967","1979","講義列1997年為社工註冊條例的時間點。"],
+["Which starting year is given for the Lump Sum Grant system?","An exam asks when the lecture says the Lump Sum Grant began. Which answer fits?","2000","1950","1967","1979","Lecture 2及4以2000年作為整筆撥款制度時間點。"],
+["What type of organisation is HKSWGU?","A worker seeks support on employment rights from HKSWGU. What type of body is it?","A trade union","A statutory registration regulator","A US educational accreditor","A court of law","Hong Kong Social Workers' General Union是工會；工會角色與註冊規管不同。"],
+["How does SWRB differ from a trade union?","A student assumes SWRB mainly negotiates members' wages. What is the best correction?","Its core role concerns registration and professional regulation","Its only role is wage bargaining","It is a social club for agency managers","It has no relationship to professional standards","講義強調SWRB不是以會員福利為主要目的，而涉及註冊、標準及質素規管。"],
+["What can professional organisations contribute?","Practitioners coordinate professional exchange and represent shared concerns. What function is illustrated?","Advancing professional development and interests","Automatically replacing legislation","Guaranteeing every member's decisions","Removing all accountability requirements","專業組織可促進交流、發展及共同權益，但不會自動取代法定機構。"],
+["What is one purpose of a registration system?","Members of the public need a formal way to identify registered practitioners. What does registration support?","Recognised status and minimum professional requirements","Guaranteed success in every intervention","An exemption from future learning","Proof that no complaint can ever be made","註冊制度有助確認身分及要求，不保證每次介入成功或永不違規。"],
+["Why is CPD important?","Research and technology change after a worker graduates. What is needed?","Continued updating of knowledge and practice","Reliance on the original degree alone","Replacement of learning with seniority","Avoidance of unfamiliar evidence","專業知識及科技持續改變，初始資格不能取代持續學習。"],
+["How should an old CPD participation statistic be interpreted?","A lecture cites a 2017 figure. What is the most defensible use of it?","Treat it as dated evidence and verify current information","Present it as a confirmed 2026 statistic","Assume the scheme can never change","Conclude that every worker avoids learning","舊年份數據只代表特定時點；不可直接當成2026年最新比例或制度狀態。"],
+["What best distinguishes professional bodies?","One body addresses labour rights and another regulates registration. What should determine their classification?","Their purposes and formal functions","The length of their names","Their website colours","Their social media popularity","辨識組織應看職能及目的，而非名稱相似、縮寫或外觀。"],
+["What should be checked when verifying a social work qualification?","An institution advertises a helping-related course. What is the key verification step?","Check the specific qualification against recognition requirements","Rely only on the institution's reputation","Assume every course is recognised","Use tuition fees as proof of recognition","須核對指定課程、資格、年份及適用條件；院校有名不等於所有課程均獲認可。"],
+["How should OTOLD be used?","A student claims all countries must follow OTOLD in an identical sequence. What is the best response?","It is an analytical pathway, not an exceptionless law","It is an unchangeable natural law","It applies only to medicine","It excludes institutional differences","延伸：模型協助分析，實際發展可能交疊、逆序或因地區而異。"],
+["Is forming an association sufficient for full professionalisation?","A group forms an association and claims no training or regulation is needed. What is missing?","Other dimensions of professional development","A larger logo","A more fashionable title","A different meeting venue","專業化還涉及訓練、專門知識、標準、註冊及持續發展等，不只成立組織。"],
+["How do generic and specialised competencies relate?","A worker develops school social work expertise on a general practice foundation. What is illustrated?","Specialisation building on generic competence","Specialisation eliminating ethical duties","Generic skills applying only to students","Two necessarily incompatible forms of practice","講義提及由generic practice發展至specialized practice；專門化不取消共同基礎。"],
+["What does an initial qualification establish?","A graduate says supervision and learning are no longer needed. What is the best response?","Initial preparation does not end professional development","A degree guarantees lifelong competence in every field","Supervision is only a punishment","Research becomes irrelevant after graduation","初始資格是重要基礎，但持續學習、督導及反思仍有必要。"]
 ]},
-{id:"l4",title:"L4｜角色與功能II",date:"24/9",source:"Lecture 4可見文字；數碼倫理與跨系統情境包含延伸。",rows:[
-["講義列出的實務脈絡包括甚麼？","分析案主、同事、機構、專業、社會與自己，是分析甚麼？","社工實務的多重脈絡","只有案主性格","只有活動流程","只有社工收入","講義列六個脈絡，顯示實務不是孤立的個人助人。"],
-["案主不理解社工角色時應怎樣？","新案主以為社工只能派錢，首要回應是甚麼？","說明角色及服務範圍","嘲笑案主無知","立即拒絕服務","承諾處理一切","釐清角色及期望有助建立合作關係。"],
-["同事脈絡包括哪兩類？","社工與機構內同工及外間專業同儕交流，涉及甚麼？","機構內外的專業合作","只有直接上司","只有同辦公室社工","只有同班同學","講義指出機構內同事及專業群體中的外間同儕。"],
-["與護士合作應重視甚麼？","精神健康個案涉及護理與社工，合作應怎樣？","釐清角色並協調服務","互相取代資格","避免交換任何需要資訊","由一方控制所有決定","延伸：跨專業合作要兼顧角色、同意、保密及共同目標。"],
-["機構規則對社工有何意義？","服務要求使用指定紀錄程序，社工應如何處理？","理解並依循合適程序","一概忽略","只看個人喜好","認為規則代替所有判斷","機構規則影響實務，但仍要兼顧專業倫理及合理判斷。"],
-["講義對香港私人執業的描述應怎樣理解？","看到「幾乎沒有私人執業社工」，應避免哪種推論？","不能推論法律完全禁止","所有私人執業均違法","社工沒有專業能力","機構僱用不重要","課堂描述就業模式，不等同私人執業的法律禁令。"],
-["3E包括哪項？","機構用成本、成效及效率評估服務，對應甚麼？","Economy、Effectiveness、Efficiency","Ethics、Equality、Education","Emotion、Energy、Empathy","Evidence、Empowerment、Equity","講義管理主義3E是economy、effectiveness、efficiency。"],
-["3M包括哪項？","機構重視市場、管理與量度，對應哪組？","Market、Management、Measurement","Morality、Meaning、Memory","Medical、Mental、Migrant","Model、Method、Motivation","講義3M是market、management、measurement。"],
-["Economy主要關注甚麼？","機構在維持合理品質下控制投入成本，屬甚麼？","資源投入的經濟性","目標是否達成","案主權利全貌","社區權力分布","Economy關注投入及成本，不等於效果或效率。"],
-["Effectiveness主要關注甚麼？","輔導計劃有沒有改善預期問題，屬哪項？","目標達成程度","單純投入成本","單純活動次數","員工衣著整齊","Effectiveness關注服務是否達到預定效果。"],
-["Efficiency主要關注甚麼？","比較同等資源下可提供多少適當服務，屬哪項？","投入與產出的關係","只看總支出","只看目標名稱","只看案主感謝","Efficiency關注資源如何轉化為產出，仍須注意品質。"],
-["FSA全名是甚麼？","NGO按資助及服務協議履行要求，FSA指甚麼？","Funding and Service Agreement","Family Support Assessment","Fieldwork Supervision Award","Formal Social Association","FSA是Funding and Service Agreement。"],
-["過度只看服務數字有何風險？","同工為達人次而忽略複雜需要，反映甚麼？","量化指標可能擠壓品質","人次永遠等於成效","沒有倫理問題","所有量度均無用","數字有用途，但不能完整代表品質、關係及長期改變。"],
-["機構文化影響甚麼？","上司鼓勵提出新服務並容許檢討，主要影響甚麼？","創新與專業實踐空間","社工註冊條例年份","案主出生日期","CSWE法定權力","講義要求考慮文化、管理風格、權力及團隊支持。"],
-["社工的權力與位置為何重要？","前線社工提政策建議時須考慮甚麼？","在機構中的決策與影響空間","只看個人熱誠","只看辦公室大小","所有職級權力相同","不同位置影響資源取得、決策及倡議策略。"],
-["專業守則與機構命令衝突時怎樣？","上司要求不當披露資料，較合適的是甚麼？","辨識衝突並尋求專業處理","命令必定優先","直接公开全部資料","完全不作紀錄","延伸：須考慮倫理、法律、督導及機構程序，不能盲從。"],
-["講義要求對不道德行為怎樣？","察覺同工可能傷害案主，應採取甚麼立場？","適當預防、糾正或揭露","因是同事一概包庇","只在網上攻擊","永不採取行動","講義列prevent、discourage、correct或expose unethical conduct。"],
-["專業用語为何需要反思？","把青年統稱「問題青年」可能有甚麼影響？","標籤可帶出價值及污名","用語永遠中立","只影響字體","完全不影響關係","命名會反映價值及權力，可能影響理解及服務。"],
-["「正常化」批判關注甚麼？","服務只要求弱勢符合主流規範，應反思甚麼？","專業可能參與社會控制","助人必然沒有權力","所有規範都公平","案主從無自身觀點","講義引用社工在normalizing process中的權力角色。"],
-["社會脈絡的五方面包括甚麼？","分析政治、法律、經濟、文化及科技，屬甚麼？","社會的多個子系統","只屬個人心理","只屬機構人事","只屬小組動力","Lecture 4列出五個社會子系統。"],
-["經濟脈絡會影響甚麼？","經濟下行導致失業及家庭壓力，說明甚麼？","宏觀經濟影響服務需要","失業只反映懶惰","福利與經濟無關","只需增加娛樂","社工需理解收入分配、勞工保障及經濟變化。"],
-["法律知識應如何維持？","兒童保護法例有更新，社工應怎樣？","核對現行法例與程序","只用十年前記憶","只聽社交媒體","完全依賴案主判斷","講義要求留意法律修訂；具體責任須按現行法例核實。"],
-["AI使用最應避免哪項？","社工把可識別案主資料貼到公開AI工具，風險是甚麼？","私隱與保密風險","自動免除專業責任","必然完全正確","只會影響排版","延伸：使用AI須注意資料安全、同意、偏差及專業核實。"],
-["AI生成建議應如何使用？","AI提出似乎合理的介入方案，社工應怎樣？","核實並保留專業判斷","直接當成官方指引","讓AI承擔全部責任","不必評估案主情況","AI可能有錯誤及偏差，不能取代專業責任。"],
-["「自我」脈絡最相關的是甚麼？","社工察覺個人信念影響對案主的評價，應做甚麼？","反思自身價值及偏見","否認所有主觀影響","把偏見變成規則","要求案主迎合自己","自我反思有助分辨個人反應及專業需要。"]
+{id:"l4",title:"L4｜Roles and Functions II",date:"24/9",note:"依據Lecture 4可見文字；跨專業合作、AI倫理及價值衝突為延伸。",rows:[
+["Which set reflects the practice contexts listed in Lecture 4?","A worker examines client, colleague, agency, profession, society and self. What is being assessed?","Multiple contexts affecting practice","Only the client's personality","Only an activity timetable","Only the worker's salary","講義列六個脈絡，顯示社工實務受多個系統影響。"],
+["What should a worker do when a client misunderstands social work?","A new client believes social workers only distribute money. What is the best initial response?","Clarify the role and scope of the service","Ridicule the misunderstanding","Promise to solve every problem","Refuse service immediately","釐清角色、需要及期望，有助建立合作，不能嘲諷案主或作不實承諾。"],
+["Which colleagues are relevant to the lecture's discussion?","A worker consults agency colleagues and practitioners outside the agency. What is illustrated?","Relationships within and beyond the employing agency","Relationships only with direct supervisors","Relationships only with classmates","Relationships only with social workers in one room","講義區分機構內同事，以及機構外的專業群體同儕。"],
+["What supports interprofessional collaboration?","A social worker and nurse support the same person. What is the best approach?","Clarify roles and coordinate appropriate support","Assume their qualifications are interchangeable","Let one profession control every decision","Avoid all communication regardless of consent","延伸：合作須釐清角色、共同目標及合適資訊分享，並注意同意及保密。"],
+["How should agency procedures be approached?","A service requires a standard recording process. What is the best response?","Follow appropriate procedures while exercising professional judgement","Ignore all procedures as a matter of principle","Treat every rule as a substitute for ethics","Use personal preference as the only guide","機構規則影響實務，但不代替專業判斷；不宜一概忽略或盲目服從。"],
+["How should a lecture statement about limited private practice be read?","A slide says nearly all Hong Kong social workers work in organisations. What should not be inferred?","Private social work practice is necessarily prohibited by law","Employment patterns affect practice","Organisations shape workers' roles","Agency contexts deserve attention","課堂對就業模式的概括，不等於私人執業的法律禁令。本題問不能作出的推論。"],
+["Which set contains the three Es of managerialism?","An agency stresses economy, effectiveness and efficiency. Which framework is being used?","The three Es","The three Ms","The three knowledge domains","The three intervention levels","3E為economy、effectiveness及efficiency。"],
+["Which set contains the three Ms in the lecture?","Market pressures, managerial control and measurement dominate a service. Which set fits?","Market, management and measurement","Morality, meaning and memory","Medical, mental and migrant","Model, method and motivation","3M為market、management及measurement。"],
+["What does economy mainly concern?","An agency seeks appropriate inputs at a reasonable cost. Which concept is most relevant?","The cost of resource inputs","Whether intended outcomes are achieved","The total number of staff opinions","The distribution of political power","Economy重視投入成本及經濟性；不等於目標達成或投入產出效率。"],
+["What does effectiveness mainly concern?","A counselling programme is assessed for whether it reduces the targeted difficulties. What is being assessed?","Achievement of intended goals","Only the price of stationery","Only staff attendance","Only the number of publicity posts","Effectiveness重視有沒有達到預期成效，而非只看做了多少活動。"],
+["What does efficiency mainly concern?","Two services produce comparable outputs using different resources. What comparison is being made?","The relationship between inputs and outputs","Only the wording of mission statements","Only whether goals sound desirable","Only the age of the organisation","Efficiency關注投入與產出的關係；仍須兼顧品質，不能只追求數量。"],
+["What does FSA stand for?","A subvented NGO reviews its Funding and Service Agreement. Which abbreviation fits?","FSA","PCS","EPAS","CPD","FSA是Funding and Service Agreement，即資助及服務協議。"],
+["What is a risk of relying only on service counts?","Staff maximise attendance figures while ignoring complex needs. What concern arises?","Measured outputs may displace service quality","Attendance always proves long-term change","All measurement is inherently useless","There can be no ethical implications","量化指標有用途，但過度依賴可能忽略關係、複雜需要及長期改變。"],
+["How can organisational culture affect practice?","A manager encourages testing ideas and learning from feedback. What is being supported?","Space for innovation and professional judgement","A change in the registration ordinance's historical date","Automatic approval of every intervention","The elimination of all role boundaries","講義要求考慮機構文化、管理風格及團隊是否支持創新。"],
+["Why do power and position within an agency matter?","A frontline worker proposes a policy change. What should be considered?","Access to influence, resources and decisions","Only the size of the worker's desk","An assumption that all roles have equal authority","Only the worker's enthusiasm","權力及職位影響倡議、資源取得及決策空間，策略需考慮機構位置。"],
+["How should an apparent conflict between instructions and ethics be handled?","A supervisor requests inappropriate disclosure. What should the worker do?","Identify the conflict and seek an accountable response","Assume every instruction overrides professional duties","Disclose everything immediately","Destroy the relevant records","延伸：應查核事實、守則、法律及程序，尋求適當諮詢並保留合理紀錄。"],
+["What is an appropriate response to unethical conduct?","A worker observes a colleague potentially harming clients. What is the best stance?","Take appropriate steps to prevent or address the conduct","Protect the colleague regardless of harm","Ignore it because it is inconvenient","Make unverified accusations on social media","講義要求採取適當行動預防、勸阻、糾正或揭露不道德行為；行動須負責任。"],
+["Why should professional labels be examined?","Young people are routinely called 'troublemakers'. What should be considered?","The values and stigma carried by the label","The claim that language is always neutral","Only the length of the word","Whether the label saves typing time","命名反映價值與權力，可能造成污名，亦影響評估及服務關係。"],
+["What does the critique of normalisation highlight?","A service requires marginalised people to fit dominant norms without question. What should be examined?","The profession's possible role in social control","The assumption that helping never involves power","The idea that every existing norm is fair","The belief that clients have no perspectives","講義引用normalizing process，提醒助人與社會控制可能並存，需要批判反思。"],
+["Which dimensions are listed as social subsystems?","A worker analyses political, legal, economic, sociocultural and technological factors. What is being examined?","The wider societal context","Only individual psychological traits","Only staff leave arrangements","Only group interaction patterns","Lecture 4列出政治、法律、經濟、社會文化及科技五方面。"],
+["Why is the economic context relevant?","An economic downturn increases unemployment and family stress. What does this show?","Economic conditions can shape service needs","Unemployment always reflects laziness","Social welfare is unrelated to economic change","Only recreational activities are needed","經濟表現、收入分配及勞工保障會影響需要，不能只作個人化解釋。"],
+["How should legal knowledge be maintained?","Child protection requirements change. What should practitioners do?","Check current legislation and relevant procedures","Rely only on decade-old notes","Use social media rumours as legal authority","Assume clients know every legal duty","講義要求留意香港法例修訂。實際適用範圍及責任須查現行法律及正式指引。"],
+["What is a major risk of using public AI tools with client information?","A worker uploads identifiable case notes to an unapproved chatbot. What is the primary concern?","Confidentiality and data protection","Automatic transfer of professional responsibility","Guaranteed improvement in accuracy","A purely cosmetic formatting issue","延伸：上載可識別資料可能涉及私隱、保密及資料安全風險，須依機構政策處理。"],
+["How should AI-generated practice advice be used?","An AI system suggests a plausible intervention. What should the worker do?","Verify it and retain professional responsibility","Treat it as an official directive","Assume fluent wording proves accuracy","Allow the system to decide without review","延伸：AI可能出錯或有偏差，不能取代專業核實、情境判斷及問責。"],
+["Why is the self a relevant practice context?","A worker notices personal beliefs shaping judgements of a family. What is needed?","Reflection on personal values and bias","A claim that professionals have no biases","A demand that the family adopt those beliefs","The conversion of preferences into agency rules","自我反思協助分辨個人感受、偏見與專業責任，避免把價值強加案主。"]
 ]},
-{id:"l5",title:"L5｜生態觀點與三層介入",date:"22/10",source:"Lecture 5可見文字；微觀、中觀、宏觀及介入例子為框架延伸。",rows:[
-["生態觀點的核心是甚麼？","評估失業者時同時看其資源與就業環境，採用甚麼？","人與環境的互動","只看人格缺陷","只看診斷名稱","只看年齡","生態觀點重視人與環境之間的相互作用。"],
-["生態觀點如何看待案主？","把案主放回家庭、文化及社會脈絡，是哪種理解？","人在生活環境之中","完全孤立的個體","只有疾病的載體","不受環境影響的人","案主應在life-space environments中被理解。"],
-["生態觀點如何連結治療與改革？","社工既支援情緒又改善資源障礙，整合的是甚麼？","個人支援與環境改變","只處理症狀","只要求服從","排除社會改革","講義指出此觀點整合treatment及reform。"],
-["系統觀點要求超越甚麼？","案主因缺課求助，社工亦查家庭與校園關係，是超越甚麼？","表面呈現的問題","所有服務目標","所有案主觀點","基本安全需要","不能只停留於presenting problem，須了解生活關係的複雜性。"],
-["Wholeness強調甚麼？","夫婦互動不能只由兩人個別特質解釋，体现甚麼？","整體不只是部分相加","各部分互不相關","只看其中一人","拆開後已完全理解","整體包含關係與互動模式，不能只靠部分特性解釋。"],
-["Relationship概念關注甚麼？","孩子行為與父母回應互相影響，應分析甚麼？","成員間的關係模式","只計算人數","只看個別智力","只查家庭收入","系統問題與變項之間的關係和排列模式有關。"],
-["Equilibrium表示甚麼？","家庭一人改變後其他成員調整以維持平衡，屬甚麼？","系統尋求平衡","所有系統永不改變","平衡必定健康","沒有互相影響","系統可能嘗試恢復平衡，但原有平衡未必有利。"],
-["系統平衡是否必定理想？","家庭維持表面安靜卻壓抑受害者，應如何理解？","穩定不等於健康","安靜代表沒有問題","平衡就是公平","不可作任何介入","延伸：系統穩定可能同時維持不利或不公平的模式。"],
-["整體評估應包括甚麼？","案主困擾受家庭、文化及居住環境影響，評估應怎樣？","多方面生活脈絡","只看症狀分數","只看社工印象","只看一次對話","講義強調holistic view及多個環境面向。"],
-["微觀介入通常以甚麼為焦點？","社工與一名照顧者進行情緒及解難輔導，偏向哪層？","個人及直接互動","公共政策改革","全港資源分配","立法倡議","延伸框架：微觀多涉及個人、家庭及直接服務互動。"],
-["中觀介入通常包括甚麼？","社工改善機構服務流程及組織支持，偏向哪層？","群體、組織與網絡","只有個人症狀","全國立法","私人內心獨白","中觀常涉及小組、組織及局部網絡；界線須配合課堂用法。"],
-["宏觀介入通常關注甚麼？","社工倡議改善福利政策及制度，偏向哪層？","政策及社會結構","個別面談技巧","案主服藥提醒","單次情緒表達","宏觀關注政策、制度及較廣泛的社會改變。"],
-["三層介入的關係是甚麼？","照顧者服務同時有輔導、支援網絡及政策倡議，说明甚麼？","不同層面可互相配合","每次只能選一層","宏觀必須排除微觀","中觀沒有作用","三層可整合，回應同一問題的不同成因。"],
-["循環互動的理解是甚麼？","父母批評與孩子反抗互相加強，最適合怎樣理解？","互相影響的循環","單一線性責任","完全無關的行為","只由孩子天性決定","延伸：系統觀點有助辨識相互維持的互動模式。"],
-["環境資源包括甚麼？","評估案主可用的親友、學校及社區服務，是評估甚麼？","支援與資源網絡","只有人格特質","只有病歷","只有考試成績","環境不只有壓力，也包含可用資源及保護因素。"],
-["人與環境不匹配可能表示甚麼？","輪椅使用者被樓梯阻礙外出，主要顯示甚麼？","環境障礙限制參與","個人缺乏動機","只需改變性格","服務沒有作用","問題可能源於環境與需要不配合，而非個人不足。"],
-["優勢評估應重視甚麼？","案主雖有困難，但已有互助經驗，應記錄甚麼？","能力、資源及保護因素","只記缺陷","只記失敗","忽略案主經驗","延伸：優勢取向避免以問題完全定義案主。"],
-["跨系統連結有何用途？","社工協調學校、家庭及醫療服務，主要做甚麼？","改善支援之間的連接","增加案主標籤","取代所有專業","取消案主參與","多系統協調可減少服務斷裂，須兼顧同意及保密。"],
-["改變系統一部分可能怎样？","學校提供彈性安排後家庭壓力下降，反映甚麼？","一處改變可影響其他部分","各系統永不相連","只有學校受影響","證明所有問題已解決","講義指出一部分改變會影響系統其他部分。"],
-["聯合訪談能帶來甚麼資料？","夫婦共同面談時出現互動模式，提供甚麼？","關係互動的評估資料","必定比個別面談安全","不需考慮同意","只提供人口數據","講義舉共同面談例子；延伸注意安全、權力及個別需要。"],
-["聯合面談是否一律適合？","懷疑存在家庭暴力，社工安排共同面談前應做甚麼？","先評估安全與權力差異","一律直接共同面談","讓施暴者決定","忽略受害者意願","延伸：不能把整體評估原則誤用為一律共同面談。"],
-["社會問題分析應避免甚麼？","把所有貧窮都歸咎個人選擇，忽略了甚麼？","制度與環境因素","個人出生月份","活動宣傳技巧","社工職稱","生態觀點要求考慮人與環境互動，而非單一歸因。"],
-["介入計劃應怎樣設定？","識別個人、機構及政策障礙後，應怎樣規劃？","按需要設定多層目標","只選最容易的活動","所有案主用同一方案","不作成效評估","介入應與評估及目標相連，不是只列活動清單。"],
-["資源轉介前應考慮甚麼？","案主獲轉介但語言及交通不便，顯示要查甚麼？","資源是否實際可及","名單是否夠長","機構標誌是否漂亮","是否不用跟進","資源存在不等於案主能使用，需評估實際障礙。"],
-["多層介入成效如何檢視？","服務同時改變案主壓力及機構流程，應怎樣評估？","檢視不同層面的目標","只數活動照片","只問社工滿意度","只看一次出席","延伸：不同層面需相應指標及案主觀點，避免只量度單一產出。"]
+{id:"l5",title:"L5｜Ecology and Intervention",date:"22/10",note:"依據Lecture 5可見文字；三層介入例子、優勢評估及安全注意為延伸。",rows:[
+["What is central to an ecological perspective?","A worker considers a person's coping and barriers in the labour market. What is being examined?","Transactions between people and environments","Personality as the only cause","Diagnosis without social context","Age as a complete explanation","生態觀點重視人與環境的互動，不把問題歸於單一個人特質。"],
+["How is a client viewed in an ecological approach?","A worker explores family, culture and housing around a client's difficulties. What view is being used?","The person within a life-space environment","The person as entirely isolated","The person as unaffected by surroundings","The person as only a diagnostic category","講義指出案主不是孤立個體，而處於其生活環境之中。"],
+["What does the ecological approach integrate?","A worker provides emotional support and challenges resource barriers. What is being combined?","Treatment and reform","Symptom control and nothing else","Compliance and punishment","Assessment without intervention","講義指出生態觀點整合treatment與reform，兼顧個人與環境改變。"],
+["Why look beyond the presenting problem?","A referral concerns absence from school, but the worker also explores family and peer relationships. Why?","To understand interconnected life circumstances","To avoid discussing the client's concern","To eliminate all service goals","To replace assessment with speculation","表面問題未必顯示全部成因，須評估生活脈絡中的複雜關係。"],
+["What does wholeness emphasise?","A couple's interaction cannot be understood from two personality profiles alone. What principle is illustrated?","The whole is more than isolated parts","Parts never influence one another","One member explains the entire system","Counting members fully explains relationships","整體不只是個別部分相加，還包括互動及關係模式。"],
+["What does a systems focus on relationships involve?","A child's behaviour and parental responses reinforce one another. What should be assessed?","Patterns of interaction among members","Only the number of people present","Only one person's test score","Only the date of the referral","系統觀點重視變項之間的關係及互動模式，而非只列出因素。"],
+["What does equilibrium refer to?","After one family member changes behaviour, others adjust to restore familiar patterns. What is illustrated?","A system's tendency to regain balance","A guarantee that systems never change","Proof that existing arrangements are healthy","The absence of mutual influence","Equilibrium指系統尋求或恢復平衡；平衡不代表理想、健康或公平。"],
+["Is system stability necessarily desirable?","A family remains quiet by silencing a victim. How should the stability be understood?","Stability may maintain harmful patterns","Quietness proves safety","Balance always means fairness","Intervention is therefore unnecessary","延伸：有害模式亦可保持穩定，不能把平衡當成唯一介入目標。"],
+["What does a holistic assessment include?","Distress is affected by housing, culture and family relationships. Which assessment is best?","Multiple relevant life domains","Only a symptom score","Only the worker's first impression","Only the client's age","整全評估須按需要涵蓋生活不同面向，不只看單一分數或標籤。"],
+["Which intervention is primarily micro-level?","A worker offers individual coping support to a caregiver. Which level is most directly involved?","Direct work with an individual","Territory-wide policy reform","National resource allocation","Legislative advocacy","延伸分類：微觀通常涉及個人、家庭及直接互動；實際界線須配合課堂用法。"],
+["Which intervention is primarily mezzo-level?","A worker improves an agency's referral network and team procedures. Which level fits best?","Organisational and network intervention","Only an individual's internal feelings","National legislation","International treaty reform","中觀常涉及群體、組織及局部服務網絡，不同教材分類可能略有差異。"],
+["Which intervention is primarily macro-level?","Workers advocate changes to welfare eligibility policy. Which level is most relevant?","Policy and structural intervention","Individual interview practice","A private coping exercise","A single supportive conversation","宏觀介入重視政策、制度及較廣泛的社會結構。"],
+["How should the three intervention levels relate?","A caregiver project combines counselling, peer support and policy advocacy. What does this show?","Levels can complement one another","Only one level can be used in a service","Macro work must exclude direct practice","Group work makes policy irrelevant","三層介入可以互相配合，回應同一問題的不同成因及後果。"],
+["What does circular interaction mean?","Criticism increases withdrawal, which triggers further criticism. What is the best description?","A mutually reinforcing interaction pattern","A completely unrelated series of events","A fixed trait in only one person","A pattern with no possibility of change","延伸：循環理解關注回應如何互相維持，不等於所有人責任完全相同。"],
+["What may environmental resources include?","A worker maps relatives, schools and community organisations. What is being identified?","Potential support networks and resources","Only personality characteristics","Only medical symptoms","Only academic performance","環境除了壓力及障礙，亦包括可動員的資源與保護因素。"],
+["What can person–environment mismatch involve?","A wheelchair user cannot enter a building because it has only stairs. What is most relevant?","An environmental barrier to participation","A lack of personal motivation","A need to change personality","Proof that support cannot help","問題可能來自環境不配合需要，而非個人的態度或能力不足。"],
+["What should a strengths assessment identify?","A client facing hardship has organised mutual aid before. What should the worker recognise?","Existing capacities and protective resources","Only deficits","Only past failures","Only risk labels","延伸：優勢評估重視案主已有能力、資源及經驗，避免以問題完全定義案主。"],
+["What is the purpose of cross-system coordination?","A worker links school, family and health services with appropriate consent. What is the main purpose?","Reducing gaps and improving connected support","Replacing every profession","Increasing unnecessary labels","Removing the client's voice","多系統協調可減少服務斷裂，同時須注意同意、私隱及角色界線。"],
+["What can change in one system component produce?","Flexible school arrangements reduce stress at home. What does this illustrate?","Changes can affect other connected parts","Systems are completely independent","Only schools can be affected","One change proves all problems are resolved","系統部分相互關聯，一處改變可影響其他部分，但不代表所有問題已解決。"],
+["What can a conjoint interview reveal?","A worker observes how a couple responds to each other in a joint session. What information is gained?","Interactional assessment information","Proof that joint sessions are always safe","Permission to ignore individual wishes","Only demographic information","講義以共同面談說明整體互動資料的價值；不表示所有情況都應共同面談。"],
+["What should be considered before a joint family interview?","Domestic violence is suspected. What is the priority before arranging a joint session?","Safety and unequal power","A rule that joint sessions are always required","The convenience of the alleged perpetrator","Avoiding any individual contact","延伸：共同面談須先評估安全、暴力及權力差異，不能機械套用系統原則。"],
+["What is wrong with explaining poverty only through personal choices?","A worker ignores wages, housing costs and discrimination. What is missing?","Structural and environmental analysis","The client's birth month","The agency's logo","The worker's preferred hobby","生態分析須兼顧人與環境，單一個人歸因可能忽略重要制度因素。"],
+["How should intervention goals follow ecological assessment?","Assessment identifies personal stress and organisational barriers. What is the best plan?","Set linked goals at relevant levels","Select activities only because they are easy","Use an identical plan for every client","Avoid outcome evaluation","介入須由評估及需要推導，並把不同層面的目標連結起來。"],
+["What determines whether a referral is practically useful?","A service exists but the client cannot afford transport or understand its language. What must be assessed?","Actual accessibility","The length of the referral list","The attractiveness of the organisation's logo","Whether follow-up can be avoided","資源存在不等於實際可用，須評估費用、交通、語言及資格等障礙。"],
+["How should a multi-level intervention be evaluated?","A project targets client stress and agency procedures. What evaluation is appropriate?","Assess changes relevant to each level's goals","Count photographs only","Use staff satisfaction as the sole indicator","Assume attendance proves every outcome","延伸：不同層面應有相應成效指標，並包括案主觀點，不能只看活動產出。"]
 ]},
-{id:"l6",title:"L6｜知識、技巧、價值與倫理",date:"29/10｜重點",source:"Lecture 6可見文字；倫理推理及知識運用情境包含延伸。",rows:[
-["KVS中的K代表甚麼？","社工運用理論理解案主處境，主要涉及甚麼？","Knowledge","Kindness","Kinetics","Kinship","KVS是Knowledge、Values、Skills。"],
-["KVS中的V代表甚麼？","社工以尊嚴、公義及人權指引判斷，主要涉及甚麼？","Values","Volume","Visibility","Victory","價值提供專業方向，不能只由个人喜好決定。"],
-["KVS中的S代表甚麼？","社工使用提問、聆聽及小組帶領方法，主要涉及甚麼？","Skills","Status","Salary","Speed","技巧涉及如何把專業判斷付諸實踐。"],
-["CSWE對能力的重點是甚麼？","社工在特定文化情境整合知識、價值與技巧，体现甚麼？","整合並運用於實務","只背誦定義","只累積活動人次","只依年資判斷","講義引用能力是有目的、專業及文化回應的整合應用。"],
-["Knowing what主要表示甚麼？","學生能說明依附理論的主要概念，屬甚麼？","理解內容","分析原因","實際操作","制度問責","講義以knowing what對應understand。"],
-["Knowing why主要表示甚麼？","社工分析家庭衝突形成的原因，屬甚麼？","分析與解釋","只認出名詞","只執行步驟","只填寫日期","講義以knowing why對應analyze。"],
-["Knowing how主要表示甚麼？","學生知道如何敏感地結束面談，屬甚麼？","實踐與操作","只列理論名稱","只背年份","只辨認職稱","講義以knowing how對應practice。"],
-["命題知識的典型例子是甚麼？","學生用Maslow需要層次解釋行為，主要用了甚麼？","理論與可論證主張","純粹個人回憶","單次感官印象","未經檢視的流言","Propositional knowledge涉及對事物的主張及理據。"],
-["命題知識是否可能有錯？","某理論在新研究下需修訂，说明甚麼？","知識主張須接受檢視","所有理論永遠正確","有名作者必定無誤","課本不能被批判","命題知識需要理據，亦可能被新證據修訂。"],
-["實踐知識的典型內容是甚麼？","社工知道如何帶領小組討論，主要是甚麼？","如何實施的知識","純粹個人價值","只有抽象理論","只有統計名詞","Practical knowledge強調操作、方法及實施。"],
-["個人知識主要源自甚麼？","照顧家人的經驗幫助社工理解照顧壓力，屬甚麼？","生活經驗與體會","只有認可標準","只有機構程序","只有文獻定義","Personal knowledge包含生活經驗、智慧及直覺。"],
-["專業知識如何形成？","社工把理論、方法與經驗結合，屬哪種知識？","整合命題、實踐及個人知識","只有自傳經驗","只背誦守則","只靠一種技巧","講義把professional knowledge描述為三類知識的整合。"],
-["Performative knowledge著重甚麼？","學生在真實面談展現整合能力，最接近甚麼？","實際表現中的知識運用","只有書面定義","只有生活回憶","只有課程名稱","講義強調相關知識領域在實際performance中的展現。"],
-["正式知識的典型來源是甚麼？","社工引用經審查研究及理論，屬哪類來源？","有系統的研究與理論","未核實的傳聞","單次個人猜測","純粹習慣","延伸：formal knowledge常指經系統整理及認證的知識。"],
-["非正式知識應如何使用？","同工經驗提示有效做法，社工應怎樣？","結合證據並檢視情境","一律當普遍真理","完全不用評估","取代所有案主意見","延伸：經驗有價值，但需反思及與其他知識互相檢視。"],
-["個人經驗在實務中的限制是甚麼？","社工稱「我經歷過，所以你一定跟我一樣」，問題是甚麼？","把自身經驗過度推論","個人經驗完全無用","理論永不適用","案主必須接受","經驗可增進理解，但不同案主的情境及意義可能不同。"],
-["負面經驗為何也可有用？","社工反思自己曾被不尊重的求助經驗，可以增加甚麼？","对求助處境的理解","對案主的控制","永久拒絕服務","自動取得專門資格","講義提示正面及負面經驗都可透過反思促進理解。"],
-["理論在實務中的合適角色是甚麼？","社工用依附理論提出假設並查證，体现甚麼？","協助理解而非機械套用","代替案主敘述","保證所有人一樣","取消專業判斷","理論提供分析工具，但需與情境、證據及案主經驗對照。"],
-["技巧是否可以脫離價值？","社工用高超說服技巧操控案主，缺少甚麼？","倫理及價值引導","更多宣傳","更快打字","更多活動照片","熟練技巧本身不等於合乎倫理的專業能力。"],
-["倫理困境通常涉及甚麼？","保密與防止嚴重傷害出現張力，屬甚麼？","不同責任或價值的衝突","單純不喜歡工作","只是不懂排版","必然沒有合理選擇","延伸：倫理困境常須平衡多項正當責任，而非只找方便方法。"],
-["倫理推理應包括甚麼？","面對價值衝突，社工較合適的做法是甚麼？","釐清事實、責任及選項","只按個人情緒","不詢問任何資料","立即公開所有內容","延伸：結合事實、守則、法律、諮詢及後果作合理判斷。"],
-["自決原則最支持甚麼？","案主在了解選項後參與服務決定，体现甚麼？","知情參與及自主選擇","社工包辦所有決定","永不說明風險","把責任全部推走","延伸：自決需有資訊與實際選擇，也須考慮安全及法律限制。"],
-["知情同意需要甚麼？","案主未理解服務及資料用途便簽名，缺少甚麼？","充分理解與自願","較漂亮的簽名","更多表格頁數","口頭服從即可","延伸：簽名不等於真正理解；須說明目的、限制、風險及選擇。"],
-["保密應如何理解？","社工承諾「任何情況都不披露」，問題是甚麼？","忽略法律及安全限制","承諾必定正確","保密只適用紙本","所有資料均應公開","延伸：保密重要，但須說明適用的法律及安全例外，避免絕對承諾。"],
-["督導在倫理判斷中有何作用？","社工不確定界線風險，應尋求甚麼？","專業諮詢及反思支持","自動免責證明","取代所有案主意見","隱藏問題的方法","督導有助檢視判斷，但不免除社工本身責任。"],
-["紀錄倫理判斷有何用途？","社工寫明資料、選項及決定理據，主要支持甚麼？","問責與持續檢視","只增加文件重量","保證永不被質疑","代替實際跟進","延伸：適當紀錄可支持透明、延續服務及事後檢視。"]
+{id:"l6",title:"L6｜Knowledge, Skills and Values",date:"29/10｜重點",note:"依據Lecture 6可見文字；倫理推理、知情同意及保密原則為延伸。",rows:[
+["What does K represent in KVS?","A worker uses attachment theory to understand relationships. Which component is most directly involved?","Knowledge","Kindness","Kinship","Kinetics","KVS是Knowledge、Values及Skills。理論理解主要屬知識面向，但實務須整合三者。"],
+["What does V represent in KVS?","A worker uses dignity and justice to guide a decision. Which component is central?","Values","Volume","Visibility","Victory","Values是專業價值，為判斷及介入提供倫理方向。"],
+["What does S represent in KVS?","A worker uses active listening and group facilitation. Which component is most directly involved?","Skills","Status","Salary","Speed","技巧指如何實施專業工作，不只限於面談，也包括小組及活動組織。"],
+["What is central to the lecture's definition of competence?","A worker purposefully integrates knowledge, values and skills in a culturally responsive situation. What is demonstrated?","Integrated application in practice","Memorisation without application","Seniority without evidence","Activity volume without judgement","講義引用CSWE，強調有目的、專業、文化回應地整合及運用知識、價值與技巧。"],
+["What is 'knowing what' mainly associated with?","A student can explain the main concepts of a theory. Which form of knowing is illustrated?","Understanding","Analysing causes","Implementing a procedure","Conducting organisational discipline","講義把knowing what與understand對應，重點是理解內容。"],
+["What is 'knowing why' mainly associated with?","A worker explains factors contributing to family conflict. Which form of knowing is illustrated?","Analysis","Recognition of a term only","Mechanical copying","Recording a date","Knowing why重視原因、理據及分析，不只是知道名詞。"],
+["What is 'knowing how' mainly associated with?","A student can sensitively end a difficult conversation. Which form of knowing is illustrated?","Practical implementation","Listing theories only","Memorising historical dates","Naming professional bodies","Knowing how著重如何付諸實踐，與操作及技巧有關。"],
+["Which is an example of propositional knowledge?","A student uses Maslow's hierarchy to explain needs. What type of knowledge is being used?","A theoretical claim supported by reasons","A personal memory alone","An unexplored feeling","An unverified rumour","命題知識涉及對事物的主張及其理據，理論和模型是典型例子。"],
+["Can propositional knowledge be mistaken?","New findings challenge an established model. What is the best response?","Re-examine the claim and its justification","Assume theories can never be revised","Accept authority without question","Reject all research permanently","命題知識須有理據，也可能被修訂，不能因長期使用或作者有名便視為絕對真理。"],
+["What is practical knowledge concerned with?","A worker knows how to facilitate a productive group discussion. Which knowledge type is central?","How to implement action","Only abstract propositions","Only personal moral preferences","Only institutional history","Practical knowledge重視實施方式，如面談、小組帶領及活動組織。"],
+["What commonly contributes to personal knowledge?","A worker reflects on caring for a relative. Which source of knowledge is involved?","Lived experience and personal understanding","Only accreditation standards","Only published statistics","Only administrative rules","Personal knowledge包括生活經驗、智慧及直覺，須透過反思使用。"],
+["How does the lecture describe professional knowledge?","A worker combines theory, methods and life experience. What is being formed?","Integration of propositional, practical and personal knowledge","Personal history without other inputs","Rules without interpretation","One technique used for every client","講義把professional knowledge描述為命題、實踐及個人知識的整合。"],
+["What does performative knowledge emphasise?","A student demonstrates integrated knowledge during an actual interview. What is most relevant?","Knowledge expressed in actual performance","Only written definitions","Only course titles","Only autobiographical memories","Performative knowledge重視知識在實際表現中的展現，而非僅能口述。"],
+["Which is a typical source of formal knowledge?","A worker consults systematically developed research and theory. What source is being used?","Organised and examined knowledge","Unverified hearsay","A single guess","Habit without review","延伸：正式知識通常指經系統整理、研究或認證的內容；仍須評讀品質。"],
+["How should informal practice knowledge be used?","An experienced colleague recommends a method. What should the worker do?","Examine it alongside evidence and context","Treat it as universally true","Ignore client preferences","Assume evaluation is unnecessary","延伸：實務智慧有價值，但不能不經檢視便普遍化，須與證據及案主情境對照。"],
+["What is a limitation of personal experience?","A worker says, 'I experienced this, so your experience must be identical.' What is the problem?","Overgeneralising from one's own experience","Using any personal reflection at all","Considering client differences","Seeking additional information","自身經驗可增進同理，但不能代表所有案主，須尊重個別意義與處境。"],
+["How can negative experiences contribute to learning?","A worker reflects on having felt dismissed when seeking help. What may this improve?","Understanding of the experience of seeking support","The right to control clients","An exemption from formal education","A reason to reject all services","講義指出正面及負面經驗均可有用，關鍵是反思，而非直接把經驗套在案主身上。"],
+["What is an appropriate role for theory in practice?","A worker uses a theory to generate and test an assessment hypothesis. What is the theory doing?","Guiding understanding without replacing assessment","Overriding every client account","Proving all people are the same","Eliminating the need for judgement","理論提供理解及分析工具，但須與案主經驗、證據及情境互相檢視。"],
+["Are technical skills sufficient for ethical practice?","A worker uses persuasive skills to manipulate a client. What is missing?","Ethical and value-based direction","More publicity","Faster typing","A larger activity budget","熟練技巧不一定合乎倫理；專業能力須整合價值、知識及技巧。"],
+["What commonly characterises an ethical dilemma?","Confidentiality and prevention of serious harm pull in different directions. What is illustrated?","Tension between important duties or values","A formatting problem","A simple dislike of paperwork","Proof that no reasoned response is possible","延伸：倫理困境常涉及正當責任之間的張力，須作有理據的判斷。"],
+["What should ethical reasoning include?","A worker faces conflicting responsibilities. What is the best initial approach?","Clarify facts, duties, options and relevant guidance","Act only on personal emotion","Avoid gathering further information","Publicise every detail immediately","延伸：倫理推理須結合事實、守則、法律、選項、諮詢及後果，而非只憑直覺。"],
+["What best supports client self-determination?","A client understands available options and participates in choosing support. What is reflected?","Informed participation and agency","Professional control of every decision","Withholding relevant information","Abandoning the client to manage alone","延伸：自決需要資訊、參與及實際選擇，也須考慮法律與安全限制。"],
+["What is necessary for informed consent?","A client signs a form without understanding the service. What is missing?","Sufficient understanding and voluntary agreement","A more attractive signature","A longer form","Automatic acceptance of professional authority","延伸：簽名不等於知情同意；須以案主能理解的方式說明服務、風險及限制。"],
+["Which view of confidentiality is most defensible?","A worker promises never to disclose anything under any circumstances. What is wrong?","It ignores possible legal and safety limits","It makes the promise legally universal","It applies only to paper files","It proves all information must be public","延伸：保密重要，但不應作沒有例外的承諾；具體披露責任須查現行法例及守則。"],
+["What is a useful role of supervision in ethical practice?","A worker is uncertain about a boundary issue. What can supervision provide?","Structured reflection and professional consultation","Automatic immunity from responsibility","A substitute for every client preference","A way to conceal all concerns","督導有助反思、諮詢及檢視判斷，但不會自動免除社工責任。"],
+["Why document the reasoning behind an ethical decision?","A worker records evidence, options and the final rationale. What does this support?","Accountability and later review","A guarantee against any complaint","A replacement for follow-up","The removal of client participation","延伸：適當紀錄支援透明、延續服務及問責，但不能取代實際行動。"]
 ]},
-{id:"l7",title:"L7｜專業現況與趨勢",date:"5/11｜重點",source:"Lecture 7可見文字；研究評讀、成效及共同設計方法包含延伸。",rows:[
-["文化敏感度包含哪三方面？","社工學習文化、反思偏見並練習溝通，涵蓋甚麼？","態度、知識與技巧","收入、年資與職級","速度、成本與數量","規則、懲罰與服從","講義以attitude、knowledge及skills構成文化敏感度。"],
-["文化知識需要了解甚麼？","社工了解不同社群的求助觀念，是學習甚麼？","世界觀、價值與生活影響","只背國籍名稱","用外貌猜測信念","把所有人視為相同","文化知識涉及世界觀、習俗及其對生活和求助的影響。"],
-["文化敏感的態度包括甚麼？","社工察覺自己對少數族裔的先入觀念，應做甚麼？","反思自身偏見","堅持偏見正確","避免接觸差異","替所有人決定","講義強調awareness about our own bias及尊重差異。"],
-["文化溝通技巧主要目標是甚麼？","社工調整語言及互動方式以表達尊重，体现甚麼？","合適溝通與服務參與","強迫使用社工語言","忽略案主理解","只增加專業術語","技巧包括尊重、關懷及促進服務使用。"],
-["避免刻板印象應怎樣？","社工知道某文化常見習俗後，仍應怎樣？","詢問個人的具體經驗","假定所有成員相同","拒絕了解文化","按族裔直接診斷","文化知識提供參考，不能代替個別評估。"],
-["文化差異可涉及哪些範圍？","案主的語言、性傾向、家庭及遷移經驗不同，说明甚麼？","多樣性不只涉及族裔","文化只有國籍","家庭不屬文化脈絡","性傾向與尊重無關","Lecture 7開首列出多種差異面向。"],
-["語言障礙可能帶來甚麼？","案主聽不懂服務解說而未能求助，屬甚麼？","服務可及性障礙","案主沒有需要","案主必然不合作","社工毋須調整","延伸：語言影響理解、同意及服務取得。"],
-["使用傳譯應重視甚麼？","敏感面談需傳譯，首先應考慮甚麼？","準確、保密與適合性","只求最快","讓幼童代譯即可","毋須取得理解","延伸：合適傳譯須注意能力、角色、私隱及案主選擇。"],
-["文化回應的服務應怎樣？","標準方案不合案主生活及信念，應怎樣？","與案主討論合適調整","強迫完全照原方案","放棄所有專業標準","視文化為缺陷","調整須兼顧案主、證據、專業判斷及本地情境。"],
-["EBSW整合哪些要素？","社工結合研究、經驗及案主偏好選方案，屬甚麼？","證據、專業判斷與使用者偏好","只有最新論文","只有主管意見","只有傳統習慣","講義明確指出研究證據需結合實務專長及服務使用者偏好。"],
-["實證知情實務是否等於照抄研究？","外國研究有效，香港社工仍評估本地適用性，原因是甚麼？","須結合情境及專業判斷","研究完全沒有價值","只用個人直覺","永遠拒絕外國研究","Evidence-informed practice不是機械複製研究。"],
-["選擇介入時對權威應如何？","著名專家推薦方法，但證據薄弱，應怎樣？","審查理據而非盲從","有名便必然有效","不需看案主需要","資歷可取代研究","講義比較常識、權威、傳統及科學驗證，強調有根據的選擇。"],
-["研究問題應怎樣提出？","社工想知道何種支援可減少青年焦慮，先要甚麼？","清晰可查證的實務問題","只找支持自己的資料","先保證結果","只問活動是否好玩","延伸：清晰問題有助搜尋及比較相關研究。"],
-["搜尋證據應怎樣？","社工選方案前查找多個可靠研究來源，体现甚麼？","有系統地尋找相關證據","只看第一個廣告","只聽一位朋友","只看宣傳標語","延伸：證據搜尋應具相關性與可靠性，不宜只憑方便。"],
-["評讀研究應關注甚麼？","一項研究樣本小且流失率高，需檢查甚麼？","方法品質與限制","作者照片","文章排版","標題是否吸引","研究品質與偏差影響對结果的信任程度。"],
-["研究結果可否直接普遍化？","研究只涵蓋特定成人群體，能否直接用於所有青年？","須評估適用群體與情境","一律完全適用","只要同城便適用","研究標題相近便適用","延伸：外在適用性須考慮樣本、背景及服務條件。"],
-["CBT在講義中的例子说明甚麼？","某些焦慮問題可受惠於CBT，對社工有何啟示？","按問題及證據選介入","CBT適合所有問題","CBT永遠優於所有方法","不需專業訓練","講義稱CBT可對某些焦慮情況有益，不能推成萬用方案。"],
-["使用者偏好在實證實務中有何地位？","研究支持某方案，但案主不接受，應怎樣？","討論偏好及可行替代","忽略案主意見","宣布案主沒有理性","停止所有協商","使用者偏好是整合的一部分，應共同作知情決定。"],
-["本地情境為何重要？","外國方案需要香港未有的資源，應考慮甚麼？","資源及制度的適用性","只翻譯名稱","保證原樣照搬","本地條件完全無關","實務應結合香港資源、制度、文化及服務條件。"],
-["介入後為何仍要評估？","研究支持方案但本服務成效未知，應做甚麼？","檢視本地实施及結果","不再收集資料","只引用研究即可","假定必定成功","延伸：研究支持不代表每次應用都有相同效果。"],
-["服務產出與成效的區別是甚麼？","完成十次小組與壓力下降，兩者應如何區分？","活動提供量與實際改變","兩者完全相同","照片與廣告","成本與薪酬","延伸：outputs是服務產出；outcomes是相關改變。"],
-["共同設計強調甚麼？","機構邀社區成員一起決定新服務，屬甚麼？","與使用者共同規劃","先定案再通知","只由資助者決定","只做一次宣傳","講義提出與社區co-design新服務。"],
-["創新計劃是否只求新奇？","新服務形式特別但不回應需要，缺少甚麼？","需要、效果與可持續性","更多新名稱","更昂貴設備","更多口號","創新須回應需要、評估效果並考慮維持。"],
-["短期資助完結前應考慮甚麼？","有效計劃即將失去資助，應提早處理甚麼？","服務可持續性","只增加結業照片","假定資助永不停止","停止檢視資源","講義明確提出如何超越短期資助維持成功計劃。"],
-["文化與實證實務的關係是甚麼？","證據支持的服務仍要尊重語言與家庭差異，说明甚麼？","兩者需整合而非二選一","有證據便不需文化敏感","文化完全取代研究","所有文化需同一服務","有根據的實務亦要有文化回應及使用者參與。"]
+{id:"l7",title:"L7｜Current Trends",date:"5/11｜重點",note:"依據Lecture 7可見文字；研究評讀、傳譯、產出與成效包含延伸。",rows:[
+["Which components are included in cultural sensitivity?","A worker learns about cultures, examines bias and practises respectful communication. Which set fits?","Attitudes, knowledge and skills","Income, status and seniority","Speed, cost and volume","Rules, punishment and obedience","講義以態度、知識及技巧說明文化敏感度，三方面缺一不可。"],
+["What should cultural knowledge include?","A worker explores how beliefs affect help-seeking. What is being developed?","Understanding worldviews and their daily implications","Memorisation of national flags only","Assumptions based on appearance","A belief that all group members are identical","文化知識涉及世界觀、價值、習俗及對育兒、學習、解難和求助的影響。"],
+["Which attitude supports cultural sensitivity?","A worker notices a stereotype influencing assessment. What should follow?","Reflection on personal bias","Defence of the stereotype","Avoidance of all cultural differences","A demand that the client change identity","講義強調察覺自身偏見及尊重差異，而不是只學習他人的文化。"],
+["What is a culturally sensitive communication skill?","A worker adapts explanations so a client feels respected and understands the service. What is illustrated?","Respectful and accessible communication","Using more jargon regardless of understanding","Demanding agreement with the worker's beliefs","Avoiding every question about preferences","文化技巧包括合適溝通、表達尊重與關懷，並促進服務使用。"],
+["How should cultural generalisations be used?","After learning a common custom, a worker meets a new client from that community. What is best?","Ask about the person's own experience","Assume the custom applies identically","Use ethnicity as a diagnosis","Ignore the client's explanation","文化知識只能提供參考，不能代替個別評估或形成刻板印象。"],
+["Which differences may be relevant to cultural diversity?","A service considers language, sexuality, family structure and migration history. What does this show?","Diversity extends beyond ethnicity","Culture means nationality alone","Family experience is never relevant","Only visible differences matter","Lecture 7指出差異涉及族裔、語言、性傾向、家庭及遷移經驗等。"],
+["How may language barriers affect services?","A person cannot understand an intake explanation. What is the key issue?","Access and informed participation","Proof that the person has no needs","Evidence of deliberate non-cooperation","A reason to avoid adapting communication","延伸：語言障礙影響服務可及性、理解及知情同意，不應被誤判為不合作。"],
+["What should guide the use of interpretation?","A sensitive interview requires an interpreter. Which considerations matter most?","Accuracy, confidentiality and suitability","Speed alone","Using a child automatically","Avoiding explanation of the interpreter's role","延伸：須考慮傳譯能力、角色、私隱、案主選擇及利益衝突，不能只求方便。"],
+["What is a culturally responsive adjustment?","A standard programme conflicts with a client's circumstances. What should the worker do?","Discuss appropriate adaptations with the client","Force the programme unchanged","Abandon every professional standard","Treat the client's culture as a defect","文化回應須結合案主需要、證據、專業判斷及情境，不是任意放棄標準。"],
+["What does evidence-based social work integrate?","A worker combines research, expertise and client preferences. What is illustrated?","Evidence-informed professional decision-making","Research findings used in isolation","Tradition as the only authority","Managerial opinion without review","講義強調研究證據、實務專長及使用者偏好的整合，不能只看論文。"],
+["Does evidence-informed practice require copying a study exactly?","An overseas intervention is reviewed for local suitability before use. Why?","Context and professional judgement remain necessary","Research has no value","Intuition must replace all evidence","Foreign studies must always be rejected","實證知情實務不是機械複製；須評估研究對本地案主及資源的適用性。"],
+["How should expert authority be treated?","A famous practitioner recommends an intervention with weak support. What is best?","Examine the rationale and available evidence","Accept it solely because of reputation","Ignore client needs","Assume experience replaces evaluation","權威及經驗可提供線索，但不等於已證實有效，仍須查證及評估。"],
+["What helps begin an evidence search?","A worker wants to identify support for depressed young people. What is a useful first step?","Formulate a clear practice question","Search only for support of a preferred answer","Promise success before reviewing evidence","Select the most entertaining activity","延伸：清晰、具體的問題有助搜尋相關證據及比較介入方案。"],
+["What is a stronger approach to finding evidence?","A worker compares reliable research sources before choosing an intervention. What is illustrated?","A systematic search for relevant evidence","Reliance on the first advertisement","A decision based on one friend's opinion","Selection by promotional slogans","延伸：搜尋須兼顧相關性、可靠性及範圍，不應只挑方便或支持自己的資料。"],
+["What should critical appraisal examine?","A study has a small sample and substantial dropout. What needs attention?","Methodological quality and limitations","The author's photograph","The page colour","The attractiveness of the title","研究方法、流失及偏差會影響結果可信度；不能只看結論有沒有正面成效。"],
+["What affects the applicability of research?","A study involves a very different population. What should be assessed before use?","Similarity of participants, context and service conditions","The title alone","Whether the study is popular online","Whether the abstract is short","延伸：可轉用性涉及研究對象、制度、文化、資源及實施條件。"],
+["What does the CBT example in the lecture support?","Evidence suggests CBT can help certain anxiety conditions. What is the appropriate implication?","Select interventions according to evidence and circumstances","CBT is suitable for every possible problem","CBT always outperforms every alternative","Training is unnecessary when using CBT","講義只指出CBT可有助某些焦慮情況，不能推論為萬用或無需訓練的方法。"],
+["How should service-user preferences be handled?","A client does not accept a research-supported option. What is the best next step?","Discuss concerns and suitable alternatives","Ignore the preference","Label the client irrational","End all discussion immediately","使用者偏好屬整合的一部分，應討論原因、資訊及可行替代，促進共同決定。"],
+["Why is Hong Kong's local context relevant?","An overseas programme depends on unavailable local resources. What must be considered?","Feasibility within local systems and resources","Only translating the programme title","A guarantee that exact replication will work","The assumption that resources never matter","實務要考慮本地制度、文化、資源及服務條件，不是只翻譯名稱便可照搬。"],
+["Why evaluate an intervention after implementation?","A supported intervention is introduced in a new service. What should happen next?","Monitor implementation and relevant outcomes","Assume published results guarantee local success","Stop collecting feedback","Use the study as the only outcome evidence","延伸：外部研究支持不代表每次本地應用都有相同效果，仍須評估實施及結果。"],
+["How do outputs differ from outcomes?","A group delivers ten sessions and participants report lower stress. How should these be distinguished?","Service delivery versus changes experienced","Two identical measures","Publicity versus branding","Salaries versus office rent","延伸：十次小組是產出；壓力下降才是相關成效。出席或活動數量不能直接證明改變。"],
+["What does co-design emphasise?","Residents help define needs and shape a new service. What is illustrated?","Shared service design with users and communities","Informing users only after all decisions","Exclusive control by funders","One-way publicity","講義提出與社區共同設計服務；真正參與不只是定案後通知或象徵諮詢。"],
+["What makes innovation professionally meaningful?","A novel project attracts attention but ignores identified needs. What is missing?","A link to needs, effectiveness and feasibility","A more fashionable name","More expensive equipment","A larger publicity campaign","創新不是只求新奇，還須回應需要、評估效果及考慮可持續性。"],
+["What should be considered before short-term funding ends?","An effective pilot will soon lose its grant. What issue needs early planning?","Sustainability beyond the initial funding period","Only the closing ceremony","An assumption that funding is permanent","Avoidance of resource planning","Lecture 7明確提出如何超越短期資助維持有效計劃，包括資源及服務延續安排。"],
+["How should culture and evidence relate?","A research-supported service is adapted for language and family needs. What principle is illustrated?","Integration rather than an either-or choice","Evidence removes the need for cultural sensitivity","Culture makes all research irrelevant","Every client must receive identical delivery","文化回應與證據不是二選一，專業判斷應整合兩者及案主偏好。"]
 ]},
-{id:"l8",title:"L8｜成為具能力的社工",date:"12/11",source:"Lecture 8可見文字；四階段能力模型、CSWE及學習方法細節為延伸。",rows:[
-["能力與背誦的關係是甚麼？","學生能背定義但不能處理面談，说明甚麼？","知道不等於能有效運用","背誦必然等於全部能力","實務不需要知識","能力只看出席","專業能力重視在實際情境整合及運用知識、價值與技巧。"],
-["有意識能力模型通常有多少階段？","以知不知道自己能力及能否做到分類，通常有幾階段？","四階段","兩階段","七階段","九階段","延伸：常見模型為無意識無能力、有意識無能力、有意識有能力、無意識有能力。"],
-["無意識無能力表示甚麼？","新手不知道自己不懂風險評估，屬甚麼？","不知道自己缺乏能力","知道不足並學習","已熟练但需專注","熟练得近乎自然","延伸：此階段的挑戰是先辨識能力缺口。"],
-["有意識無能力表示甚麼？","學生發現自己不懂如何結束面談，屬甚麼？","知道自己的能力不足","不知道自己不懂","已熟练到自動化","完全毋須訓練","延伸：察覺不足可成為有目的學習的起點。"],
-["有意識有能力表示甚麼？","學生按步驟專注進行面談並能完成，屬甚麼？","能做但仍需有意識注意","不知道自己不懂","完全不能操作","所有技能都自然化","延伸：此階段能表現技巧，但需專注與練習。"],
-["無意識有能力表示甚麼？","熟練社工自然運用基本聆聽技巧，最接近甚麼？","技巧已相當熟练自然","完全沒有倫理意識","不需要任何反思","所有新情境均能處理","延伸：自然熟练不代表可停止檢視或應付所有新情境。"],
-["熟練後仍需反思的原因是甚麼？","老手習慣某做法但案主處境已變，應怎樣？","檢視習慣是否仍適用","年資已足可不檢視","拒絕任何回饋","假定每人都相同","延伸：熟练可能形成盲點，需要持續反思及更新。"],
-["L≥C中的L表示甚麼？","Revans公式談學習與變化，L是甚麼？","學習速率","法律條文數","領導職級","工作長度","講義以L表示rate of learning。"],
-["L≥C中的C表示甚麼？","Revans公式中的C指甚麼？","正在經歷的變化速率","服務成本總額","輔導次數","課程學分","講義以C表示rate of change。"],
-["L≥C的主要啟示是甚麼？","科技快速改變服務，社工學習應怎樣？","至少跟上變化速度","變化愈快學習愈少","畢業即可停止","只追求更多證書","講義指出人及機構要生存，學習速率須不低於變化速率。"],
-["挑戰性任務可促進甚麼？","學生在支持下承擔新實務任務，可提升甚麼？","能力發展與學習","自動免除督導","保證零失誤","取代所有課程","講義把challenging assignments列為學習例子；須有適當支持。"],
-["發展性關係包括甚麼？","學生透過督導及同儕回饋改進，屬哪種學習來源？","支持成長的人際關係","只靠獨自背誦","只有評分表","完全不需互動","講義列developmental relationships為學習例子。"],
-["課程與訓練的作用是甚麼？","社工参加專門工作坊及課程，主要取得甚麼？","有系統的學習機會","永久能力保證","自動取代實踐","毋須檢視的權威","講義列coursework and training，但能力需與實務整合。"],
-["CSWE能力框架可如何使用？","學生按各能力項目檢視實務表現，屬甚麼？","有架構的能力自評","香港註冊直接批准","只計工作年資","免除正式評估","Lecture 8提出可用CSWE competencies測試能力。"],
-["2022 EPAS列多少項核心能力？","按2022 CSWE EPAS整理能力清單，應有幾項？","九項","三項","五項","十二項","延伸：2022 EPAS採九項社工能力，勿與KVS三部分混淆。"],
-["專業能力的證明較適合甚麼？","要評估學生能否有效實務，應重視甚麼？","可觀察表現及多種證據","只有自稱有信心","只看出席","只看社交媒體","延伸：能力評估應以實際表現及合理證據支持。"],
-["回饋較有效的形式是甚麼？","督導指出具體行為及改進方法，屬甚麼？","具體可行的回饋","只說你不行","只讚沒有細節","只比較人格","延伸：具體回饋有助辨識差距及可實行的改進。"],
-["反思性學習應包括甚麼？","學生回顧面談的判斷、效果及替代方案，屬甚麼？","檢視經驗與改進實務","只記發生時間","只指責案主","只抄活動報告","延伸：反思不只是回憶，而是分析及修正行動。"],
-["有效學習目標應怎樣？","學生想改善提問，較適合設定甚麼？","具體可檢視的練習目標","只說我要更好","保證案主永遠滿意","只增加證書數量","延伸：具體目標能支持練習、回饋及成效檢視。"],
-["承認能力限制代表甚麼？","社工遇到不熟悉的高風險情況，應怎樣？","尋求支援並適當轉介","隱瞞不足","保證自己全能","把責任推给案主","延伸：承認限制及求助是專業責任，不是能力失敗。"],
-["跨情境轉移能力要注意甚麼？","熟悉青少年工作的社工轉到長者服務，應怎樣？","重新評估所需知識及技巧","假定所有方法相同","不用了解群體差異","只改服務名稱","延伸：已有能力可轉移，但新情境仍可能有新的學習需要。"],
-["疫情經驗對學習的啟示是甚麼？","服務由面對面轉為遙距，社工需要甚麼？","適應新方法與倫理要求","只換攝影機即可","不必檢視私隱","完全沿用所有流程","講義以COVID變化討論學習；數碼倫理細節為延伸。"],
-["平台工作者議題提醒社工甚麼？","外賣及網約車勞工面對新需要，社工應關注甚麼？","新勞動形態與社會需要","只看傳統服務對象","假定沒有勞工問題","只討論應用程式外觀","講義以內地新就業形態作例子，提醒留意新社會脈絡。"],
-["專業信心與能力的關係是甚麼？","學生很有信心但缺乏風險判斷，應如何理解？","信心不能代替能力證據","有信心便全能","不需督導","年輕必定沒有能力","延伸：自我感受須與實際表現及回饋對照。"],
-["持續能力發展最適合哪種循環？","社工設定目標、練習、收回饋並修正，屬甚麼？","持續學習與評估循環","一次考試即結束","只累積活動","只重複舊習慣","延伸：能力發展是持續過程，不只是取得一次資格。"]
+{id:"l8",title:"L8｜Becoming Competent",date:"12/11",note:"依據Lecture 8可見文字；四階段模型細節、CSWE能力數目及學習方法為延伸。",rows:[
+["How does competence differ from memorisation?","A student recalls definitions but cannot respond appropriately in an interview. What is missing?","Effective application in practice","More confidence alone","A longer list of course titles","Proof of classroom attendance","能力涉及在實際情境運用，能背誦不代表能整合判斷及技巧。"],
+["How many stages are commonly described in the conscious competence model?","A model distinguishes awareness of ability and actual ability. How many stages does the common version contain?","Four","Two","Seven","Nine","延伸：常見版本有四階段，勿與CSWE九項能力或KVS三部分混淆。"],
+["What is unconscious incompetence?","A beginner does not realise they lack risk-assessment skills. Which stage fits?","Not knowing that one lacks competence","Recognising a specific skill deficit","Performing well with deliberate attention","Performing a familiar skill automatically","延伸：無意識無能力是尚未察覺自己的不足，首先要辨識學習需要。"],
+["What is conscious incompetence?","A student realises they cannot manage an ending sensitively. Which stage fits?","Awareness of a current lack of ability","Unawareness of any difficulty","Automatic skilled performance","Complete mastery in all settings","延伸：有意識無能力代表知道不足，可成為訂立目標及接受支持的起點。"],
+["What is conscious competence?","A student performs an interview skill successfully while carefully following each step. Which stage fits?","Ability requiring deliberate attention","Unrecognised inability","Total inability despite awareness","Automatic mastery in every field","延伸：有意識有能力是能做到但仍需集中注意及練習。"],
+["What is unconscious competence?","An experienced worker uses a familiar listening skill naturally. Which stage is most relevant?","A well-practised skill performed with little conscious effort","The absence of all ethical awareness","An exemption from reflection","Guaranteed ability in every unfamiliar task","延伸：無意識有能力表示熟練自然，不代表無須反思或適用所有新情境。"],
+["Why should experienced practitioners continue reflecting?","A familiar method no longer fits a changed service context. What is needed?","Review of assumptions and habitual practice","Reliance on seniority alone","Rejection of feedback","An assumption that every client is identical","延伸：熟練亦可能帶來盲點，環境及案主需要改變時須重新檢視。"],
+["What does L represent in L ≥ C?","In Revans's learning principle, what is represented by L?","Rate of learning","Length of employment","Legal authority","Level of salary","講義以L表示rate of learning，即學習速率。"],
+["What does C represent in L ≥ C?","In Revans's formula, what change-related quantity does C indicate?","Rate of change being experienced","Cost of counselling","Number of courses completed","Level of clinical certification","C表示正在經歷的變化速率，不是成本或課程數目。"],
+["What is the implication of L ≥ C?","Technology rapidly changes service delivery. What should learning do?","Keep pace with or exceed the rate of change","Slow down as change accelerates","End when a degree is awarded","Focus only on collecting certificates","講義指出人及機構要適應，學習速度須至少跟上變化。"],
+["How can challenging assignments support learning?","A student undertakes a new task with appropriate support. What is the likely developmental value?","Stretching capability through supported experience","Eliminating every need for supervision","Guaranteeing no mistakes","Replacing all formal education","講義列challenging assignments為學習來源；挑戰須配合能力、安全及支援。"],
+["What are developmental relationships?","A student learns through supervision, mentoring and peer feedback. What source is illustrated?","Relationships that support professional growth","Only solitary memorisation","Only an examination timetable","Contacts used solely for publicity","講義列developmental relationships，細節為延伸，重點是透過支持成長的關係學習。"],
+["What can coursework and training provide?","A worker attends a structured practice workshop. What does this mainly offer?","Organised opportunities to develop knowledge and skills","Permanent competence without practice","An automatic replacement for experience","Immunity from professional review","課程及訓練提供有系統學習，但須結合應用、回饋及反思。"],
+["How can the CSWE competencies help a learner?","A student reviews practice against a competency framework. What is the purpose?","Structured identification of strengths and learning needs","Automatic Hong Kong registration","Replacement of every formal assessment","Measurement of salary entitlement","Lecture 8提及可用CSWE能力檢視水平，並非直接取得香港註冊。"],
+["How many competencies are in the 2022 CSWE EPAS framework?","A student prepares a checklist based on 2022 EPAS. How many core competencies should be included?","Nine","Three","Five","Twelve","延伸：2022 EPAS列九項社工能力；KVS則是三個共同基礎面向。"],
+["What is stronger evidence of competence?","A programme evaluates whether students can practise appropriately. What should it prioritise?","Observable performance supported by relevant evidence","Self-confidence as the sole measure","Attendance as the sole measure","Social media popularity","延伸：評估能力應看可觀察表現及多種證據，不能只用自信或出席。"],
+["What makes feedback useful for learning?","A supervisor describes a specific action and suggests a practical improvement. What is illustrated?","Specific and actionable feedback","A global judgement about personality","Praise without any detail","Comparison based only on popularity","延伸：具體、可行的回饋有助辨識差距及訂立下一步練習。"],
+["What does reflective learning involve?","A student examines an interview decision, its effects and alternatives. What is being done?","Analysing experience to improve future action","Recording only the time of the interview","Blaming the client","Copying an activity description","延伸：反思不是只記錄事件，而是分析假設、判斷、結果及可改進之處。"],
+["What is a useful learning goal?","A student wants to improve questioning. Which goal is best?","Practise a specified questioning skill and review feedback","Become better without defining how","Ensure every client is always satisfied","Collect the largest number of certificates","延伸：具體且可檢視的目標較能支持練習及評估；不可保證所有案主反應。"],
+["What is appropriate when a case exceeds current competence?","A worker encounters an unfamiliar high-risk situation. What should follow?","Seek support and consider appropriate referral","Conceal the limitation","Guarantee personal expertise","Shift all responsibility to the client","延伸：承認限制、尋求督導及合適轉介是專業責任，不是失敗。"],
+["What should be considered when moving to a new field?","A youth worker moves into older adult services. What is the best approach?","Assess transferable skills and new learning needs","Assume every method transfers unchanged","Ignore population differences","Change only the programme's name","延伸：舊能力可提供基礎，但新群體、制度及風險仍需補充學習。"],
+["What learning implication follows from pandemic-related service changes?","A service moves from in-person to online contact. What is needed?","New delivery skills and review of ethical requirements","Only a new camera","Abandonment of privacy considerations","A belief that every old procedure remains suitable","講義以COVID討論變化；延伸包括數碼溝通、可及性、私隱及風險安排。"],
+["Why consider platform-based employment in social work?","Delivery riders and ride-hailing drivers face emerging needs. What should practitioners recognise?","Changing labour arrangements can create new social needs","Only traditional client groups matter","Digital work removes every labour concern","The issue is only the appearance of an app","講義以內地新就業形態為例，提醒社工留意勞動及社會脈絡變化；不測未核實即時人數。"],
+["How should confidence relate to competence?","A student feels confident but shows weak safety judgement. What is the best interpretation?","Confidence must be checked against actual performance","Confidence alone proves expertise","Supervision is unnecessary","Ability can be inferred only from age","延伸：自信是感受，能力須以實際表現、回饋及證據檢視。"],
+["What best describes ongoing professional learning?","A worker sets goals, practises, obtains feedback and revises action. What is illustrated?","A continuing development cycle","A one-off event ending at graduation","Activity accumulation without review","Repetition of habits without reflection","延伸：持續學習是目標、行動、回饋及修正的循環，不只是一次考試或資格。"]
 ]},
-{id:"focus",title:"重點補充｜PCS／SWRB／CSWE",date:"29/10及5/11相關補充",source:"Lecture 6、7及8可見文字＋2022 CSWE EPAS框架延伸。PCS不含未核實數字及條文。",rows:[
-["PCS全名是甚麼？","香港社工教育資格認可文件PCS指甚麼？","Principles, Criteria and Standards","Professional Clinical Services","Practice Competency Survey","Public Care System","講義全稱為Principles, Criteria and Standards for Recognising Qualifications in Social Work。"],
-["PCS主要涉及甚麼？","院校準備社工資格認可評審，主要參照甚麼用途？","社工資格的認可標準","社工薪酬表","個案治療診斷","工會會員福利","PCS針對社工資格認可，不等同薪酬制度或治療手冊。"],
-["香港由哪機構訂社工資格認可要求？","課程需符合香港社工資格認可框架，相關機構是誰？","SWRB","CSWE","香港交易所","學校家教會","Lecture 6指出香港SWRB在PCS訂立相關要求。"],
-["PCS與Code of Practice的區別是甚麼？","甲談資格認可，乙談從業倫理，如何區分？","教育資格標準與實務倫理","兩者完全相同","兩者都是薪酬表","兩者都只管研究","兩類文件用途相關但不同，不能互相取代。"],
-["認可資格是否自動等於已註冊？","畢業生完成認可課程但未辦註冊，應如何理解？","資格與註冊身分不同","畢業即必然已註冊","上課即已註冊","院校可自行發RSW","取得認可資格是相關條件，實際註冊仍須按SWRB要求辦理。"],
-["查閱PCS數字要求應怎樣？","網上看到未註明版本的實習時數，應怎樣？","查官方版本及適用條件","直接當作最新要求","用其他國家數字代替","自行猜測即可","本題庫未核實PCS具體數字，不能用推測作答案。"],
-["認可應以甚麼層面核對？","同院校兩個不同課程，應如何查是否認可？","指定課程、資格及條件","只看院校名稱","只看學費","只看校園大小","不能以院校整體聲譽推論每個課程都獲認可。"],
-["社工相關學科是否一律等同社工資格？","某學位研究社會問題但非認可社工資格，应如何理解？","相關學科不必然符合註冊資格","所有社會科學都相同","所有碩士都可註冊","課程名字有社會便足夠","社會學、輔導等相關學科不自動等同指定社工資格。"],
-["CSWE全名是甚麼？","美國社工教育框架中的CSWE指甚麼？","Council on Social Work Education","Council of Social Welfare Employment","Clinical Social Work Examination","Commission for School Welfare Ethics","CSWE是Council on Social Work Education。"],
-["CSWE主要關聯哪個教育脈絡？","比較香港PCS與美國EPAS時，CSWE屬哪個脈絡？","美國社工教育認可","香港法定註冊","紐西蘭社工牌照","香港工會薪酬","CSWE與美國社工教育認可相關，不是香港法定註冊機構。"],
-["EPAS全名是甚麼？","CSWE社工教育政策及認可標準縮寫
+{id:"focus",title:"重點｜PCS · SWRB · CSWE",date:"29/10及5/11相關補充",note:"PCS用途依Lecture 6；2022 EPAS九項能力及認可比較為重點延伸，非已確認的口頭考試範圍。",rows:[
+["What does PCS stand for in the Hong Kong qualification-recognition context?","A document is titled Principles, Criteria and Standards for Recognising Qualifications in Social Work. Which abbreviation fits?","PCS","CPD","FSA","EPAS","PCS全稱為Principles, Criteria and Standards for Recognising Qualifications in Social Work。"],
+["What is the main purpose of PCS?","A programme prepares for recognition of its social work qualification in Hong Kong. Which concern is central?","Standards for recognising social work qualifications","A salary scale for all social workers","A clinical diagnostic manual","A trade union benefits scheme","PCS主要關於社工資格認可，不是薪酬、臨床診斷或工會福利文件。"],
+["Which body sets the Hong Kong requirements referred to as PCS in Lecture 6?","A course team checks the local social work qualification-recognition framework. Which body is relevant?","SWRB","CSWE","A stock exchange","A parent-teacher association","Lecture 6指出香港SWRB在PCS訂立認可資格的要求。"],
+["How do PCS and a Code of Practice differ?","One document addresses qualification recognition and another guides ethical conduct. What distinction is correct?","Educational recognition standards versus practice ethics","Two identical salary documents","Two names for a trade union constitution","A distinction between medicine and nursing","兩者同樣影響專業質素，但用途不同：資格認可與實務倫理不能混為一談。"],
+["Does completing a recognised programme automatically mean a person is registered?","A graduate has a recognised qualification but has not completed registration. What is the correct distinction?","Holding a qualification and holding registration are different","Graduation automatically proves current registration","Enrolment alone establishes RSW status","An institution can assign statutory registration independently","認可資格與已取得註冊身分不同；註冊仍須依SWRB適用要求及程序。"],
+["How should numerical PCS requirements be verified?","An online note lists placement hours without a version or source. What should the student do?","Check the official document and applicable conditions","Assume the number is current","Substitute another country's figures","Invent a plausible number","數字題必須核對官方文件、版本及適用條件。本題庫不編造未能核實的時數或比例。"],
+["What must be checked when identifying a recognised qualification?","Two programmes are offered by the same institution. What should be verified?","The specific programme, qualification and recognition conditions","The institution's name alone","The campus size","The level of tuition fees alone","不能因同院校某課程獲認可，就推定所有相關課程均獲認可。"],
+["Are all helping-related degrees equivalent to a recognised social work qualification?","A degree examines social issues but is not identified as a recognised social work qualification. What is correct?","Related subject matter alone does not establish recognition","All social science degrees are interchangeable","Every master's degree qualifies a person for registration","The word 'social' guarantees recognition","社會學、輔導及其他相關學科不自動等於指定社工資格，必須查認可要求。"],
+["What does CSWE stand for?","A US social work education document refers to CSWE. Which expansion is correct?","Council on Social Work Education","Council of Social Welfare Employment","Clinical Social Work Examination","Commission for School Welfare Ethics","CSWE是Council on Social Work Education，須與香港SWRB分辨。"],
+["Which context is most directly associated with CSWE?","A comparison links Hong Kong PCS with US EPAS. Where does CSWE fit?","US social work education accreditation","Hong Kong statutory registration","Hong Kong labour union membership","New Zealand statutory licensing","CSWE與美國社工教育認可相關，不負責香港社工法定註冊。"],
+["What does EPAS stand for?","A programme reviews CSWE's educational policy and accreditation framework. Which full title fits?","Educational Policy and Accreditation Standards","Ethical Practice and Agency Supervision","Employment Policy and Assistance Scheme","Evaluation Procedures for Adult Services","EPAS是Educational Policy and Accreditation Standards。"],
+["How do SWRB and CSWE differ in this course context?","A student says CSWE registers Hong Kong social workers. What is the best correction?","Hong Kong registration and US educational accreditation are distinct","Both are Hong Kong trade unions","CSWE replaces Hong Kong legislation","SWRB only awards US degrees","須區分司法管轄、教育認可及個人註冊；相似專業目標不等於相同職能。"],
+["What is the organising approach of the 2022 EPAS?","A programme focuses on what students can demonstrate in practice. Which approach is illustrated?","Competency-based education","Attendance-only education","Seniority-based registration","Marketing-based evaluation","2022 EPAS採能力為本框架，關注學生能否展現相關行為及實務能力。"],
+["What is the first competency in 2022 EPAS?","A student uses ethical reasoning and professional behaviour. Which competency is most directly shown?","Demonstrate Ethical and Professional Behavior","Engage in Policy Practice","Assess Individuals, Families, Groups, Organizations, and Communities","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","能力一為倫理及專業行為，包括合乎倫理的判斷與專業表現；其他選項也是框架中的能力，但焦點不同。"],
+["Which 2022 EPAS competency centres on rights and justice?","A worker challenges barriers linked to social and economic exclusion. Which competency is most direct?","Advance Human Rights and Social, Racial, Economic, and Environmental Justice","Engage in Practice-Informed Research and Research-Informed Practice","Engage with Individuals, Families, Groups, Organizations, and Communities","Assess Individuals, Families, Groups, Organizations, and Communities","能力二明確涵蓋人權及社會、種族、經濟與環境公義。這是2022版本措辭。"],
+["Which 2022 EPAS competency explicitly addresses ADEI?","A student reflects on racism, privilege and inclusive practice. Which competency fits best?","Engage Anti-Racism, Diversity, Equity, and Inclusion in Practice","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Engage in Policy Practice","Intervene with Individuals, Families, Groups, Organizations, and Communities","能力三是反種族主義、多樣性、公平及共融；不能只理解為背誦不同文化習俗。"],
+["Which competency links research and practice in both directions?","Practice questions guide a study, and findings then guide service design. Which competency is illustrated?","Engage in Practice-Informed Research and Research-Informed Practice","Demonstrate Ethical and Professional Behavior","Engage in Policy Practice","Engage with Individuals, Families, Groups, Organizations, and Communities","能力四重視雙向連結：實務可形成研究問題，研究結果亦可改善實務。"],
+["Which competency most directly concerns policy practice?","A worker analyses eligibility rules and advocates reform. Which competency fits?","Engage in Policy Practice","Assess Individuals, Families, Groups, Organizations, and Communities","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Engage with Individuals, Families, Groups, Organizations, and Communities","能力五為政策實務，涉及理解、分析及影響政策，而非只做個別面談。"],
+["Which 2022 EPAS competency concerns engagement?","A worker builds a collaborative relationship and clarifies shared concerns. Which competency is most direct?","Engage with Individuals, Families, Groups, Organizations, and Communities","Intervene with Individuals, Families, Groups, Organizations, and Communities","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Engage in Policy Practice","能力六是接觸及建立合作關係；engagement不只是出席活動。"],
+["Which 2022 EPAS competency concerns assessment?","A worker gathers and interprets information about needs, strengths and context. Which competency fits?","Assess Individuals, Families, Groups, Organizations, and Communities","Engage in Policy Practice","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Intervene with Individuals, Families, Groups, Organizations, and Communities","能力七是評估，需要整合需要、優勢、風險及環境資訊，不只是填表。"],
+["Which 2022 EPAS competency concerns intervention?","A worker implements an agreed plan and coordinates resources. Which competency is most direct?","Intervene with Individuals, Families, Groups, Organizations, and Communities","Assess Individuals, Families, Groups, Organizations, and Communities","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Engage in Practice-Informed Research and Research-Informed Practice","能力八是介入，即有目的地實行計劃及促進改變；仍須配合持續評估。"],
+["Which 2022 EPAS competency concerns evaluation?","A team checks whether its service achieved intended changes and revises delivery. Which competency fits?","Evaluate Practice with Individuals, Families, Groups, Organizations, and Communities","Engage with Individuals, Families, Groups, Organizations, and Communities","Engage in Policy Practice","Demonstrate Ethical and Professional Behavior","能力九是實務評估，關注成效及改善，而非只計出席或服務次數。"],
+["What is the relationship between KVS and the nine competencies?","A student confuses three KVS components with nine EPAS competencies. What is correct?","Competencies require integrated use of foundational knowledge, values and skills","KVS and the nine competencies are identical lists","Each competency contains knowledge but no values","The nine competencies eliminate practical skills","KVS是共同基礎，九項能力是實務能力框架；兩者相關但不是同一分類。"],
+["What would support an evidence-informed service decision?","A study supports one method, but client preferences and local resources differ. What should the worker integrate?","Research, expertise, preferences and context","The study result without any adaptation","The client's preference without any risk discussion","The manager's preference without supporting reasons","重點整合L6及L7：知識、價值、技巧、證據、案主偏好及情境應共同參與判斷。"],
+["What is the safest way to revise across professional frameworks?","Notes mix Hong Kong PCS, US EPAS and another country's SWRB. What should be checked first?","Jurisdiction, document purpose and version","Whether the abbreviations look similar","Which document has more pages","Which source uses more technical language","香港與紐西蘭均可能出現SWRB縮寫；溫習前先查司法管轄、文件用途及版本，避免混用制度。"]
+]}
+];
+
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return function(){seed+=0x6D2B79F5;let t=seed;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function shuffle(items,seed){const a=items.slice(),r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const bank=[];
+units.forEach(u=>{
+  u.rows.forEach((r,i)=>{
+    for(let type=0;type<2;type++){
+      const id=u.id+"-"+String(i+1).padStart(2,"0")+(type?"b":"a");
+      const opts=shuffle(r.slice(2,6).map((text,j)=>({text,correct:j===0})),hash(id));
+      bank.push({id,unit:u.id,type:type?"case":"concept",stem:r[type],options:opts,answer:opts.findIndex(o=>o.correct),explanation:r[6],concept:i+1});
+    }
+  });
+});
+if(units.length!==8||units.some(u=>u.rows.length!==25)||bank.length!==400)throw Error("題庫數量檢查失敗");
+const allocations={l1:5,l2:5,l4:5,l5:5,l6:7,l7:7,l8:5,focus:11};
+const examPools={};
+units.forEach(u=>examPools[u.id]=shuffle(bank.filter(q=>q.unit===u.id),hash("exam-pool-"+u.id)));
+const exams=Array.from({length:5},(_,i)=>{
+  let list=[];
+  units.forEach(u=>{const count=allocations[u.id];list.push(...examPools[u.id].slice(i*count,(i+1)*count))});
+  return shuffle(list,hash("paper-"+i));
+});
+const paperIDs=exams.flat().map(q=>q.id);
+if(exams.some(e=>e.length!==50)||new Set(paperIDs).size!==250)throw Error("試卷抽題檢查失敗");
+
+const $=id=>document.getElementById(id);
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STORE="ss5117-en-mc-zh-v1";
+let memory={},storageOK=true;
+try{memory=JSON.parse(localStorage.getItem(STORE)||"{}")||{}}catch(e){storageOK=false;memory={}}
+if(typeof memory!=="object"||Array.isArray(memory))memory={};
+let mode=FIXED_EXAM?"exam":"practice",unitIndex=0,examIndex=FIXED_EXAM?FIXED_EXAM-1:0,filter="all";
+function save(){try{localStorage.setItem(STORE,JSON.stringify(memory))}catch(e){storageOK=false}$("storageWarning").classList.toggle("hidden",storageOK)}
+function key(){return mode==="practice"?"practice-"+units[unitIndex].id:"exam-"+(examIndex+1)}
+function state(){
+  const k=key();
+  if(!memory[k]||typeof memory[k]!=="object")memory[k]={answers:{},submitted:false};
+  const s=memory[k];if(!s.answers||typeof s.answers!=="object")s.answers={};
+  return s;
+}
+function list(){return mode==="practice"?bank.filter(q=>q.unit===units[unitIndex].id):exams[examIndex]}
+function chosen(q){const x=state().answers[q.id];return Number.isInteger(x)&&x>=0&&x<4?x:null}
+function isRevealed(q){return mode==="practice"?chosen(q)!==null:!!state().submitted}
+function count(){
+  const qs=list();let answered=0,correct=0;
+  qs.forEach(q=>{const a=chosen(q);if(a!==null){answered++;if(a===q.answer)correct++}});
+  return {total:qs.length,answered,correct};
+}
+function elapsed(){
+  const s=state();if(!s.started)return "00:00";
+  const ms=Math.max(0,(s.submitted?s.finished:Date.now())-s.started);
+  const sec=Math.floor(ms/1000);
+  return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+}
+function renderStats(){
+  const c=count(),s=state(),showScore=mode==="practice"||s.submitted;
+  $("stats").innerHTML=`<span>已答 ${c.answered} / ${c.total}</span><span>未答 ${c.total-c.answered}</span>`+
+    (showScore?`<span>答對 ${c.correct}</span><span>正確率 ${c.answered?Math.round(c.correct/c.answered*100):0}%（已答）</span>`:"")+
+    (mode==="exam"?`<span>參考用時 <b id="timer" class="timer">${elapsed()}</b></span>`:"");
+  $("submitExam").disabled=mode==="exam"&&s.submitted;
+  $("submitExam").textContent=s.submitted?"已交卷":"交卷及查看解析";
+  const result=$("result");
+  if(mode==="exam"&&s.submitted){
+    result.classList.remove("hidden");
+    result.innerHTML=`<h2>Mock Exam ${examIndex+1}｜成績</h2><p><strong>${c.correct} / ${c.total}（${Math.round(c.correct/c.total*100)}%）</strong> · 未作答 ${c.total-c.answered}題 · 用時 ${elapsed()}</p><p>每題一分，不倒扣。漏答計零分。以下顯示正確答案及中文解析；可選「錯題／漏答重溫」。</p>`;
+  }else result.classList.add("hidden");
+}
+function feedback(q){
+  if(!isRevealed(q))return "";
+  const a=chosen(q),good=a===q.answer;
+  const status=a===null?"未作答":good?"答對了":"答案不正確";
+  return `<div class="feedback ${good?"good":"bad"}" role="status"><strong>${status}｜Correct answer: ${"ABCD"[q.answer]}</strong><p lang="en">${escapeHTML(q.options[q.answer].text)}</p><p><strong>中文解說：</strong>${escapeHTML(q.explanation)}</p></div>`;
+}
+function optionHTML(q,o,i){
+  const a=chosen(q),revealed=isRevealed(q),locked=mode==="practice"?a!==null:!!state().submitted;
+  const cls=revealed?(i===q.answer?" correct":i===a?" wrong":""):"";
+  return `<label class="option${cls}"><input type="radio" name="${q.id}" value="${i}" ${a===i?"checked":""} ${locked?"disabled":""}><span lang="en"><strong>${"ABCD"[i]}.</strong> ${escapeHTML(o.text)}</span></label>`;
+}
+function questionHTML(q,n){
+  const source=units.find(u=>u.id===q.unit);
+  const showTopic=mode==="practice"||state().submitted;
+  return `<article class="question" id="q-${q.id}" data-q="${q.id}"><div class="meta">Question ${n} / 50 ${showTopic?`<span class="pill">${escapeHTML(source.title)}</span><span class="pill">${q.type==="concept"?"概念辨識":"情境應用"}</span>`:""}</div><h3 lang="en">${escapeHTML(q.stem)}</h3><div class="options">${q.options.map((o,i)=>optionHTML(q,o,i)).join("")}</div><div class="answer-area">${feedback(q)}</div></article>`;
+}
+function visible(q){
+  const a=chosen(q);
+  if(filter==="unanswered")return a===null;
+  if(filter==="wrong")return isRevealed(q)&&a!==q.answer;
+  if(filter==="concept"||filter==="case")return q.type===filter;
+  return true;
+}
+function renderQuestions(){
+  const qs=list(),items=qs.map((q,i)=>({q,n:i+1})).filter(x=>visible(x.q));
+  $("questions").innerHTML=items.length?items.map(x=>questionHTML(x.q,x.n)).join(""):'<div class="panel empty">目前沒有符合篩選條件的題目。</div>';
+}
+function render(){
+  const isExam=mode==="exam";
+  $("practiceMode").classList.toggle("active",!isExam);
+  $("examMode").classList.toggle("active",isExam);
+  $("modeButtons").classList.toggle("hidden",!!FIXED_EXAM);
+  $("tabs").classList.toggle("hidden",isExam||!!FIXED_EXAM);
+  $("examTabs").classList.toggle("hidden",!isExam||!!FIXED_EXAM);
+  $("tabs").innerHTML=units.map((u,i)=>`<button data-unit="${i}" class="${i===unitIndex?"active":""}">${escapeHTML(u.title)}</button>`).join("");
+  $("examTabs").innerHTML=exams.map((e,i)=>`<button data-exam="${i}" class="${i===examIndex?"active":""}">Mock Exam ${i+1}</button>`).join("");
+  $("unitInfo").innerHTML=isExam?`<h2>Mock Exam ${examIndex+1}｜50 MC Questions</h2><p class="muted">混合單項選擇題。可於交卷前更改答案；交卷後才提供中文解析。用時不是老師指定考試時間。</p>`:`<h2>${escapeHTML(units[unitIndex].title)}</h2><p class="muted">${escapeHTML(units[unitIndex].date)} · ${escapeHTML(units[unitIndex].note)}</p>`;
+  $("submitExam").classList.toggle("hidden",!isExam);
+  $("exports").classList.toggle("hidden",!isExam||!!FIXED_EXAM);
+  $("exports").innerHTML=exams.map((_,i)=>`<button data-download="${i+1}">下載試卷${i+1} HTML</button>`).join("");
+  $("filter").value=filter;
+  [...$("filter").options].forEach(o=>{o.disabled=isExam&&!state().submitted&&!["all","unanswered"].includes(o.value)});
+  $("resetUnit").textContent=isExam?"重做本試卷":"重做本單元";
+  $("hint").textContent=isExam?"交卷前不會顯示答案、分數或中文解析。計時由第一次作答開始，關閉頁面期間仍會計入參考用時。":"選擇後鎖定該題，立即顯示中文解析。要重新測試，請重做本單元。篩選下作答後，題目暫時保留，方便閱讀解析。";
+  renderStats();renderQuestions();
+  $("storageWarning").classList.toggle("hidden",storageOK);
+  document.title=isExam?`SS5117 Mock Exam ${examIndex+1}`:"SS5117 English MC｜中文解析";
+}
+$("questions").addEventListener("change",e=>{
+  const input=e.target;if(!input.matches('input[type="radio"]'))return;
+  const q=bank.find(x=>x.id===input.name);if(!q)return;
+  const s=state();if(mode==="exam"&&s.submitted)return;
+  if(mode==="practice"&&chosen(q)!==null)return;
+  const value=Number(input.value);if(!Number.isInteger(value)||value<0||value>3)return;
+  if(mode==="exam"&&!s.started)s.started=Date.now();
+  s.answers[q.id]=value;save();
+  const article=$("q-"+q.id);
+  article.querySelector(".options").innerHTML=q.options.map((o,i)=>optionHTML(q,o,i)).join("");
+  article.querySelector(".answer-area").innerHTML=feedback(q);
+  renderStats();
+});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-unit]");if(!b)return;unitIndex=Number(b.dataset.unit);filter="all";render()});
+$("examTabs").addEventListener("click",e=>{const b=e.target.closest("[data-exam]");if(!b)return;examIndex=Number(b.dataset.exam);filter="all";render()});
+$("practiceMode").onclick=()=>{if(FIXED_EXAM)return;mode="practice";filter="all";render()};
+$("examMode").onclick=()=>{mode="exam";filter="all";render()};
+$("filter").onchange=e=>{filter=e.target.value;renderQuestions()};
+$("resetUnit").onclick=()=>{
+  if(!confirm("清除目前單元／試卷的答案並重新開始？其他紀錄不受影響。"))return;
+  delete memory[key()];filter="all";save();render();
+};
+$("submitExam").onclick=()=>{
+  const c=count();if(state().submitted)return;
+  if(!confirm(c.answered<c.total?`仍有${c.total-c.answered}題未答，漏答計零分。確定交卷？`:"確定交卷並查看中文解析？"))return;
+  const s=state();if(!s.started)s.started=Date.now();s.finished=Date.now();s.submitted=true;filter="all";save();render();$("result").scrollIntoView({behavior:"smooth",block:"start"});
+};
+$("printBtn").onclick=()=>window.print();
+function download(name,text,mime){
+  const blob=new Blob([text],{type:mime||"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$("exports").addEventListener("click",e=>{
+  const b=e.target.closest("[data-download]");if(!b)return;
+  const n=Number(b.dataset.download);
+  const html=ORIGINAL_HTML.replace("const FIXED_EXAM = 0;","const FIXED_EXAM = "+n+";");
+  download("exam-"+n+".html",html);
+});
+$("exportProgress").onclick=()=>{
+  const report={course:"SS5117",version:"en-mc-zh-v1",exportedAt:new Date().toISOString(),note:"此檔供備份及檢視；本版本未提供匯入或跨裝置同步功能。",records:memory};
+  download("ss5117-learning-record.json",JSON.stringify(report,null,2),"application/json;charset=utf-8");
+};
+$("clearAll").onclick=()=>{
+  if(!confirm("確定清除本網站在目前瀏覽器儲存的所有練習及試卷紀錄？"))return;
+  memory={};filter="all";save();render();
+};
+if(FIXED_EXAM){
+  $("intro").innerHTML=`<h2>Mock Exam ${FIXED_EXAM}｜獨立試卷</h2><p>50道英文單項選擇題，交卷後顯示繁體中文解析。每題一分，不倒扣。計時只供參考，沒有自動交卷。</p><details><summary>內容與資料界線</summary><p>依上載SS5117可見講義及一般專業概念編製，包含延伸，不是老師官方題庫或已確認的考試範圍。PCS不含未核實數字；CSWE採2022 EPAS。與主網站相同試卷，並非新增題目。</p><p>進度只儲存在目前瀏覽器。官方參考：<a href="https://www.swrb.org.hk/" target="_blank" rel="noopener">香港SWRB</a>、<a href="https://www.cswe.org/accreditation-standards-epas" target="_blank" rel="noopener">CSWE EPAS</a>。</p></details>`;
+}
+setInterval(()=>{if(mode==="exam"&&$("timer"))$("timer").textContent=elapsed()},1000);
+render();
+</script>
+</body>
+</html>
