@@ -318,7 +318,7 @@ units.forEach(u=>{
   });
 });
 if(units.length!==8||units.some(u=>u.rows.length!==25)||bank.length!==400)throw Error("題庫數量檢查失敗");
-const allocations={l1:5,l2:5,l4:5,l5:5,l6:7,l7:7,l8:5,focus:11};
+const allocations={l1:5,l2:5,l4:5,l5:5,l6:8,l7:7,l8:5,focus:10};
 const examPools={};
 units.forEach(u=>examPools[u.id]=shuffle(bank.filter(q=>q.unit===u.id),hash("exam-pool-"+u.id)));
 const exams=Array.from({length:5},(_,i)=>{
