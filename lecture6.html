@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#51417b">
+<title>SS5117 Lecture 6｜KVS、倫理框架與60題MC</title>
+<style>
+:root{--bg:#f5f4fa;--ink:#29263b;--muted:#676178;--main:#51417b;--line:#dfdaeb;--good:#176543;--bad:#a33039}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+.wrap{max-width:1050px;margin:auto}header{background:var(--main);color:white;padding:25px 18px}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;margin:0 0 9px}
+h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.08rem;margin:10px 0}
+header p{margin:5px 0;color:#eee9fc}main{padding:18px 16px 45px}
+button,select,input{font:inherit}
+button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}button:disabled{cursor:default;opacity:.65}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+.primary,.tab.active{background:var(--main);border-color:var(--main);color:white}
+.row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tabs{margin-bottom:14px}.tabs button{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.notice{background:#fff7e5;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+.highlight{background:#f0ebfa;border-left:4px solid var(--main);padding:14px;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+.stat strong{display:block;color:var(--main);font-size:1.4rem}.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.92rem;font-weight:650}
+select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+progress{width:100%;height:12px;accent-color:var(--main)}
+.badge{display:inline-block;background:#efebf6;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+.question{font-size:1.2rem;line-height:1.65;margin:8px 0 18px}
+.options{display:grid;gap:10px}.option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+.letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#efedf5;text-align:center;font-weight:700}
+.option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+.option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+.option.selected .letter{background:var(--main);color:white}
+.feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;margin-top:17px}
+.feedback.good{border-color:var(--good);background:#edf8f1}.feedback.bad{border-color:var(--bad);background:#fff2f1}
+.feedback p{margin:8px 0}.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:35px}.en{font-weight:650;color:var(--main)}.zh{margin:6px 0 14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#f0edf7}
+ul,ol{padding-left:23px}li{margin:7px 0}.review{border-top:1px solid var(--line);padding:14px 0}.review p{margin:7px 0}
+.large{font-size:1.13rem}.large .question{font-size:1.5rem}[hidden]{display:none!important}
+footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+@media(max-width:650px){.tabs{display:grid;grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}.card{padding:16px}.navigation button{flex:1}th,td{padding:8px}}
+@media print{header{background:white;color:black}header p{color:black}nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}body{background:white}details,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SS5117 Lecture 6｜Knowledge, Values and Skills</h1>
+  <p>Biestek重點＋SWRB七項價值＋International Ethical Principles</p>
+  <p>Kwan Chi Kin · 2026 · 中英筆記＋60題英文MC＋中文解說</p>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="溫習頁面">
+    <button class="tab" data-view="compare">三套框架防混淆</button>
+    <button class="tab" data-view="notes">全課中英筆記</button>
+    <button class="tab" data-view="practice">60題MC</button>
+    <button class="tab" data-view="records">紀錄／錯題</button>
+  </nav>
+  <div class="row" id="toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+  <section class="stats" aria-label="全部60題統計">
+    <div class="stat"><strong id="answered">0/60</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="compare" hidden>
+    <div class="card">
+      <h2>先分框架，再選答案</h2>
+      <div class="highlight">
+        <strong>Biestek：關係怎樣建立？</strong><br>
+        <strong>SWRB：專業重視甚麼？</strong><br>
+        <strong>International：倫理承諾涵蓋甚麼？</strong>
+      </div>
+      <p>以上是記憶定位，不是互斥界線。自決、尊嚴、關係及保密等概念可能在不同框架重疊。</p>
+      <div class="notice">
+        老師已確認Biestek是重點之一，但不表示其他內容不考。
+        本頁依你上載的Lecture 6整理，不聲稱講義列出的守則是最新版本。
+        中文主要是溫習意譯；SWRB七項是講義簡化表述，不是正式守則逐字引文。
+      </div>
+      <div class="row noprint">
+        <button class="primary" onclick="startPractice('frameworks')">三套框架混合36題</button>
+        <button onclick="startPractice('biestek')">Biestek 18題</button>
+        <button onclick="printSection('compare')">列印／另存PDF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>總覽：兩套「七項」完全不是同一份清單</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>框架</th><th>數目</th><th>辨識重點</th></tr></thead>
+        <tbody>
+          <tr><td>Biestek</td><td>7</td><strong>個案工作關係原則</strong>：個別化、表達感受、情感投入、接納、非批判、自決、保密。</td></tr>
+          <tr><td>HK SWRB</td><td>7</td><strong>專業基本價值</strong>：助人、尊嚴、潛能、公義、社會福祉、知識、關係。</td></tr>
+          <tr><td>International</td><td>講義列9項</td><strong>廣泛倫理原則</strong>：尊嚴、人權、公義、自決、參與、保密私隱、完整的人、科技倫理、誠信。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>A｜Biestek：個、表、投、接、非、自、密</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>英文</th><th>中文</th><th>題幹線索</th></tr></thead>
+        <tbody>
+          <tr><td>Individualization</td><td>個別化</td>Unique qualities；按個別需要，而非一式一樣。</td></tr>
+          <tr><td>Purposeful Expression of Feelings</td><td>有目的的情感表達</td>讓<strong>案主表達</strong>感受。</td></tr>
+          <tr><td>Controlled Emotional Involvement</td><td>有控制的情感投入</td><strong>社工回應</strong>情緒並保持專業界線。</td></tr>
+          <tr><td>Acceptance</td><td>接納</td>承認案主是有價值的人，不等於贊同行為。</td></tr>
+          <tr><td>Nonjudgmental Attitude</td><td>非批判態度</td>不以道德責備、羞辱或標籤對待案主。</td></tr>
+          <tr><td>Client Self-Determination</td><td>案主自決</td>支持案主理解選项並作選擇。</td></tr>
+          <tr><td>Confidentiality</td><td>保密</td>適當保護案主資料，注意適用限制。</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>表 vs 投：</strong>「案主有空間表達」→表；「社工同理回應並有界線」→投。</p>
+      <p><strong>接 vs 非：</strong>「人有價值、值得尊重」→接；「不責備、不道德定罪」→非。</p>
+      <p class="small muted">情境可能同時符合多項。MC問most directly時，按主要行動選最貼切的一項。</p>
+    </div>
+
+    <div class="card">
+      <h3>B｜SWRB：助、尊、潛、公、福、知、關</h3>
+      <p class="small muted">這是自製記憶口訣，不是官方口訣。</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>講義英文簡稱</th><th>溫習理解</th></tr></thead>
+        <tbody>
+          <tr><td>Help people in need</td><td><strong>助：</strong>幫助有需要的人。</td></tr>
+          <tr><td>Value &amp; dignity of human being</td><td><strong>尊：</strong>人的價值及尊嚴。</td></tr>
+          <tr><td>Individual potential to develop</td><td><strong>潛：</strong>個人的發展潛能。</td></tr>
+          <tr><td>Social justice</td><td><strong>公：</strong>社會公義。</td></tr>
+          <tr><td>Society to provide benefits to members</td><td><strong>福：</strong>社會為其成員提供福祉。</td></tr>
+          <tr><td>Professional knowledge</td><td><strong>知：</strong>專業知識。</td></tr>
+          <tr><td>Human relationships</td><td><strong>關：</strong>人際關係。</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>重要：</strong>保密和自決不在這份「七項基本價值」簡化清單，不代表SWRB守則不重視它們；它們可在其他守則條文出現。</p>
+    </div>
+
+    <div class="card">
+      <h3>C｜International：分組記九項</h3>
+      <p>以下分組只是記憶輔助，並非原文件的官方分類。</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>記憶組</th><th>講義列出的英文原則</th></tr></thead>
+        <tbody>
+          <tr><td>人的價值與權利</td><td>Recognition of the Inherent Dignity of Humanity<br>Promoting Human Rights<br>Promoting Social Justice</td></tr>
+          <tr><td>人的自主與參與</td><td>Promoting the Right to Self-Determination<br>Promoting the Right to Participation</td></tr>
+          <tr><td>服務中的保障及完整理解</td><td>Respect for Confidentiality and Privacy<br>Treating People as Whole Persons</td></tr>
+          <tr><td>專業行為</td><td>Ethical Use of Technology and Social Media<br>Professional Integrity</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>最常見的混淆陷阱</h3>
+      <ol>
+        <li><strong>「七項」不是足夠線索：</strong>先看Biestek還是SWRB。</li>
+        <li><strong>Self-determination：</strong>Biestek及International都有；不能因出現自決便說只屬其中一套。</li>
+        <li><strong>Confidentiality：</strong>Biestek及International都有；SWRB守則也有相關規定，但不是這份七項價值的名稱。</li>
+        <li><strong>Human relationships：</strong>SWRB七項價值的名稱，不是Biestek七項中的第八項。</li>
+        <li><strong>Individualization vs potential：</strong>獨特性→Biestek個別化；發展可能→SWRB個人潛能。</li>
+        <li><strong>Whole persons vs individualization：</strong>完整理解身心社會等面向→International；按個人獨特需要→Biestek。</li>
+        <li><strong>清單未列 ≠ 整份守則沒有：</strong>題目必須限定框架，才可做「不屬於」判斷。</li>
+      </ol>
+      <button class="primary noprint" onclick="startPractice('frameworks')">練習框架混合題</button>
+    </div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>全課中英筆記｜不遺漏其他考核範圍</h2>
+      <div class="row noprint">
+        <button onclick="startPractice('other')" class="primary">其他內容24題</button>
+        <button onclick="expandAll()">展開全部</button>
+        <button onclick="collapseAll()">收起全部</button>
+        <button onclick="printSection('notes')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋筆記<input id="noteSearch" type="search" placeholder="例如 Formal、Performative、Being"></label>
+    </div>
+    <div id="noteList"></div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <h2>60題英文MC＋中文解說</h2>
+      <div class="filters">
+        <label>課題<select id="topic"></select></label>
+        <label>範圍<select id="scope">
+          <option value="all">全部題目</option>
+          <option value="unanswered">未作答</option>
+          <option value="wrong">目前錯題</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffle">隨機排序</button>
+        <button id="ordered">原本次序</button>
+        <button id="refresh">更新篩選</button>
+      </div>
+      <p class="small muted">Biestek 18題、SWRB 8題、International 10題、知識16題、整合8題。統計為最新答案，不是首次作答考試分數。</p>
+      <progress id="progress" value="0" max="60" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeText" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">本題庫不是老師官方試題。情境題為自製應用；「補充理解」題目會另作標示。不提供未核實法律時限或把保密、自決寫成無條件絕對。</div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2>
+      <div id="recordSummary"></div>
+      <p class="small muted">每題保存最新答案；重做答對後從目前錯題移除。不保存每次作答歷史，不跨裝置同步。</p>
+      <div class="row">
+        <button id="reviewWrong" class="primary">重溫全部錯題</button>
+        <button id="export">匯出JSON紀錄</button>
+        <button id="reset">清除全部紀錄</button>
+      </div>
+    </div>
+    <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+  </section>
+
+  <footer>
+    依據：使用者上載的SS5117_Lecture 6 _2026.pptx及兩張知識分類圖。
+    Humphrey (2010)與Wilson et al. (2011)為講義所列來源。
+    中文為溫習整理，非官方譯文；不声稱所列倫理文件是最新版本。
+    本頁沒有外部程式庫或題庫依賴；GitHub Pages需網絡開啟。
+    紀錄保存在本瀏覽器；私密模式、清除資料或更换網址可能令紀錄消失。
+    匯出JSON供備份閱讀，本頁沒有匯入功能。下載HTML的本地使用視裝置而定。
+    請停下來或坐好才溫習，不要在過馬路或駕駛時使用。
+  </footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TOPICS={
+  biestek:"Biestek七項原則｜18題",
+  swrb:"HK SWRB七項價值｜8題",
+  international:"International倫理原則｜10題",
+  knowledge:"知識分類｜16題",
+  integration:"KVS／價值／技巧／Four ing｜8題"
+};
+const NOTES=[
+  ["1｜KVS and competence：共同基礎及專業能力",[
+    ["Knowledge, Values and Skills form the common base of social work practice.","KVS：知識、價值、技巧。不是只要其中一項便足夠。"],
+    ["Competence requires integrating and applying KVS in culturally responsive, purposeful, intentional and professional ways.","專業能力須整合並運用KVS，回應文化差異、有目的及意識地促進個人與社區福祉。"],
+    ["CSWE uses EPAS for social work education accreditation requirements.","CSWE：Council on Social Work Education；EPAS：Educational Policy and Accreditation Standards，涉及美國社工學士及碩士課程認證。"],
+    ["Hong Kong's SWRB uses PCS for qualification recognition.","PCS：Principles, Criteria and Standards for Recognising Qualifications in Social Work，涉及香港社工學歷認可。認可學歷不等於自動完成個人註冊。"]
+  ]],
+  ["2｜Knowing what / why / how",[
+    ["Knowing what — understand.","知道是甚麼：理解概念及資訊。"],
+    ["Knowing why — analyze.","知道為甚麼：分析原因及關係。"],
+    ["Knowing how — practice.","知道如何做：實踐及操作。"],
+    ["These are dimensions of knowing, not a rigid one-to-one match with all knowledge categories.","這是知識的面向，不是與Humphrey五種知識完全一對一。"]
+  ]],
+  ["3｜Humphrey：Propositional knowledge",[
+    ["Claims about how things are, with attention to justification.","命題知識涉及對事情的主張，並重視相信的依據，不是只凭相信。"],
+    ["Examples: theories, research, laws and models.","例：理論、研究、法律、Maslow需求層次、依附理論。"],
+    ["Knowledge claims can be questioned, revised or rejected.","補充理解：理論及研究可能受證據與情境限制影響，不是永遠不變。"]
+  ]],
+  ["4｜Humphrey：Practical knowledge",[
+    ["Knowledge of implementation, resources, agencies and skills.","實務知識：如何實施，也包括機構及資源。"],
+    ["Interpersonal, group and programme skills.","講義列人際技巧、小組技巧、方案技巧；例：面談、輔導、帶討論、籌辦活動及社會行動。"],
+    ["The main clue is what the worker knows about how to carry out the task.","若題目強調操作技巧，通常較貼近Practical，而不是僅因活動有理論基礎便選Propositional。"]
+  ]],
+  ["5｜Humphrey：Personal knowledge",[
+    ["Life experience, wisdom, intuition, empathy and reflection.","個人知識來自生活及人際經驗。第一張圖亦列empathy及ethics；講義另列wisdom、intuition。"],
+    ["Both positive and negative experiences may inform understanding.","正面及負面經驗都有可能促進理解，關鍵是反思。"],
+    ["Similar experience does not guarantee identical meaning for the client.","不能把自己的感受及選擇投射到案主身上。"],
+    ["A source-of-knowledge classification is not identical to KVS.","圖中把ethics列作Personal例子，不代表倫理不屬KVS的價值面向；两套分類問的問題不同。"]
+  ]],
+  ["6｜Professional vs Performative knowledge",[
+    ["Professional knowledge integrates propositional, practical and personal knowledge.","專業知識：整合命題、實務與個人知識。"],
+    ["Performative knowledge is the actual performance of the preceding domains.","表現性知識：在實際行動中展現前述知識。"],
+    ["Integration and actual enactment are related but distinguishable.","Professional側重整合理解及判斷；Performative側重實際展現。"],
+    ["Knowing a technique is not proof of competent performance.","懂技巧不代表實際使用時一定恰當；要看情境中的表現。"]
+  ]],
+  ["7｜Wilson：Formal vs Informal",[
+    ["Formal: theory, law, research, policy and procedures, service users' and carers' perspectives.","正式：理論、法律、研究、政策程序、服務使用者及照顧者觀點。"],
+    ["Informal: personal experience, self-awareness, intuition, practice wisdom, 'not knowing'.","非正式：個人經驗、自我覺察、直覺、實務智慧、不預設自己已知道。"],
+    ["Service users' and carers' perspectives are formal in the supplied framework.","考試按本圖分類：不要看到experience便自動選Informal。"],
+    ["'Not knowing' can mean openness, curiosity and suspension of assumptions.","補充理解：不是鼓勵不學習，而是承認未知、開放聆聽、不過早作假設。"],
+    ["Informal knowledge can develop through reflection, feedback, supervision and experience.","補充：反思、回饋、督導及經驗有助發展非正式知識。"],
+    ["Humphrey and Wilson are different classification systems.","兩套分類不宜機械地完全對應；先辨識題目問哪一套。"]
+  ]],
+  ["8｜Classification practice：不完整題幹要小心",[
+    ["Your life experience: personal in Humphrey; informal in Wilson.","自己的生育、求助、困難及家庭經驗：通常Personal／Informal。"],
+    ["Maslow and attachment theory: propositional; formal.","需求層次及依附理論：Propositional／Formal。"],
+    ["Ways of ending conversations or breaking bad news: practical.","結束談話或傳達壞消息的操作技巧：Practical。"],
+    ["Solution-focused and crisis intervention may refer to a model or a technique.","問模式概念可能Propositional；問具體操作可能Practical，不能只按名稱固定判定。"]
+  ]],
+  ["9｜Values / Ethics / Principles",[
+    ["Values concern what is good, important or desirable.","價值：重視甚麼，例如尊嚴、公義。"],
+    ["Ethics concerns what we ought to do and how actions are judged right or wrong.","倫理：應怎樣做，如何判斷行動。"],
+    ["Principles are broad guiding commitments grounded in core values.","原則：指引決定及行動的廣泛承諾，社工倫理原則以核心價值為基礎。"],
+    ["The terms overlap but are not always interchangeable.","用語可能重疊，但本課要求理解有用的區分。"]
+  ]],
+  ["10｜Biestek：七項原則與重點對照",[
+    ["Individualization — recognise each client's uniqueness.","個別化：獨特需要，不把背景相似者視為完全相同。"],
+    ["Purposeful Expression of Feelings — support clients' expression.","有目的的情感表達：讓案主表達，不強迫披露。"],
+    ["Controlled Emotional Involvement — respond sensitively with professional boundaries.","有控制的情感投入：社工同理回應，不是冷漠或過度捲入。"],
+    ["Acceptance — recognise worth; Nonjudgmental Attitude — avoid moral condemnation.","接納重視人的價值；非批判避免責備定罪。兩者不是沒有風險評估。"],
+    ["Self-Determination — support choices; Confidentiality — protect information.","自決及保密需理解適用限制，不是任何情況下無條件絕對。"],
+    ["Mnemonic: 個、表、投、接、非、自、密.","與SWRB的「助、尊、潛、公、福、知、關」分開背。"]
+  ]],
+  ["11｜HK SWRB：七項基本價值",[
+    ["Help people in need; Value and dignity of human being.","助人；人的價值及尊嚴。"],
+    ["Individual potential to develop; Social justice.","個人發展潛能；社會公義。"],
+    ["Society to provide benefits to members.","社會為其成員提供福祉。"],
+    ["Professional knowledge; Human relationships.","專業知識；人際關係。"],
+    ["These are the lecture's abbreviated labels, not full official wording.","本頁不把七個簡稱當成完整守則。未列某概念，不代表整份守則不重視該概念。"]
+  ]],
+  ["12｜International Ethical Principles：九項",[
+    ["Recognition of the Inherent Dignity of Humanity; Promoting Human Rights; Promoting Social Justice.","尊嚴、人權、公義。"],
+    ["Promoting the Right to Self-Determination; Promoting the Right to Participation.","自決、參與。"],
+    ["Respect for Confidentiality and Privacy; Treating People as Whole Persons.","保密私隱、完整的人。"],
+    ["Ethical Use of Technology and Social Media; Professional Integrity.","科技與社交媒體倫理、專業誠信。"],
+    ["Self-determination concerns choices; participation concerns involvement in decisions and processes.","補充辨識：自決較強調選擇；參與較強調在決策及過程中有聲音和實質參與。"]
+  ]],
+  ["13｜Personal values and professional practice",[
+    ["Reflect on acceptance of people with different backgrounds or problems.","辨識自己對不同人的接納程度及偏見。"],
+    ["Respect worth even when disagreeing with conduct.","不認同行為，也不取消人的價值及尊嚴。"],
+    ["Personal values should not be imposed on clients.","個人價值不自動等於專業價值，要保持反思及界線。"]
+  ]],
+  ["14｜Skills and ongoing learning",[
+    ["Skills vary by method, level, needs and intervention stage.","技巧因個案／小組／社區、micro／mezzo／macro、需要及階段而異。"],
+    ["Casework, group work and community work require overlapping but distinct skills.","補充例子：聆聽及面談；帶領及促進參與；動員、協商及倡議。不是完全一對一。"],
+    ["An MSW cannot provide every skill needed for all practice situations.","課程不可能涵蓋所有技巧，要持續學習、督導、反思、諮詢及必要時轉介。"],
+    ["Registration or generalist preparation does not guarantee every specialty competence.","不能用資格或善意取代方法訓練及能力評估。"]
+  ]],
+  ["15｜Four 'ing's：Knowing / Believing / Doing / Being",[
+    ["Knowing: evidence-based knowledge, human development theories and social policies.","知道：實證知識、發展理論、政策。"],
+    ["Believing: dignity, social justice, values and ethical principles.","相信／堅守：尊嚴、公義、價值、倫理。"],
+    ["Doing: applying skills such as active listening and crisis intervention.","行動：把聆聽、危機介入等技巧用出來。"],
+    ["Being: self-awareness, emotional resilience and cultural humility.","成為：自我覺察、情緒韌性及文化謙遜等個人與專業素質。"],
+    ["Being is more than performing one technique.","Being強調專業者自身素質，不只是一項技術；四者相互配合。"]
+  ]]
+];
+
+// [topic, question, correct option, distractor 1, distractor 2, distractor 3, explanation, supplement]
+const RAW=[
+  ["biestek","In Biestek's model, recognising each client's unique qualities refers to:",
+    "Individualization","Acceptance","Confidentiality","Controlled Emotional Involvement",
+    "個別化重點是獨特性及個別需要。接納則側重承認人的價值。"],
+  ["biestek","Which Biestek principle focuses most directly on enabling clients to express feelings?",
+    "Purposeful Expression of Feelings","Controlled Emotional Involvement","Nonjudgmental Attitude","Confidentiality",
+    "情感表達側重案主有空間表達；情感投入側重社工如何回應。"],
+  ["biestek","Sensitive emotional responsiveness combined with professional boundaries is:",
+    "Controlled Emotional Involvement","Purposeful Expression of Feelings","Client Self-Determination","Individualization",
+    "有控制的情感投入不是冷漠，而是同理回應並維持界線。"],
+  ["biestek","Recognising the client as a person of worth most directly refers to:",
+    "Acceptance","Confidentiality","Purposeful Expression of Feelings","Client Self-Determination",
+    "接納：承認案主作為人的價值，不等於贊同全部行為。"],
+  ["biestek","Avoiding moral condemnation of a client most directly refers to:",
+    "Nonjudgmental Attitude","Individualization","Controlled Emotional Involvement","Confidentiality",
+    "非批判態度避免道德定罪及責備；仍可評估行為與安全風險。"],
+  ["biestek","Supporting a client's informed choices most directly refers to:",
+    "Client Self-Determination","Acceptance","Purposeful Expression of Feelings","Nonjudgmental Attitude",
+    "自決重點是選擇及決定；不是社工替案主作所有決定。"],
+  ["biestek","Protecting information obtained through the helping relationship most directly refers to:",
+    "Confidentiality","Individualization","Acceptance","Controlled Emotional Involvement",
+    "保密是保護資料。適用法律及倫理限制仍須考慮，不能說絕無例外。"],
+  ["biestek","Two clients have the same diagnosis. The worker explores their different goals instead of using an identical plan. Which principle is most directly shown?",
+    "Individualization","Confidentiality","Purposeful Expression of Feelings","Controlled Emotional Involvement",
+    "相同診斷不代表相同需要；按個別目標制定計劃是個別化。"],
+  ["biestek","A worker gives a grieving client time to describe sadness without forcing disclosure. Which principle is most directly shown?",
+    "Purposeful Expression of Feelings","Client Self-Determination as the sole principle","Confidentiality","Individualization as the sole principle",
+    "主要行動是提供感受表達的空間；不強迫披露也尊重自主，但最佳答案按題幹主軸選。"],
+  ["biestek","A worker empathises with distress while avoiding taking over the client's life. Which principle is most directly shown?",
+    "Controlled Emotional Involvement","Purposeful Expression of Feelings","Confidentiality","Individualization",
+    "題幹强调社工的同理回應與界線，屬有控制的情感投入。"],
+  ["biestek","A worker says, 'I disagree with the harmful act, but you remain a person worthy of respect.' Which principle is most directly shown?",
+    "Acceptance","Approval of all conduct","Confidentiality","Professional detachment without empathy",
+    "尊重人的價值不等於認同行為，這是接納的核心。"],
+  ["biestek","A worker assesses a risky behaviour without calling the client immoral or worthless. Which principle is most directly shown?",
+    "Nonjudgmental Attitude","A ban on all professional assessment","Purposeful Expression of Feelings","Confidentiality",
+    "不羞辱或道德定罪，不代表不評估風險。"],
+  ["biestek","After discussing options and consequences, a worker supports the client's choice rather than imposing a personal preference. This illustrates:",
+    "Client Self-Determination","Unlimited compliance with any request","Controlled Emotional Involvement","Confidentiality",
+    "自決需支持理解與選擇，不是任何要求都無條件照做。"],
+  ["biestek","A worker avoids discussing an identifiable client's case in a public lift. This most directly illustrates:",
+    "Confidentiality","Individualization","Purposeful Expression of Feelings","Acceptance",
+    "公共地方談可識別個案有資料洩露風險，主要涉及保密。"],
+  ["biestek","Which statement best distinguishes expression of feelings from emotional involvement?",
+    "Expression focuses on the client's opportunity to express; involvement focuses on the worker's responsive engagement",
+    "Both mean the worker should disclose all personal feelings",
+    "Expression requires clients to disclose against their wishes",
+    "Involvement means avoiding empathy",
+    "表：案主表達；投：社工適切投入與回應。"],
+  ["biestek","Which statement is consistent with acceptance and a nonjudgmental attitude?",
+    "Respect the person while still assessing harmful conduct and risk",
+    "Approve every action to prove respect",
+    "Avoid asking about risk under any circumstances",
+    "Treat professional judgment as moral condemnation",
+    "接納及非批判與專業評估可以並存；評估行為不等於貶低人。"],
+  ["biestek","Which statement about self-determination and confidentiality is most accurate?",
+    "They are important principles whose application may involve legal and ethical limits",
+    "They are absolute regardless of serious danger or applicable law",
+    "They are irrelevant whenever an agency has targets",
+    "They allow the worker to make every decision for the client",
+    "不能把自決及保密寫成無條件絕對；具体限制須參照法律、守則及適當督導。",true],
+  ["biestek","Which item is NOT one of Biestek's seven named relationship principles?",
+    "Professional knowledge","Acceptance","Individualization","Confidentiality",
+    "Professional knowledge在講義SWRB七項價值中；不是Biestek七項的名稱。不代表Biestek不需要知識。"],
+
+  ["swrb","Which HK SWRB basic value in the lecture most directly emphasises assistance to people with needs?",
+    "Help people in need","Controlled Emotional Involvement","Purposeful Expression of Feelings","Ethical Use of Technology and Social Media",
+    "助人是SWRB七項價值之一；其他選項來自Biestek或International清單。"],
+  ["swrb","Recognising people's worth and dignity most directly matches which HK SWRB basic value?",
+    "Value and dignity of human being","Confidentiality as a named item in the seven-value list","Knowing how","Programme efficiency",
+    "這份七項清單中的尊嚴價值，與Biestek接納有聯繫，但題目指定SWRB。"],
+  ["swrb","Believing that a person can grow and develop most directly matches:",
+    "Individual potential to develop","Individualization","Purposeful Expression of Feelings","Practice wisdom",
+    "潛能重點是發展可能；個別化重點是獨特性，兩者勿混。"],
+  ["swrb","Challenging unfair exclusion and unequal opportunities most directly reflects which HK SWRB value?",
+    "Social justice","Controlled Emotional Involvement","Personal intuition","A guarantee that all outcomes must be identical",
+    "社會公義關注不公平及機會障礙；也出現在International框架，並非SWRB獨有。"],
+  ["swrb","Which lecture-listed HK SWRB value concerns society's responsibility for its members' welfare?",
+    "Society to provide benefits to members","Client Self-Determination","Purposeful Expression of Feelings","Informal knowledge",
+    "社會為成員提供福祉，焦點是社會責任，不只是個人自助。"],
+  ["swrb","Which item in the HK SWRB seven-value list emphasises the knowledge base of practice?",
+    "Professional knowledge","Professional integrity","Controlled Emotional Involvement","Not knowing",
+    "Professional knowledge是講義SWRB七項之一；Professional integrity是International所列原則名稱。"],
+  ["swrb","Which lecture-listed HK SWRB value most directly highlights the importance of social connections?",
+    "Human relationships","Individualization","Confidentiality","Propositional knowledge",
+    "Human relationships是七項價值名稱；Biestek整套與工作關係相關，但沒有這個同名條目。"],
+  ["swrb","Confidentiality is not a named item in the lecture's abbreviated seven-value list. What follows?",
+    "It may still be addressed elsewhere in the SWRB Code of Practice",
+    "The entire SWRB Code rejects confidentiality",
+    "Hong Kong workers need not protect client information",
+    "Confidentiality therefore belongs only to Biestek and nowhere else",
+    "清單未列不等於整份守則沒有。只可在題目限定的七項清單中判斷。"],
+
+  ["international","Which international principle most directly affirms worth inherent in every human being?",
+    "Recognition of the Inherent Dignity of Humanity","Professional Integrity","Ethical Use of Technology and Social Media","Respect for Confidentiality and Privacy",
+    "固有尊嚴不是因成就、背景或案主是否配合才獲得。"],
+  ["international","Supporting people's rights and challenging their denial most directly reflects:",
+    "Promoting Human Rights","Controlled Emotional Involvement","Professional knowledge","Knowing how",
+    "題目指定國際原則，人權保障最貼切；不要改選其他框架的項目。"],
+  ["international","Addressing structural exclusion and unfair distribution of opportunities most directly reflects:",
+    "Promoting Social Justice","Purposeful Expression of Feelings","Personal experience","Confidentiality alone",
+    "社會公義涉及不公及結構障礙，不只個人情緒。"],
+  ["international","Supporting people's choices about their lives most directly reflects:",
+    "Promoting the Right to Self-Determination","Promoting the Right to Participation as the only possible principle","Professional knowledge","Policy compliance without consultation",
+    "自決側重選擇；參與側重在過程與決策中有實質參與。兩者有關但不完全相同。"],
+  ["international","A service includes users in designing and reviewing its programme. Which international principle is most directly illustrated?",
+    "Promoting the Right to Participation","Professional Integrity as the sole principle","Confidentiality","Controlled Emotional Involvement",
+    "讓使用者參與設計及檢視，主要体现參與權；不是只替他們決定。"],
+  ["international","Protecting sensitive information and respecting personal privacy most directly reflects:",
+    "Respect for Confidentiality and Privacy","Professional knowledge","Individual potential to develop","Market measurement",
+    "International清單把Confidentiality and Privacy放在同一原則。"],
+  ["international","Considering a person's physical, emotional, social and other relevant dimensions most directly reflects:",
+    "Treating People as Whole Persons","Assessing only the presenting symptom","Professional Integrity as the sole principle","Individual potential to develop",
+    "完整的人：不要只切割成單一症狀。題目問International，不把個別化當同名答案。",true],
+  ["international","Before using an online tool, a worker considers privacy, accessibility and responsible use. Which international principle is most directly illustrated?",
+    "Ethical Use of Technology and Social Media","Technology use as ethically neutral","Purposeful Expression of Feelings","Professional knowledge as the exact principle name",
+    "科技使用涉及倫理，不只是操作效率。題幹是補充情境應用。"],
+  ["international","A worker reports service outcomes honestly instead of fabricating results. Which international principle is most directly illustrated?",
+    "Professional Integrity","Individual potential to develop","Purposeful Expression of Feelings","Uncritical loyalty to targets",
+    "誠實、不造假及負責任的專業行為最貼近Professional integrity。"],
+  ["international","Which statement about overlap between frameworks is correct?",
+    "Self-determination appears in both Biestek's model and the international list",
+    "Each concept can appear in only one framework",
+    "International principles contain the exact same seven labels as Biestek",
+    "SWRB's seven basic values are identical to the international nine principles",
+    "框架有重疊但清單不同；先看題目指定哪一套，避免追求不存在的互斥分類。"],
+
+  ["knowledge","Maslow's hierarchy of needs is primarily which kind of knowledge in Humphrey's framework?",
+    "Propositional","Personal","Performative only","An agency resource rather than a theory",
+    "理論及模式屬Propositional；實際運用時可與其他知識整合。"],
+  ["knowledge","Which statement about propositional knowledge is most accurate?",
+    "Beliefs or claims require attention to justification and may be revised",
+    "Every belief is true solely because it is strongly held",
+    "Theories can never be challenged",
+    "Research makes context irrelevant",
+    "命題知識重視主張依據。可修正是補充理解，並非書中有寫便永遠正確。",true],
+  ["knowledge","Knowing techniques for ending an interview sensitively is primarily:",
+    "Practical knowledge","Personal knowledge only","An international principle","A statutory registration status",
+    "如何操作、結束面談的技巧屬Practical。實際恰當展現才进一步涉及Performative。"],
+  ["knowledge","Knowing which local agencies and resources can support a client is primarily:",
+    "Practical knowledge","Personal knowledge only","Performative knowledge without any action","Biestek's acceptance principle",
+    "第一張圖把機構、資源、技巧列在Practical；不是只有面談技術。"],
+  ["knowledge","A worker reflects on their own experience of seeking help. This primarily contributes to:",
+    "Personal knowledge","Law as formal knowledge","A policy document","Propositional knowledge as a theory",
+    "自身求助經驗是Personal；反思可帮助理解，但不能代替聆聽案主。"],
+  ["knowledge","How can difficult personal experiences responsibly inform practice?",
+    "Through reflection without assuming the client's experience is identical",
+    "By using the worker's solution for every similar client",
+    "By replacing assessment with autobiography",
+    "By treating negative experiences as always useless",
+    "正負經驗都可能有用，但要反思及避免投射。",true],
+  ["knowledge","Which combination defines professional knowledge in Humphrey's framework?",
+    "Integration of propositional, practical and personal knowledge","Theory without skills or reflection","Personal intuition alone","Formal knowledge excluding every informal source",
+    "Professional是三種知識整合，不是單一來源。"],
+  ["knowledge","What most directly illustrates performative knowledge?",
+    "Actually demonstrating integrated knowledge in a practice encounter",
+    "Memorising a model without using it",
+    "Knowing a technique but never carrying it out",
+    "Listing laws without connecting them to action",
+    "Performative強調實際表現前述知識，不是只懂概念或能列清單。"],
+  ["knowledge","Knowing why primarily refers to:",
+    "Analysis","Implementation alone","Professional registration","Unexamined intuition",
+    "講義：what→understand，why→analyze，how→practice。"],
+  ["knowledge","Which set belongs to formal knowledge in Wilson et al.'s supplied framework?",
+    "Theory, law, research, policy and procedures","Intuition, self-awareness and personal experience","Practice wisdom, intuition and not knowing","Personal experience, law and intuition only",
+    "正式包括理論、法律、研究、政策程序，另有服務使用者與照顧者觀點。"],
+  ["knowledge","Service users' and carers' perspectives are placed under which cluster in the supplied diagram?",
+    "Formal knowledge","Informal knowledge","Outside both clusters","Only performative knowledge",
+    "這是容易考錯的一項：按本圖，使用者及照顧者觀點列Formal。"],
+  ["knowledge","Which set belongs to informal knowledge in Wilson et al.'s framework?",
+    "Personal experience, self-awareness, intuition, practice wisdom and not knowing",
+    "Law, research and policy documents",
+    "Theory and service users' perspectives only",
+    "Formal procedures and legislation only",
+    "非正式五項要完整記住；Not knowing也在其中。"],
+  ["knowledge","What is a constructive meaning of 'not knowing' in practice?",
+    "Remaining curious and open instead of assuming the client's meaning",
+    "Refusing to learn any relevant knowledge",
+    "Ignoring all evidence",
+    "Avoiding assessment because knowledge is unnecessary",
+    "補充理解：承認未知、保持好奇與開放，不是放棄學習或評估。",true],
+  ["knowledge","Which activity can help develop informal knowledge?",
+    "Reflective supervision and learning from experience",
+    "Memorising legislation as the only source",
+    "Suppressing awareness of personal reactions",
+    "Assuming intuition never needs examination",
+    "督導、反思、回饋及經驗有助非正式知識；直覺仍須檢視。",true],
+  ["knowledge","A question mentions solution-focused work without stating whether it means a model or a technique. What is the safest interpretation?",
+    "More context is needed to distinguish propositional from practical knowledge",
+    "It must always be personal knowledge",
+    "It can never involve practical knowledge",
+    "It belongs exclusively to informal knowledge",
+    "同一名稱可指模式概念或具體操作；不完整題幹不能固定一類。"],
+  ["knowledge","Which statement about Humphrey's and Wilson's frameworks is correct?",
+    "They are different classifications and should not be assumed to match one-to-one",
+    "Professional knowledge means exactly formal knowledge",
+    "All practical knowledge must be informal",
+    "Service-user perspectives must be the worker's own personal experience",
+    "兩套問不同分類問題；不可把Professional＝Formal，或Practical＝Informal。",true],
+
+  ["integration","According to the lecture, social work competence requires:",
+    "Integrating and applying knowledge, values and skills professionally and purposefully",
+    "Knowledge alone without values",
+    "Technique alone regardless of culture",
+    "Personal goodwill as a substitute for competence",
+    "KVS是共同基礎，能力強調整合及在文化與實務情境中運用。"],
+  ["integration","Which pairing of organization and framework is correct?",
+    "CSWE — EPAS; Hong Kong SWRB — PCS",
+    "CSWE — PCS; Hong Kong SWRB — EPAS",
+    "Biestek — EPAS; Wilson — statutory registration",
+    "SWRB — only a voluntary professional association",
+    "CSWE課程認證用EPAS；香港SWRB學歷認可用PCS。"],
+  ["integration","Which distinction between values, ethics and principles matches the lecture?",
+    "Values concern what is important; ethics concerns what ought to be done; principles guide action",
+    "Values are only techniques; ethics is only factual research",
+    "Principles remove the need for judgment",
+    "The three terms always have identical meanings",
+    "三者有關但可區分：重視甚麼、應如何做、以甚麼承諾指引。"],
+  ["integration","A worker notices personal discomfort with a client's background. What is the most appropriate response?",
+    "Reflect on the bias and preserve respectful, fair practice",
+    "Treat discomfort as proof the client has less worth",
+    "Impose personal beliefs to correct the client",
+    "Deny the possibility that personal values affect practice",
+    "個人價值須反思，不能取消案主尊嚴或成為歧視理由。"],
+  ["integration","An MSW graduate encounters a skill outside their preparation. What best supports responsible practice?",
+    "Seek supervision, relevant learning and referral when needed",
+    "Assume graduation guarantees every specialist skill",
+    "Use any technique without preparation if intentions are good",
+    "Avoid all further learning after graduation",
+    "課程不能教完全部技巧；要持續學習並遵守能力界線。",true],
+  ["integration","Which matching of the Four 'ing's is correct?",
+    "Knowing — knowledge; Believing — values; Doing — skills; Being — professional qualities",
+    "Knowing — intuition only; Believing — budgets; Doing — laws; Being — attendance",
+    "Knowing — ethics only; Believing — techniques; Doing — identity; Being — research",
+    "All four refer only to practical techniques",
+    "四者分別突出知識、價值、行動技巧及專業者自身素質。"],
+  ["integration","Self-awareness, emotional resilience and cultural humility are most directly associated with:",
+    "Being","Doing as a single technique","Knowing as factual recall only","Believing as the only relevant category",
+    "Being：培養個人及專業素質；不是只會做一項技巧。"],
+  ["integration","Which statement about skills and intervention levels is most accurate?",
+    "Skills should be selected for needs, methods, levels and stages rather than used mechanically",
+    "Every casework skill is identical to every community-work skill",
+    "The same technique is suitable for every situation",
+    "Having a preferred method removes the need to assess goals",
+    "技巧要回應需要、方法、層次及階段；分類相關但不是僵化一對一。"]
+];
+
+function makeQuestions(){
+  return RAW.map((r,i)=>{
+    const id=i+1;
+    const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+    let seed=(314159+id*7919)>>>0;
+    function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    for(let n=entries.length-1;n>0;n--){
+      const j=Math.floor(rnd()*(n+1));
+      [entries[n],entries[j]]=[entries[j],entries[n]];
+    }
+    return {id,topic:r[0],q:r[1],options:entries.map(x=>x.text),
+      answer:entries.findIndex(x=>x.right),explanation:r[6],supplement:!!r[7]};
+  });
+}
+const QUESTIONS=makeQuestions();
+if(QUESTIONS.length!==60)throw new Error("Expected exactly 60 questions.");
+const expected={biestek:18,swrb:8,international:10,knowledge:16,integration:8};
+Object.entries(expected).forEach(([k,n])=>{
+  if(QUESTIONS.filter(q=>q.topic===k).length!==n)throw new Error("Topic count mismatch: "+k);
+});
+
+const KEY="ss5117_lecture6_kvs_60_v1";
+let state={answers:{},large:false,last:1};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    if(Number.isInteger(saved.last))state.last=saved.last;
+    QUESTIONS.forEach(q=>{
+      const v=saved.answers&&saved.answers[q.id];
+      if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+    });
+  }
+}catch(e){storageOK=false;}
+let active=[],position=0;
+const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("saveStatus").textContent=storageOK
+    ?"本瀏覽器儲存進度，不會自動跨裝置同步。"
+    :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+}
+function total(qs){
+  const a=qs.filter(has).length,w=qs.filter(wrong).length;
+  return {total:qs.length,answered:a,correct:a-w,wrong:w};
+}
+function updateStats(){
+  const t=total(QUESTIONS);
+  $("answered").textContent=t.answered+"/60";
+  $("correct").textContent=t.correct;
+  $("wrong").textContent=t.wrong;
+  $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+  const done=active.filter(has).length;
+  $("progress").max=Math.max(active.length,1);
+  $("progress").value=done;
+  $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+}
+function showView(view,changeHash=true){
+  if(!["compare","notes","practice","records"].includes(view))view="compare";
+  ["compare","notes","practice","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.view===view;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(view==="records")renderRecords();
+  if(changeHash&&location.hash!=="#"+view){
+    try{history.replaceState(null,"","#"+view);}catch(e){}
+  }
+}
+function matches(q,topic){
+  return topic==="all"||q.topic===topic||
+    (topic==="frameworks"&&["biestek","swrb","international"].includes(q.topic))||
+    (topic==="other"&&["knowledge","integration"].includes(q.topic));
+}
+function buildScope(shuffle=false,resume=false){
+  const topic=$("topic").value,scope=$("scope").value;
+  active=QUESTIONS.filter(q=>matches(q,topic)&&
+    (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+  if(shuffle){
+    for(let i=active.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [active[i],active[j]]=[active[j],active[i]];
+    }
+  }
+  position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+  renderQuestion();
+}
+function renderQuestion(){
+  updateStats();
+  const card=$("questionCard");card.replaceChildren();
+  if(!active.length){
+    card.append(el("h2","沒有符合條件的題目"));
+    card.append(el("p","請調整課題或範圍；錯題及未答題按最新答案篩選。","muted"));
+    const b=el("button","顯示全部60題","primary");
+    b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),active.length-1);
+  const q=active[position];state.last=q.id;save();
+  card.append(el("span",TOPICS[q.topic].split("｜")[0],"badge"));
+  card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+  if(q.supplement)card.append(el("span","補充理解","badge"));
+  const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+  const group=el("div",undefined,"options");
+  group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(has(q)){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.id])b.classList.add("selected");
+      if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+
+        (i===q.answer?"，正確答案":i===state.answers[q.id]?"，你的答案，答錯":""));
+    }
+    b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};
+    group.append(b);
+  });
+  card.append(group);
+  const feedback=el("div");feedback.setAttribute("aria-live","polite");
+  if(has(q)){
+    const good=state.answers[q.id]===q.answer;
+    feedback.className="feedback "+(good?"good":"bad");
+    feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"),el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+    feedback.append(retry);
+  }else{
+    feedback.append(el("p","Choose the best answer. 先辨識框架，再選最符合題幹的答案。","small muted"));
+  }
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===active.length-1){
+      showView("records");window.scrollTo({top:0,behavior:"smooth"});
+    }else{position++;renderQuestion();focusQuestion();}
+  };
+  nav.append(previous,next);card.append(nav);
+  if($("scope").value!=="all"){
+    card.append(el("p","此輪清單保持不變，方便連續重溫；按「更新篩選」才按最新答案重建清單。","small muted"));
+  }
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){
+    h.tabIndex=-1;h.focus({preventScroll:true});
+    $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function startPractice(topic="all"){
+  $("topic").value=topic;$("scope").value="all";
+  showView("practice");buildScope();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRecords(){
+  const summary=$("recordSummary");summary.replaceChildren();
+  const all=total(QUESTIONS);
+  summary.append(el("p","全部60題：已答 "+all.answered+" · 答對 "+all.correct+
+    " · 答錯 "+all.wrong+" · 未答 "+(all.total-all.answered)));
+  Object.entries(TOPICS).forEach(([key,name])=>{
+    const t=total(QUESTIONS.filter(q=>q.topic===key));
+    summary.append(el("p",name+"：已答 "+t.answered+"/"+t.total+"，目前答錯 "+t.wrong+"題。","small"));
+  });
+  const list=$("wrongList");list.replaceChildren();
+  const ws=QUESTIONS.filter(wrong);
+  if(!ws.length){list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;}
+  ws.forEach(q=>{
+    const item=el("div",undefined,"review");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic].split("｜")[0]),el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topic").value="all";$("scope").value="all";
+      active=QUESTIONS.slice();position=q.id-1;
+      showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function renderNotes(){
+  NOTES.forEach((note,index)=>{
+    const d=el("details");
+    d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+    if(index===0)d.open=true;
+    d.append(el("summary",note[0]));
+    const content=el("div");
+    note[1].forEach(([en,zh])=>content.append(el("p",en,"en"),el("p",zh,"zh")));
+    d.append(content);$("noteList").append(d);
+  });
+}
+function filterNotes(query){
+  const needle=query.trim().toLowerCase();
+  $("noteList").querySelectorAll("details").forEach(d=>{
+    d.hidden=!d.dataset.search.includes(needle);
+    if(needle&&!d.hidden)d.open=true;
+  });
+}
+function expandAll(){
+  $("noteList").querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});
+}
+function collapseAll(){$("noteList").querySelectorAll("details").forEach(d=>d.open=false);}
+function printSection(section){
+  if(section==="notes"){$("noteSearch").value="";filterNotes("");expandAll();}
+  showView(section);window.print();
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+[
+  ["all","全部60題"],
+  ["frameworks","三套框架混合｜36題"],
+  ["other","其他Lecture 6內容｜24題"],
+  ...Object.entries(TOPICS)
+].forEach(([value,name])=>{
+  const o=el("option",name);o.value=value;$("topic").append(o);
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("topic").onchange=()=>buildScope();$("scope").onchange=()=>buildScope();
+$("shuffle").onclick=()=>buildScope(true);
+$("ordered").onclick=()=>buildScope(false);
+$("refresh").onclick=()=>buildScope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("noteSearch").oninput=()=>filterNotes($("noteSearch").value);
+$("reviewWrong").onclick=()=>{
+  $("topic").value="all";$("scope").value="wrong";
+  showView("practice");buildScope();focusQuestion();
+};
+$("reset").onclick=()=>{
+  if(!confirm("確定清除全部60題作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.last=1;save();
+  $("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+};
+$("export").onclick=()=>{
+  const data={
+    quiz:"SS5117 Lecture 6 KVS and Ethics",version:"v1",
+    exportedAt:new Date().toISOString(),summary:total(QUESTIONS),
+    records:QUESTIONS.filter(has).map(q=>({
+      id:q.id,topic:TOPICS[q.topic],supplement:q.supplement,question:q.q,
+      selected:"ABCD"[state.answers[q.id]],selectedText:q.options[state.answers[q.id]],
+      correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+      isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+    }))
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SS5117-Lecture6-records.json";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+renderNotes();applyFont();buildScope(false,true);
+showView(location.hash.slice(1)||"compare",false);
+</script>
+</body>
+</html>
