@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#214d59">
+<title>SS5117 Lecture 4｜社工角色與50題MC</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#18313d;--muted:#526773;--main:#214d59;--line:#d5e1e7;--good:#146342;--bad:#a33039}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+header{background:var(--main);color:white;padding:25px 18px}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;margin:0 0 9px}
+h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.08rem;margin:10px 0}
+header p{margin:5px 0;color:#e1eff3}
+main{padding:18px 16px 45px}
+button,select,input{font:inherit}
+button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}
+button:disabled{cursor:default;opacity:.65}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+.primary,.tab.active{background:var(--main);border-color:var(--main);color:white}
+.row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:14px}.tabs button{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.notice{background:#fff7e5;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+.stat strong{display:block;color:var(--main);font-size:1.4rem}.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.92rem;font-weight:650}
+select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+progress{width:100%;height:12px;accent-color:var(--main)}
+.badge{display:inline-block;background:#eaf1f5;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+.question{font-size:1.2rem;line-height:1.65;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+.letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf2f6;text-align:center;font-weight:700}
+.option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+.option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+.option.selected .letter{background:var(--main);color:white}
+.feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;background:#edf4fa;margin-top:17px}
+.feedback.good{border-color:var(--good);background:#edf8f1}
+.feedback.bad{border-color:var(--bad);background:#fff2f1}
+.feedback p{margin:8px 0}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:35px}
+.en{font-weight:650;color:#1d5466}.zh{margin:6px 0 14px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{background:#eef3f7}
+ul,ol{padding-left:23px}li{margin:7px 0}
+.review{border-top:1px solid var(--line);padding:14px 0}.review p{margin:7px 0}
+.large{font-size:1.13rem}.large .question{font-size:1.5rem}
+[hidden]{display:none!important}
+footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+@media(max-width:620px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr}
+  .filters{grid-template-columns:1fr}
+  .card{padding:16px}.question{font-size:1.12rem}
+  .navigation button{flex:1}th,td{padding:8px}
+}
+@media print{
+  header{background:white;color:black}header p{color:black}
+  nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}
+  body{background:white}.card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SS5117 Lecture 4｜Roles and Functions of Social Work II</h1>
+  <p>Kwan Chi Kin · 2026 · 中英對照溫習</p>
+  <p>Lecture 4＋Additional社工角色 · 50題英文MC＋中文解說</p>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="溫習功能">
+    <button class="tab" data-view="practice">50題MC</button>
+    <button class="tab" data-view="notes">Lecture 4筆記</button>
+    <button class="tab" data-view="additional">Additional角色</button>
+    <button class="tab" data-view="records">紀錄／錯題</button>
+  </nav>
+  <div class="row" id="toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+  <section class="stats" aria-label="全部50題統計">
+    <div class="stat"><strong id="answered">0/50</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <h2>Lecture 4＋Additional｜50題MC</h2>
+      <div class="filters">
+        <label>課題<select id="topic"></select></label>
+        <label>範圍<select id="scope">
+          <option value="all">全部題目</option>
+          <option value="unanswered">未作答</option>
+          <option value="wrong">目前錯題</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffle">隨機排序</button>
+        <button id="ordered">原本次序</button>
+        <button id="refresh">更新篩選</button>
+      </div>
+      <p class="small muted">30題Lecture 4核心＋20題Additional角色。每題選擇後揭示答案及中文解說；可重新作答。統計為最新答案，不是首次作答考試分數。</p>
+      <progress id="progress" value="0" max="50" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeText" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">
+      自製溫習題，並非老師官方試題。角色分類是常見概念整理，不保證與老師指定教科書的名稱完全一致。
+      講義未提供的第四種介入方向、法律時限及具体火災工作紀錄不設猜測題。
+    </div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>Lecture 4｜中英對照筆記</h2>
+      <p><strong>Context → Systems → Functions → Intervention orientation → Methods → Roles</strong></p>
+      <p>脈絡 → 社會系統 → 功能 → 介入方向 → 方法 → 角色。這些是不同分類層次。</p>
+      <div class="notice small">按上載的SS5117_Lecture 4_2026.pptx整理。概念解釋及情境屬教學整理；未核實法律細節不補寫。</div>
+      <div class="row noprint">
+        <button onclick="startPractice('core')" class="primary">練習30題核心</button>
+        <button onclick="expandAll('notes')">展開全部</button>
+        <button onclick="collapseAll('notes')">收起全部</button>
+        <button onclick="printSection('notes')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋筆記<input id="lectureSearch" type="search" placeholder="例如 FSA、Control、科技"></label>
+    </div>
+    <div id="lectureNotes"></div>
+  </section>
+
+  <section id="additional" hidden>
+    <div class="card">
+      <h2>Additional｜Role of Social Work / Social Workers</h2>
+      <p><strong>Social work's functions are broader than any one worker's role.</strong></p>
+      <p>社會工作的整體功能，比某一位社工當下承擔的角色更廣。社工可按案主需要、任務、服務場域及能力，切換或同時承擔不同角色。</p>
+      <div class="notice">
+        以下是14種常見實務角色的中英概念整理，並非一套唯一、互斥或完整的分類。
+        不把它們當作講義空格的已確認答案，也不聲稱全部出自Sheafor及Horejsi的同一角色清單。
+        中文名稱可能有不同譯法，MC宜辨識英文及工作任務。
+      </div>
+      <div class="row noprint">
+        <button onclick="startPractice('additional')" class="primary">練習20題角色MC</button>
+        <button onclick="expandAll('additional')">展開全部</button>
+        <button onclick="collapseAll('additional')">收起全部</button>
+        <button onclick="printSection('additional')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋角色<input id="roleSearch" type="search" placeholder="例如 Broker、Mediator、倡議"></label>
+    </div>
+    <div id="roleNotes"></div>
+
+    <div class="card">
+      <h3>Most easily confused｜最容易混淆的角色</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>角色比較</th><th>分辨重點</th></tr></thead>
+        <tbody>
+          <tr><td>Broker vs Case Manager</td><td>Broker着重連結適切服務；Case Manager着重整合、協調、持續跟進多項服務。</td></tr>
+          <tr><td>Advocate vs Mediator</td><td>Advocate代表或支持某方的權利與需要；Mediator協助爭議各方溝通及尋找可接受方案。</td></tr>
+          <tr><td>Educator vs Counsellor</td><td>Educator着重知識技能學習；Counsellor着重情緒、行為、關係及應對困難。</td></tr>
+          <tr><td>Facilitator vs Community Organizer</td><td>Facilitator協助群體互動及討論；Organizer着重社區動員、集體參與及行動。</td></tr>
+          <tr><td>Enabler vs Doing everything for clients</td><td>Enabler提升案主理解、選擇及行動能力，不是永久替案主包辦。</td></tr>
+          <tr><td>Planner vs Evaluator</td><td>Planner設計未來方案；Evaluator評估服務的過程、成果及改善需要，兩者可相互連結。</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>One situation, multiple roles｜同一情境，多種角色</h3>
+      <p class="en">An older person is discharged from hospital and needs help at home.</p>
+      <p>長者出院後需要居家支援：</p>
+      <ul>
+        <li><strong>Counsellor：</strong>協助處理出院焦慮及生活轉變。</li>
+        <li><strong>Broker：</strong>連結家居照顧或其他適切服務。</li>
+        <li><strong>Case Manager：</strong>協調醫療、照顧及家庭支援並跟進。</li>
+        <li><strong>Educator：</strong>協助理解服務安排及相關資訊；專門醫療指導須由具相關能力者提供。</li>
+        <li><strong>Advocate：</strong>支援表達需要及處理不合理的服務障礙。</li>
+        <li><strong>Protector：</strong>如有虐待或嚴重安全疑慮，按職責及法律啟動適切保護程序。</li>
+      </ul>
+      <p><strong>MC問“most directly”時，應按題幹的主要行動選答案，而不是把所有可能角色都當成同樣最佳。</strong></p>
+    </div>
+    <div class="card">
+      <h3>Roles and ethics｜所有角色都受倫理及能力界線約束</h3>
+      <ul>
+        <li>有註冊資格不等於精通所有治療及專門服務。</li>
+        <li>倡議不能合理化不必要的保密資料披露。</li>
+        <li>調解不能以「中立」為由忽略暴力、脅迫或嚴重權力不對等。</li>
+        <li>協調服務不等於案主失去選擇及參與權。</li>
+        <li>保護不是無限制控制；須考慮法律、必要性、適切性及權利。</li>
+      </ul>
+      <p class="small muted">上述為實務理解及倫理提醒，不是新增的官方條款。具體決定須參照正式守則、法律及適當督導。</p>
+    </div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2>
+      <div id="recordSummary"></div>
+      <p class="small muted">每題記錄最新答案；重做答對後會從目前錯題移除。不保存每次作答歷史，不跨裝置同步。</p>
+      <div class="row">
+        <button id="reviewWrong" class="primary">重溫全部錯題</button>
+        <button id="export">匯出JSON紀錄</button>
+        <button id="reset">清除全部紀錄</button>
+      </div>
+    </div>
+    <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+  </section>
+
+  <footer>
+    核心來源：使用者上載的SS5117_Lecture 4_2026.pptx。
+    Additional：常見社工角色的概念補充及教學情境，不是單一教科書的逐字轉載。
+    本網站不是官方試卷、法律意見或專業實務指令。
+    無外部字型、程式庫及網絡題庫依賴。進度在本瀏覽器儲存；私密模式、清除資料或改用其他網址可能令紀錄消失。
+    匯出JSON供備份閱讀，本頁沒有匯入功能。
+    GitHub Pages需網絡開啟；下載HTML的本地使用方式視裝置而定。
+    請坐好或停下來才使用，不要在過馬路或駕駛時溫習。
+  </footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TOPICS={
+  context:"核心｜六個實務脈絡",
+  agency:"核心｜機構、3E／3M及FSA",
+  systems:"核心｜社會五個子系統",
+  functions:"核心｜Four Cs、介入方向與方法",
+  crisis:"核心｜危機角色",
+  roles:"Additional｜角色辨識",
+  distinctions:"Additional｜角色比較與整合"
+};
+const LECTURE_NOTES=[
+  ["1｜Six practice contexts：六個實務脈絡",[
+    ["Client, Colleague, Agency, Profession, Society, Self.","案主、同事、機構、專業、社會、社工自身。"],
+    ["Practice is shaped by interacting contexts, not only individual skill.","實務受多個脈絡共同影響，不只取決於社工個人能力。"],
+    ["Keep context, function, intervention orientation, method and role distinct.","脈絡、功能、介入方向、工作方法及具體角色是不同分類，不能互相替代。"]
+  ]],
+  ["2｜Client：案主及期望",[
+    ["Service recipients may be individuals, groups or communities.","講義廣義服務對象包括個人、群體及社區；不直接等同守則註釋的特定clients定義。"],
+    ["Understand clients' problems, needs and expectations.","理解問題、需要及對社工的期望。"],
+    ["Explain social work, available services and limits in accessible language.","若案主不了解社工，應用容易理解的語言說明角色、服務及限制，釐清期望並支持參與。"]
+  ]],
+  ["3｜Colleagues：同事及跨專業合作",[
+    ["Colleagues exist within the agency and in the wider professional community.","包括機構內同事，以及機構外專業社群。"],
+    ["Social workers have supervisors and may work with other professions, such as nurses.","社工有督導，也可能與護士等非社工合作。"],
+    ["Collaboration does not mean surrendering professional values.","尊重及合作不等於盲從；要理解角色並負責任地處理不同觀點。"]
+  ]],
+  ["4｜Agency：受僱、規則及組織文化",[
+    ["Hong Kong social work is predominantly agency-based employment.","講義強調香港以機構受僱為主，私人執業少見；不宜說完全沒有私人社工。"],
+    ["Agency rules, organizational culture, power and management styles influence practice.","機構規則、文化、權力、職位、上司風格及團隊支持，影響專業判斷及創新空間。"],
+    ["Agency accountability and professional ethics may create tensions.","機構問責與專業倫理可能有張力；機構要求不自動取消專業責任。"],
+    ["Some SWD duties are law-related.","講義指出社署社工須履行一些與法律相關的職責。"]
+  ]],
+  ["5｜Managerialism：3Es and 3Ms",[
+    ["Economy: obtaining appropriate inputs without unnecessary cost.","經濟性／節約：取得合適資源時避免不必要成本，不等於只選最便宜。"],
+    ["Effectiveness: achieving intended objectives and outcomes.","效能／有效性：是否達到目標及成果。"],
+    ["Efficiency: the relationship between resources used and outputs produced.","效率：投入與產出之間是否有效運用。"],
+    ["Market, Management, Measurement.","市場、管理、量度。"],
+    ["Management and measurement can aid accountability, but numbers alone do not define good practice.","管理可支持問責，但只重數字可能忽略關係及難以量化的價值。上述3E解釋是概念整理，非投影片逐字定義。"]
+  ]],
+  ["6｜FSA and Lump Sum Grant",[
+    ["FSA: Funding and Service Agreement.","資助及服務協議。"],
+    ["Since 2000, the lecture links Lump Sum Grant funding with FSA targets for subsidized NGOs.","講義指出整筆撥款下，接受政府資助的NGO須符合FSA要求／目標。"],
+    ["Targets can influence priorities, resource allocation, workload and measurement.","目標可能影響服務優先次序、人手資源、工作量及紀錄；這是理解用分析。"],
+    ["Meeting targets is not the only criterion of ethical, appropriate practice.","達標不等於已滿足所有倫理及專業要求。"]
+  ]],
+  ["7｜Profession：規管、用語及正常化",[
+    ["SWRB, Code of Practice, disciplinary action and professional norms.","專業脈絡包括註冊局、守則、紀律及規範。"],
+    ["Cooperate with the Code, follow relevant rulings, keep abreast of laws and address unethical conduct.","配合守則、遵守裁決、留意法律及適當處理不倫理行為。"],
+    ["Jargon and labels represent values and influence how problems are understood.","行內用語及標籤反映價值，影響理解及介入；youth-at-risk不應自動等同犯罪青年。"],
+    ["Parrott's critique: professional expertise may participate in a normalizing process.","Parrott提醒，界定正常及矯正行為的專業技術，也可能成為社會控制工具；不是說所有介入必然壓迫。"]
+  ]],
+  ["8｜Society：Political and Legal",[
+    ["Political: political systems, welfare policy, public opinion, government effectiveness and civil society.","政治：制度、福利政策、輿論、政府推行能力及公民社會。公民社會不等於政府本身。"],
+    ["Legal: applicable laws and duties affect service delivery.","法律：社工及機構须遵守相關法律。"],
+    ["The lecture says SWD may consider ending an FSA if an NGO participates in unlawful national-security-related activities.","講義用語是可能考慮終止，不是自動終止；本頁不補寫現行程序。"],
+    ["Mandatory Reporting of Child Abuse Ordinance: specified professionals, including social workers, have reporting duties for serious abuse situations.","講義提及指定專業人士的嚴重虐兒舉報責任；門檻、時限、例外及法律細節未完整提供，不臆造。"]
+  ]],
+  ["9｜Society：Economic and Social-cultural",[
+    ["Economic: economic performance, primary distribution, income disparity and labour protection.","經濟：經濟表現、初次分配、收入差距及勞工保障。"],
+    ["An economic downturn may change clients' needs and demand for services.","經濟下行可能增加失業、財務及相關支援需要；不只歸因於個人。"],
+    ["Social-cultural: social cleavage, ethnicity, religion, norms and acceptance of diversity.","社會文化：社會分化、族裔、宗教、規範及多元接納。"],
+    ["Self-reliance, civil rights and corporate social responsibility reflect different views of welfare responsibility.","自力更生、公民權利及企業社會責任反映不同福利責任觀念。"]
+  ]],
+  ["10｜Society：Technological / ICT",[
+    ["Technology can improve access and effectiveness while creating risks and barriers.","科技可提升可及性及效能，也帶來風險及障礙。"],
+    ["Digital divide includes access, connectivity, skills and accessibility.","數碼鴻溝不只是有無裝置，也涉及網絡、技能及無障礙使用。"],
+    ["Zoom access requires suitable design and support for people with different abilities.","對智障人士等使用者，提供Zoom並不保證可用；須考慮清晰指示、易用設計及支援。"],
+    ["AI may assist practice, but confidentiality, reliability, bias and professional judgment require attention.","AI可能提供協助；私隱、可靠性、偏見及過度依賴是延伸理解的風險，不是投影片逐項列出的清單。"]
+  ]],
+  ["11｜Self：個人經驗及信念",[
+    ["Personal experience can be a reference point for understanding clients.","個人經驗可促進理解及同理，也影響實務風格。"],
+    ["Similar experiences do not guarantee identical needs or meanings.","不能把自己的經驗投射成案主經驗；相似背景不等於相同需要。"],
+    ["Religious and spiritual beliefs may shape motivations and cognitive frameworks.","信仰可能影響動機及認知；講義提及部分基督徒社工視職業為God's calling。"],
+    ["Reflect on personal values without imposing them on clients.","重點是自我反思及專業界線，不是禁止信仰，也不是把信仰強加於案主。"]
+  ]],
+  ["12｜Four Cs：Care, Cure, Change, Control",[
+    ["Care: support people who are vulnerable, deprived or in need.","關懷／照顧：支援弱勢及有需要者。"],
+    ["Cure: therapeutic or corrective responses to difficulties.","治療／矯治：回應心理、行為或信念困難；不代表所有社工都具所有治療能力。"],
+    ["Change: address individual and/or social problems.","改變：可涉及個人，也可涉及社會結構。"],
+    ["Control: exercise of power or constraints; it can protect rights but may also be oppressive.","控制：可能保護兒童、弱勢或受暴力者，也可能壓迫；須反思權力、法律、必要性及權利。"],
+    ["Social control is not always negative, but protection does not justify unlimited power.","Parrott指出控制可有正面保護作用；不能由此推導為可無限制使用權力。"]
+  ]],
+  ["13｜Intervention orientations：介入方向",[
+    ["Preventive: identify risk and intervene before problems arise.","預防性：問題發生前辨識風險及早期支援。"],
+    ["Remedial: respond after problems have arisen.","補救性：問題已出現後處理、紓緩及復原。"],
+    ["Developmental: increase capacities; from good to better.","發展性：進一步提升能力，讓案主處理需要甚至協助他人。"],
+    ["The slide heading says four, but only three orientations are supplied.","不自行加第四項，需老師澄清。"],
+    ["The preventive/reactive sentence is inconsistent; conceptually prevention is proactive and remediation reactive.","文字有不一致；概念上預防在問題前，補救在問題後。"],
+    ["A shift towards prevention and development does not eliminate remedial work.","重心轉移不代表補救不再需要；同一服務可包含多種方向。"]
+  ]],
+  ["14｜Methods：Casework, Group Work, Community Work",[
+    ["Casework: individual counselling and home visits.","個案工作：講義例子是個別輔導及家訪。"],
+    ["Group work: mutual support groups and therapeutic groups.","小組工作：互助及治療小組。"],
+    ["Community work: advocacy and public education.","社區工作：倡議及公眾教育。"],
+    ["A method can serve preventive, remedial or developmental aims.","方法不等於介入方向；小組可用於預防、治療或能力發展。"]
+  ]],
+  ["15｜Crisis roles：疫情、戰爭及災難",[
+    ["COVID-19: awareness, psychosocial support, social inclusion and advocacy for health equality.","疫情：資訊、心理社會支援、共融及健康平等倡議，回應不平等。"],
+    ["War: relief providers, counsellors, protectors, rights advocates, peace-builders/mediators, community organizers and rehabilitation workers.","戰爭：援助、輔導、保護、權利倡議、和平建構／調解、社區組織及復康重建。"],
+    ["Crisis work includes immediate and longer-term responses.","危機工作不只派物資，也涉及情緒、權利、協調、復原及長期支援。"],
+    ["The Wang Fuk Court fire is a discussion question without supplied factual role records.","講義沒有提供宏福苑火災的實際社工工作紀錄；可能角色只可作分析，不能當作已核實事實。"]
+  ]]
+];
+const ROLE_NOTES=[
+  ["1｜Broker：資源連結者／經紀角色",[
+    ["Core task: link clients with suitable services and resources.","主要工作：辨識需要、提供選项、協助轉介及連結適切服務。"],
+    ["Keywords: link, refer, connect, locate resources.","題幹線索：連結、轉介、尋找服務。"],
+    ["Example: help a family connect with an appropriate food-support service.","例：協助家庭接觸適切的食物援助服務。"],
+    ["Distinct from case management: linkage is the main focus, not necessarily ongoing multi-service coordination.","與個案管理不同：連結是主要焦點，不一定包含持續整合多項服務。"]
+  ]],
+  ["2｜Advocate：倡議者／權益維護者",[
+    ["Core task: support rights, voice and fair access; challenge unjust barriers.","主要工作：支持表達需要及權利，處理不合理障礙，倡議政策或服務改變。"],
+    ["Keywords: rights, representation, challenge exclusion, policy change.","題幹線索：權利、代表、排除、不公、政策改變。"],
+    ["Individual advocacy and collective advocacy are both possible.","可為個別案主，也可為群體或社區倡議；支持案主自行發聲，不一定由社工完全代言。"],
+    ["Example: support an appeal against an unfair service exclusion rule.","例：支援案主就不公平的服務排除提出覆核或改善要求。"]
+  ]],
+  ["3｜Case Manager / Coordinator：個案管理者／協調者",[
+    ["Core task: assess, plan, coordinate, monitor and review a package of services.","主要工作：評估、計劃、整合、協調、跟進及檢視多項服務。"],
+    ["Keywords: multiple providers, integrated plan, continuity, follow-up.","題幹線索：多個服務者、整合計劃、持續性、跟進。"],
+    ["Example: coordinate medical, home-care and family support after discharge.","例：出院後協調醫療、家居照顧及家庭支援。"],
+    ["Coordinate with the client, not simply make all decisions for the client.","協調仍須讓案主參與，不能把整合服務當成剝奪選擇。"]
+  ]],
+  ["4｜Counsellor：輔導者",[
+    ["Core task: help clients understand emotions, behaviours, relationships and coping.","主要工作：協助理解情緒、行為、關係及應對生活困難。"],
+    ["Keywords: emotional distress, coping, meaning, counselling.","題幹線索：情緒困擾、應對、意義及輔導。"],
+    ["Example: support a bereaved person to process grief and cope with daily life.","例：支援喪親者理解哀傷及應付日常生活。"],
+    ["Registration does not imply competence in every psychotherapy.","註冊資格不等於精通所有心理治療；須在訓練及能力界線內工作。"]
+  ]],
+  ["5｜Enabler：促進者／能力促進者",[
+    ["Core task: help clients identify strengths, options and capacities for action.","主要工作：協助辨識優勢、選項及行動能力，支持自主解難。"],
+    ["Keywords: strengths, confidence, self-help, decision-making.","題幹線索：優勢、信心、助人自助、作決定。"],
+    ["Example: help a client identify resources and develop their own action plan.","例：協助案主辨識已有資源，制定自己的行動計劃。"],
+    ["Empowerment is supported, not produced by permanently doing everything for clients.","不是永久替案主包辦；也不是為了自主而撤走所有支援。"]
+  ]],
+  ["6｜Educator：教育者",[
+    ["Core task: develop knowledge and practical skills for social functioning.","主要工作：提供知識及技能，提升理解、應對及社會功能。"],
+    ["Keywords: teach, explain, demonstrate, practise skills.","題幹線索：教導、說明、示範及技能練習。"],
+    ["Example: teach parents communication skills or explain service rights.","例：親職溝通技能訓練，或解釋服務權利。"],
+    ["Teaching should be accessible and within competence.","內容及方式須容易理解，也須在自身能力範圍內。"]
+  ]],
+  ["7｜Mediator：調解者",[
+    ["Core task: help disputing parties communicate and explore mutually acceptable solutions.","主要工作：協助爭議各方溝通、釐清關注及尋找可接受方案。"],
+    ["Keywords: dispute, negotiation, conflicting interests, agreement.","題幹線索：爭議、協商、利益衝突及協議。"],
+    ["Example: facilitate a voluntary discussion about shared caregiving duties.","例：在適切情況下協助家庭討論照顧責任分配。"],
+    ["Safety and power differences matter; mediation is not automatically suitable in abuse or coercion.","須考慮安全、暴力、脅迫及權力差異；有虐待風險時不能直接假設調解合適。"]
+  ]],
+  ["8｜Facilitator：引導者／促進群體過程者",[
+    ["Core task: support participation, communication and group processes.","主要工作：促進參與、討論、互動及共同工作。"],
+    ["Keywords: group participation, discussion, turn-taking, mutual support.","題幹線索：群體參與、討論、輪流發言及互助。"],
+    ["Example: help a support group include quieter members without dominating discussion.","例：讓互助小組較少發言的成員也能参与，而不是由社工壟斷。"],
+    ["Different from organizing: immediate group process is the main focus.","與社區組織不同：本角色主要聚焦群體互動及過程。"]
+  ]],
+  ["9｜Community Organizer：社區組織者",[
+    ["Core task: mobilize residents and build collective capacity around shared concerns.","主要工作：動員居民、建立網絡及集體能力，共同回應社區問題。"],
+    ["Keywords: mobilize, residents, collective action, participation.","題幹線索：動員、居民、集體行動、參與。"],
+    ["Example: support residents to form a group addressing inaccessible facilities.","例：協助居民組成小組，處理社區設施不便或障礙。"],
+    ["Organizing and advocacy may overlap.","組織居民與倡議改善可同時出現，不是互斥。"]
+  ]],
+  ["10｜Planner / Programme Developer：規劃者／方案發展者",[
+    ["Core task: assess needs, set goals and design services or programmes.","主要工作：辨識需要、訂定目標、設計活動、服務及資源安排。"],
+    ["Keywords: needs assessment, design, objectives, implementation plan.","題幹線索：需要評估、設計、目標及推行計劃。"],
+    ["Example: design an early-support programme based on community needs.","例：按社區需要設計早期家庭支援方案。"],
+    ["Planning should include client participation and evaluation arrangements.","規劃可納入案主參與及評估設計，不能只看機構方便。"]
+  ]],
+  ["11｜Administrator / Manager：行政者／管理者",[
+    ["Core task: organize staff, budgets, procedures and accountability.","主要工作：安排人手、預算、程序、服務運作及問責。"],
+    ["Keywords: staffing, budget, operations, supervision systems.","題幹線索：人手、財務、運作及管理制度。"],
+    ["Example: allocate a programme budget and organize a staffing schedule.","例：分配方案預算及安排人手時間。"],
+    ["Efficiency must be considered alongside quality, rights and ethics.","管理不是只追求最快、最多或最低成本；仍須兼顧質素、權利及倫理。"]
+  ]],
+  ["12｜Supervisor / Staff Developer：督導／員工發展者",[
+    ["Core task: support learning, reflection, accountable practice and staff development.","主要工作：促進學習、反思、負責任實務及員工成長。"],
+    ["Keywords: supervisees, feedback, professional development, case review.","題幹線索：受督導者、回饋、專業發展及個案檢視。"],
+    ["Example: review an interview with a worker and improve assessment skills.","例：與社工回顧面談，改善評估技巧。"],
+    ["Supervision is not only fault-finding; professional power must not be abused.","督導不只是挑錯或控制，也不能濫用權力。"]
+  ]],
+  ["13｜Researcher / Evaluator：研究者／評估者",[
+    ["Core task: gather and analyse evidence to understand needs, implementation and outcomes.","主要工作：收集及分析資料，理解需要、推行過程、成果及改善方向。"],
+    ["Keywords: data, research, evaluation, outcomes, evidence.","題幹線索：數據、研究、評估、成果及證據。"],
+    ["Example: assess whether a programme achieves its goals and examine participants' experiences.","例：評估方案是否達標，也理解使用者經驗。"],
+    ["Output counts alone do not establish effectiveness or ethical acceptability.","活動數及服務人次不單獨證明成效，更不單獨證明倫理正當。"]
+  ]],
+  ["14｜Protector / Safeguarding Practitioner：保護者",[
+    ["Core task: identify and respond to serious risks, abuse or harm within duties and law.","主要工作：按職責及法律辨識及回應虐待、嚴重風險或傷害。"],
+    ["Keywords: safety, abuse, safeguarding, protective action.","題幹線索：安全、虐待、保障及保護行動。"],
+    ["Example: respond to a serious child-safety concern through appropriate procedures.","例：按適切程序回應兒童嚴重安全疑慮。"],
+    ["Protection can involve control, but rights, proportionality and participation still matter.","保護可能涉及限制，但仍須考慮權利、必要性、比例及可保留的參與。這是常見角色稱法，不是聲稱所有教材都有同名分類。"]
+  ]]
+];
+
+// [topic, question, correct option, distractor 1, distractor 2, distractor 3, explanation]
+const RAW=[
+  ["context","Which set contains all six practice contexts in the lecture?",
+    "Client, colleague, agency, profession, society and self",
+    "Care, cure, change, control, prevention and treatment",
+    "Political, legal, economic, social-cultural, technological and clinical",
+    "Broker, advocate, counsellor, educator, mediator and manager",
+    "六個脈絡是案主、同事、機構、專業、社會及自身。其他選項混用了功能、子系統或角色。"],
+  ["context","A new client does not understand what a social worker does. What is the most appropriate initial response?",
+    "Explain the role, services and limits in accessible language and clarify expectations",
+    "Assume the client should already know",
+    "Make all decisions without explanation",
+    "Promise that the worker can solve every problem",
+    "理解案主期望，說明角色及限制，支持知情參與。不能因案主不了解便包辦或作無限承諾。"],
+  ["context","According to the lecture, social work service recipients may include:",
+    "Individuals, groups and communities",
+    "Only individual fee-paying clients",
+    "Only registered social workers",
+    "Only people receiving hospital treatment",
+    "講義廣義服務對象包括個人、群體及社區；不只付費或醫院案主。"],
+  ["context","Which statement about colleagues is consistent with the lecture?",
+    "They may be inside the agency, outside it in the professional community, or from other professions",
+    "Only social workers in the same office count as colleagues",
+    "Social workers never work with nurses",
+    "Supervisors have no place in social work practice",
+    "講義區分機構內外同事，也提及與護士等非社工合作。"],
+  ["context","How should personal experience be used in practice?",
+    "As a reflective reference point without assuming the client's experience is identical",
+    "As proof that all similar clients need the same solution",
+    "As a replacement for listening to clients",
+    "As a reason to impose the worker's own choices",
+    "個人經驗可增加理解，但不能投射為案主的經驗或取代聆聽。"],
+  ["context","Which approach best reflects responsible use of personal religious beliefs?",
+    "Reflect on their influence while respecting clients' beliefs and professional boundaries",
+    "Require every client to accept the worker's religion",
+    "Assume personal faith removes the need for professional ethics",
+    "Treat clients with different beliefs as less deserving",
+    "信仰可影響動機及認知，但要反思，不能強加或歧視。這是對Self脈絡的實務應用。"],
+  ["agency","Which description of Hong Kong social work employment is most accurate for the lecture?",
+    "Agency employment predominates and private practice is comparatively uncommon",
+    "Private social work is legally impossible in every situation",
+    "All workers practise independently",
+    "Agency rules have no influence on practice",
+    "講義強調受僱形式為主。不要把私人執業少見擴大成完全不存在或法律不可能。"],
+  ["agency","Which set represents the three Es?",
+    "Economy, effectiveness and efficiency",
+    "Education, empowerment and empathy",
+    "Evaluation, employment and ethics",
+    "Equality, evidence and expertise",
+    "管理主義的3E是Economy、Effectiveness、Efficiency。"],
+  ["agency","Which distinction is most accurate?",
+    "Effectiveness concerns achieving goals; efficiency concerns the relationship between inputs and outputs",
+    "Effectiveness means spending the least regardless of results",
+    "Efficiency and effectiveness always mean exactly the same thing",
+    "Economy means purchasing unsuitable resources whenever cheaper",
+    "效能看是否達成目標；效率看投入與產出；經濟性不是不顧適切性只選最便宜。"],
+  ["agency","Which set represents the three Ms?",
+    "Market, management and measurement",
+    "Mediation, motivation and morality",
+    "Medical, mental and material",
+    "Membership, monitoring and mission",
+    "講義3M是市場、管理及量度。"],
+  ["agency","What does FSA stand for?",
+    "Funding and Service Agreement",
+    "Family Support Assessment",
+    "Formal Supervision Authority",
+    "Financial Social Accreditation",
+    "FSA是Funding and Service Agreement，資助及服務協議。"],
+  ["agency","Which statement best describes FSA targets and good practice?",
+    "Targets support accountability, but meeting them does not alone establish ethical or appropriate practice",
+    "Meeting a numerical target automatically makes every intervention ethical",
+    "Targets have no possible influence on priorities",
+    "Every unmeasured aspect of service is worthless",
+    "FSA可能影響服務安排及問責；達標不等於已處理質素、權利及倫理要求。"],
+  ["context","Why does professional jargon deserve reflection?",
+    "Labels reflect values and can shape how people and problems are understood",
+    "Labels are always value-free",
+    "Every at-risk young person is necessarily a criminal",
+    "Professional language cannot affect interventions",
+    "命名反映價值，也可能帶來污名或限制理解。Youth-at-risk不能直接等同犯罪青年。"],
+  ["context","What is the main concern in Parrott's account of a normalizing process?",
+    "Professional expertise may be used to define and modify behaviour in ways connected with social control",
+    "All professional intervention is automatically free from power",
+    "Research always guarantees liberation",
+    "Social work has no relationship with social norms",
+    "這是對專業知識與權力的批判：正常化也可能服務控制。不等於所有介入必然壓迫。"],
+  ["systems","Which set contains the lecture's five societal sub-systems?",
+    "Political, legal, economic, social-cultural and technological",
+    "Client, colleague, agency, profession and self",
+    "Care, cure, change, control and counselling",
+    "Casework, group work, community work, supervision and mediation",
+    "五個社會子系統與六個實務脈絡不同；Society是其中一個脈絡，再分五個子系統。"],
+  ["systems","Public support for welfare and government capacity to implement policy belong most directly to the:",
+    "Political aspect",
+    "Technological aspect",
+    "Personal counselling role",
+    "Billing practice category",
+    "政治面向包括輿論、政策、政治文化及政府推行效能。"],
+  ["systems","Income disparity, economic performance and labour protection belong most directly to the:",
+    "Economic aspect",
+    "Supervision function",
+    "Electronic media category",
+    "Group-process role",
+    "經濟面向包括收入差距、分配、經濟表現及勞工保障。"],
+  ["systems","Which issue belongs most directly to the social-cultural aspect?",
+    "Cultural acceptance of diversity and beliefs about welfare responsibility",
+    "The speed of an internet connection alone",
+    "A programme's staffing timetable alone",
+    "A computer's storage capacity alone",
+    "文化對多元的接納，以及自力更生、公民權利等福利責任觀念，屬社會文化面向。"],
+  ["systems","Which statement best describes the digital divide?",
+    "It can involve devices, connectivity, skills and accessible design",
+    "It only means choosing not to use social media",
+    "Owning a device guarantees meaningful access",
+    "It disappears whenever a service uses Zoom",
+    "數碼鴻溝不只裝置；網絡、技能及無障礙使用也重要。這是科技脈絡的概念延伸。"],
+  ["systems","A service offers Zoom to people with intellectual disabilities. What else should be considered?",
+    "Accessible instructions, usable design and appropriate support",
+    "Assuming availability alone guarantees access",
+    "Removing all support to force independence",
+    "Requiring every user to master the platform unaided",
+    "提供平台不等於可及；须按能力及需要提供清晰指示與支援。"],
+  ["systems","Which conclusion is consistent with the lecture's legal aspect?",
+    "Legal requirements can affect practice, and reporting duties require attention to the applicable law",
+    "Confidentiality always overrides every statutory requirement",
+    "Every concern automatically has the same legal reporting threshold",
+    "Agency funding means workers need not obey laws",
+    "法律會影響實務。講義未提供完整虐兒舉報門檻、時限及例外，不能自行假定。"],
+  ["functions","Which set represents the Four Cs?",
+    "Care, cure, change and control",
+    "Client, colleague, community and culture",
+    "Counselling, coordination, consultation and certification",
+    "Capacity, competence, cost and compliance",
+    "Four Cs是功能分類：關懷、治療／矯治、改變及控制。"],
+  ["functions","Providing support to a deprived person who needs assistance most directly illustrates:",
+    "Care",
+    "Licensing",
+    "Market competition",
+    "Professional adjudication",
+    "Care着重照顧及支持弱勢、有需要或被剝奪資源的人。"],
+  ["functions","Addressing both an individual's difficulty and an unfair social arrangement illustrates:",
+    "Change at individual and structural levels",
+    "Care limited to material distribution",
+    "Control as punishment only",
+    "A rejection of social issues",
+    "Change可涉及個人，也可涉及社會問題，兩者不是二選一。"],
+  ["functions","Which statement about social control best reflects the lecture?",
+    "It can protect vulnerable people's rights, but its use of power requires critical reflection",
+    "It is always negative in every situation",
+    "It is always justified whenever a worker says it is protective",
+    "It never involves intervention in personal lives",
+    "Parrott指出控制可保護權利，例如阻止家庭暴力；但保護不能合理化無限權力。"],
+  ["functions","Identifying at-risk families and offering support before a problem arises is primarily:",
+    "Preventive",
+    "Remedial",
+    "Post-crisis rehabilitation only",
+    "Disciplinary",
+    "Preventive在問題前辨識及回應風險，較偏向proactive。"],
+  ["functions","Providing intervention after a problem has already arisen is primarily:",
+    "Remedial",
+    "Preventive by definition",
+    "Licensing",
+    "Organizational membership",
+    "Remedial在問題已出現後處理，較偏向reactive；不要被講義不一致句子倒轉概念。"],
+  ["functions","A programme builds existing leadership and problem-solving capacities from good to better. Its primary orientation is:",
+    "Developmental",
+    "Remedial in every case",
+    "Punitive",
+    "Legal adjudication",
+    "Developmental着重進一步提升能力。不同方向可重疊，但題幹主軸是能力發展。"],
+  ["functions","Which statement correctly distinguishes methods from orientations?",
+    "Group work is a method that can serve preventive, remedial or developmental aims",
+    "Group work is always preventive and never therapeutic",
+    "Casework and remedial work are identical categories",
+    "Community work cannot include public education",
+    "個案、小組、社區是方法；預防、補救、發展是方向。小組可作互助、治療或發展。"],
+  ["crisis","Which response best reflects social work roles during a major crisis?",
+    "Combine appropriate relief, psychosocial support, protection, coordination and attention to inequality",
+    "Provide material aid only and ignore emotional needs",
+    "Treat advocacy as unrelated to vulnerable populations",
+    "End all involvement after the first distribution of supplies",
+    "講義危機角色不只物資，也包括情緒、保護、倡議、組織及復原。具體事件須另有事實資料。"],
+
+  ["roles","A worker identifies an appropriate service and helps a client make a referral. Which role is most directly illustrated?",
+    "Broker",
+    "Mediator",
+    "Researcher",
+    "Administrator",
+    "Broker最直接是連結服務及資源。單次連結未必已構成持續的個案管理。"],
+  ["roles","A worker supports a client to challenge an unfair rule denying access to services. Which role is most directly illustrated?",
+    "Advocate",
+    "Facilitator of a support group",
+    "Budget administrator",
+    "Outcome evaluator",
+    "Advocate支持權利、表達需要及挑戰不合理障礙，可是個別或集體倡議。"],
+  ["roles","A worker coordinates hospital, home-care and family support, monitors the plan and reviews changing needs. The primary role is:",
+    "Case Manager",
+    "Broker limited to a single referral",
+    "Public educator only",
+    "Mediator of a dispute only",
+    "多項服務整合、持續跟進及檢視是Case Manager的主要線索。"],
+  ["roles","A worker helps a bereaved client explore grief and cope with daily life. Which role is most directly illustrated?",
+    "Counsellor",
+    "Financial administrator",
+    "Community organizer",
+    "Service evaluator",
+    "Counsellor處理情緒、意義及應對；須在能力界線內提供服務。"],
+  ["roles","A worker helps clients identify strengths and develop their own action plan rather than doing everything for them. The primary role is:",
+    "Enabler",
+    "Disciplinary adjudicator",
+    "Budget controller",
+    "Advertising agent",
+    "Enabler促進能力及自主，不是包辦，也不是完全撤走支援。"],
+  ["roles","A worker teaches parents communication skills using explanation, demonstration and practice. The primary role is:",
+    "Educator",
+    "Mediator",
+    "Broker",
+    "Researcher",
+    "教導知識及技能是Educator；角色可重疊，但此題主要動作是教學。"],
+  ["roles","In a suitable and safe setting, a worker helps disputing parties clarify concerns and negotiate an acceptable agreement. The primary role is:",
+    "Mediator",
+    "Advocate speaking exclusively for one party",
+    "Private-practice advertiser",
+    "Programme evaluator",
+    "Mediator着重爭議各方的溝通及協商。安全、脅迫及權力差異須先考慮。"],
+  ["roles","A worker encourages quieter members to participate and supports constructive discussion in a mutual-support group. The primary role is:",
+    "Facilitator",
+    "Budget administrator",
+    "Clinical diagnostician",
+    "Referral broker",
+    "Facilitator促進參與、互動及群體過程，避免壟斷討論。"],
+  ["roles","A worker mobilizes residents to form a group and take collective action on inaccessible community facilities. The primary role is:",
+    "Community Organizer",
+    "Individual counsellor only",
+    "Billing officer",
+    "Personal career adviser only",
+    "居民動員、組織及集體行動是Community Organizer。之後亦可能承擔倡議角色。"],
+  ["roles","A worker conducts a needs assessment, sets programme goals and designs an early-support service. The primary role is:",
+    "Planner / Programme Developer",
+    "Mediator of a family dispute",
+    "Broker making only one referral",
+    "Disciplinary decision-maker",
+    "需要評估、訂目標及設計未來服務屬規劃／方案發展。"],
+  ["roles","A worker allocates a programme budget, organizes staffing and establishes operational procedures. The primary role is:",
+    "Administrator / Manager",
+    "Counsellor",
+    "Mediator",
+    "Individual client advocate only",
+    "人手、預算及運作制度是行政／管理工作；仍须兼顧專業及倫理。"],
+  ["roles","A worker reviews a colleague's interview, provides feedback and supports professional learning. The primary role is:",
+    "Supervisor / Staff Developer",
+    "Referral broker",
+    "Public campaigner only",
+    "Client mediator",
+    "對員工的回饋、反思及學習支援，最直接是督導／員工發展。"],
+  ["roles","A worker analyses programme data and participant experiences to assess outcomes and improve services. The primary role is:",
+    "Researcher / Evaluator",
+    "Mediator",
+    "Broker",
+    "Relief distributor only",
+    "收集分析證據、理解成果及改善服務，是研究／評估角色；不只數服務人次。"],
+  ["roles","A worker identifies a serious child-safety concern and initiates appropriate protective procedures within duties and law. The primary role is:",
+    "Protector / Safeguarding Practitioner",
+    "Private-practice marketer",
+    "Budget planner only",
+    "Neutral mediator regardless of danger",
+    "安全、虐待及保護程序是保護角色線索。具體法定門檻須按法律，不由本題提供。"],
+  ["distinctions","Which distinction between broker and case manager is most accurate?",
+    "Broker emphasizes linkage; case manager emphasizes coordinated and ongoing service planning and review",
+    "Broker always provides psychotherapy; case manager never coordinates",
+    "They are unrelated to clients' needs",
+    "Case management removes the need for client participation",
+    "Broker連結；Case Manager整合、協調、跟進。可能重疊，但焦點不同。"],
+  ["distinctions","Which distinction between advocate and mediator is most accurate?",
+    "Advocacy supports rights and a position; mediation facilitates communication between disputing parties",
+    "Both always require speaking exclusively for the agency",
+    "Mediation means ignoring violence to remain neutral",
+    "Advocacy always means refusing to listen to clients",
+    "倡議與調解的任務及定位不同；任何角色都不能忽略安全及案主參與。"],
+  ["distinctions","Which statement best distinguishes educator and counsellor?",
+    "Education emphasizes knowledge and skills; counselling emphasizes emotional understanding and coping, although they may overlap",
+    "Education and counselling cannot ever occur in one service",
+    "Counselling automatically qualifies a worker to teach every clinical technique",
+    "Education always excludes client participation",
+    "兩者可重疊，MC按主要目的及行動辨識；註冊不等於所有方法皆有能力。"],
+  ["distinctions","A worker refers a client to support, coordinates multiple providers and challenges an unfair access barrier. Which statement is best?",
+    "The worker combines broker, case-manager and advocate roles",
+    "Only one role can ever be performed in a case",
+    "Referral cancels any need for further follow-up",
+    "Coordination makes advocacy impossible",
+    "同一個案可同時連結、整合及倡議。角色不是互斥職位。"],
+  ["distinctions","Which statement about role, method and orientation is correct?",
+    "A worker may act as an educator in group work with a preventive aim",
+    "Educator is a societal sub-system",
+    "Group work is a role identical to advocate",
+    "Preventive always means individual psychotherapy",
+    "Educator是角色，Group work是方法，Preventive是方向，可以同時描述一項介入。"],
+  ["distinctions","Which principle should guide all social work roles?",
+    "Work within competence, respect rights and confidentiality, and use appropriate consultation when needed",
+    "A helpful intention justifies any disclosure",
+    "Professional registration proves expertise in every specialty",
+    "Agency targets override every ethical responsibility",
+    "所有角色都受能力、權利、保密及倫理約束；善意、資格或達標不能單獨合理化任何做法。"]
+];
+
+function makeQuestions(){
+  return RAW.map((r,i)=>{
+    const id=i+1;
+    const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+    let seed=(271828+id*7919)>>>0;
+    function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    for(let n=entries.length-1;n>0;n--){
+      const j=Math.floor(rnd()*(n+1));[entries[n],entries[j]]=[entries[j],entries[n]];
+    }
+    return {id,topic:r[0],source:id<=30?"core":"additional",q:r[1],
+      options:entries.map(x=>x.text),answer:entries.findIndex(x=>x.right),explanation:r[6]};
+  });
+}
+const QUESTIONS=makeQuestions();
+if(QUESTIONS.length!==50)throw new Error("Expected exactly 50 questions.");
+const KEY="ss5117_lecture4_roles_50_v1";
+let state={answers:{},large:false,last:1};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    if(Number.isInteger(saved.last))state.last=saved.last;
+    QUESTIONS.forEach(q=>{
+      const v=saved.answers&&saved.answers[q.id];
+      if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+    });
+  }
+}catch(e){storageOK=false;}
+let active=[],position=0;
+const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("saveStatus").textContent=storageOK
+    ?"本瀏覽器儲存進度，不會自動跨裝置同步。"
+    :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+}
+function total(qs){
+  const a=qs.filter(has).length,w=qs.filter(wrong).length;
+  return {total:qs.length,answered:a,correct:a-w,wrong:w};
+}
+function updateStats(){
+  const t=total(QUESTIONS);
+  $("answered").textContent=t.answered+"/50";
+  $("correct").textContent=t.correct;
+  $("wrong").textContent=t.wrong;
+  $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+  const done=active.filter(has).length;
+  $("progress").max=Math.max(active.length,1);
+  $("progress").value=done;
+  $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+}
+function showView(view,changeHash=true){
+  if(!["practice","notes","additional","records"].includes(view))view="practice";
+  ["practice","notes","additional","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.view===view;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(view==="records")renderRecords();
+  if(changeHash&&location.hash!=="#"+view){
+    try{history.replaceState(null,"","#"+view);}catch(e){}
+  }
+}
+function matches(q,topic){
+  return topic==="all"||(topic==="core"&&q.source==="core")||
+    (topic==="additional"&&q.source==="additional")||q.topic===topic;
+}
+function buildScope(shuffle=false,resume=false){
+  const topic=$("topic").value,scope=$("scope").value;
+  active=QUESTIONS.filter(q=>matches(q,topic)&&
+    (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+  if(shuffle){
+    for(let i=active.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]];
+    }
+  }
+  position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+  renderQuestion();
+}
+function renderQuestion(){
+  updateStats();
+  const card=$("questionCard");card.replaceChildren();
+  if(!active.length){
+    card.append(el("h2","沒有符合條件的題目"));
+    card.append(el("p","請調整課題或範圍；錯題及未答題按最新答案篩選。","muted"));
+    const b=el("button","顯示全部50題","primary");
+    b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),active.length-1);
+  const q=active[position];state.last=q.id;save();
+  card.append(el("span",TOPICS[q.topic],"badge"));
+  card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+  const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+  const group=el("div",undefined,"options");
+  group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(has(q)){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.id])b.classList.add("selected");
+      if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+
+        (i===q.answer?"，正確答案":i===state.answers[q.id]?"，你的答案，答錯":""));
+    }
+    b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};
+    group.append(b);
+  });
+  card.append(group);
+  const feedback=el("div");feedback.setAttribute("aria-live","polite");
+  if(has(q)){
+    const good=state.answers[q.id]===q.answer;
+    feedback.className="feedback "+(good?"good":"bad");
+    feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"),el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+    feedback.append(retry);
+  }else feedback.append(el("p","Choose the best answer. 選擇最佳答案後顯示解說。","small muted"));
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===active.length-1){showView("records");window.scrollTo({top:0,behavior:"smooth"});}
+    else{position++;renderQuestion();focusQuestion();}
+  };
+  nav.append(previous,next);card.append(nav);
+  if($("scope").value!=="all")card.append(el("p",
+    "此輪清單保持不變，方便連續重溫；按「更新篩選」才按最新答案重建清單。","small muted"));
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});
+    $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function startPractice(topic="all"){
+  $("topic").value=topic;$("scope").value="all";
+  showView("practice");buildScope();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRecords(){
+  const summary=$("recordSummary");summary.replaceChildren();
+  [["全部題目",QUESTIONS],
+   ["Lecture 4核心",QUESTIONS.filter(q=>q.source==="core")],
+   ["Additional角色",QUESTIONS.filter(q=>q.source==="additional")]].forEach(([name,qs])=>{
+     const t=total(qs);
+     summary.append(el("h3",name));
+     summary.append(el("p","已答 "+t.answered+"/"+t.total+" · 答對 "+t.correct+
+       " · 答錯 "+t.wrong+" · 未答 "+(t.total-t.answered)));
+  });
+  const list=$("wrongList");list.replaceChildren();
+  const ws=QUESTIONS.filter(wrong);
+  if(!ws.length){list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;}
+  ws.forEach(q=>{
+    const item=el("div",undefined,"review");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic]),el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topic").value="all";$("scope").value="all";
+      active=QUESTIONS.slice();position=q.id-1;
+      showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function renderNotes(container,data){
+  data.forEach((note,index)=>{
+    const d=el("details");
+    d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+    if(index===0)d.open=true;
+    d.append(el("summary",note[0]));
+    const content=el("div");
+    note[1].forEach(([en,zh])=>content.append(el("p",en,"en"),el("p",zh,"zh")));
+    d.append(content);$(container).append(d);
+  });
+}
+function filterNotes(container,query){
+  const needle=query.trim().toLowerCase();
+  $(container).querySelectorAll("details").forEach(d=>{
+    d.hidden=!d.dataset.search.includes(needle);
+    if(needle&&!d.hidden)d.open=true;
+  });
+}
+function expandAll(section){
+  $(section).querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});
+}
+function collapseAll(section){$(section).querySelectorAll("details").forEach(d=>d.open=false);}
+function printSection(section){
+  const lecture=section==="notes";
+  const search=lecture?$("lectureSearch"):$("roleSearch");
+  search.value="";filterNotes(lecture?"lectureNotes":"roleNotes","");
+  showView(section);expandAll(section);window.print();
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+[
+  ["all","全部50題"],
+  ["core","Lecture 4核心｜30題"],
+  ["additional","Additional角色｜20題"],
+  ...Object.entries(TOPICS)
+].forEach(([value,name])=>{
+  const o=el("option",name);o.value=value;$("topic").append(o);
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("topic").onchange=()=>buildScope();$("scope").onchange=()=>buildScope();
+$("shuffle").onclick=()=>buildScope(true);
+$("ordered").onclick=()=>buildScope(false);
+$("refresh").onclick=()=>buildScope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("lectureSearch").oninput=()=>filterNotes("lectureNotes",$("lectureSearch").value);
+$("roleSearch").oninput=()=>filterNotes("roleNotes",$("roleSearch").value);
+$("reviewWrong").onclick=()=>{
+  $("topic").value="all";$("scope").value="wrong";showView("practice");buildScope();focusQuestion();
+};
+$("reset").onclick=()=>{
+  if(!confirm("確定清除全部50題作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.last=1;save();
+  $("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+};
+$("export").onclick=()=>{
+  const data={
+    quiz:"SS5117 Lecture 4 and Additional Roles",version:"v1",
+    exportedAt:new Date().toISOString(),summary:total(QUESTIONS),
+    records:QUESTIONS.filter(has).map(q=>({
+      id:q.id,source:q.source,topic:TOPICS[q.topic],question:q.q,
+      selected:"ABCD"[state.answers[q.id]],selectedText:q.options[state.answers[q.id]],
+      correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+      isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+    }))
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SS5117-Lecture4-records.json";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+renderNotes("lectureNotes",LECTURE_NOTES);renderNotes("roleNotes",ROLE_NOTES);
+applyFont();buildScope(false,true);
+showView(location.hash.slice(1)||"practice",false);
+</script>
+</body>
+</html>
