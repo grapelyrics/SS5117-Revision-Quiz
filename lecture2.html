@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#164b5e">
+<title>SS5117｜Lecture 2＋Code of Practice</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#183140;--muted:#536875;--main:#164b5e;--line:#d6e2e9;--good:#146342;--bad:#a1313a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+header{background:var(--main);color:white;padding:25px 18px}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(1.5rem,4vw,2.15rem);margin:0 0 8px;line-height:1.35}
+h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.08rem;margin:10px 0}
+header p{margin:5px 0;color:#e1eef3}
+main{padding:18px 16px 45px}
+button,select,input{font:inherit}
+button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}button:disabled{cursor:default;opacity:.65}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d69726;outline-offset:3px}
+.primary,.tab.active{background:var(--main);border-color:var(--main);color:white}
+.row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:14px}.tabs button{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.notice{background:#fff7e4;border:1px solid #ead29a;border-radius:10px;padding:14px;margin:13px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+.stat strong{display:block;color:var(--main);font-size:1.4rem}.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.92rem;font-weight:650}
+select,input[type=search]{width:100%;min-height:44px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);padding:9px;margin-top:5px}
+progress{width:100%;height:12px;accent-color:var(--main)}
+.badge{display:inline-block;background:#eaf1f6;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+.question{font-size:1.2rem;line-height:1.65;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+.letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf2f6;text-align:center;font-weight:700}
+.option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+.option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+.option.selected .letter{background:var(--main);color:white}
+.feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;background:#edf4fa;margin-top:17px}
+.feedback.good{border-color:var(--good);background:#edf8f1}.feedback.bad{border-color:var(--bad);background:#fff2f1}
+.feedback p{margin:8px 0}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:35px}
+.en{font-weight:650;color:#174e65}.zh{margin:6px 0 14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#eef3f7}
+ul,ol{padding-left:23px}li{margin:7px 0}
+a{color:#126482;overflow-wrap:anywhere}
+.review{border-top:1px solid var(--line);padding:14px 0}.review p{margin:7px 0}
+.large{font-size:1.13rem}.large .question{font-size:1.5rem}
+[hidden]{display:none!important}
+footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+@media(max-width:620px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}
+  .card{padding:16px}.question{font-size:1.12rem}.navigation button{flex:1}
+  th,td{padding:8px}
+}
+@media print{
+  header{background:white;color:black}header p{color:black}
+  nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}
+  body{background:white}.card,details{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SS5117｜Lecture 2＋Code of Practice</h1>
+  <p>Development of Social Work · Kwan Chi Kin · 2026</p>
+  <p>中英對照筆記 · Lecture 2：50 MC · Additional守則：40 MC</p>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="網站頁面">
+    <button class="tab" data-view="practice">MC練習</button>
+    <button class="tab" data-view="notes">Lecture 2筆記</button>
+    <button class="tab" data-view="additional">Additional守則</button>
+    <button class="tab" data-view="records">紀錄／錯題</button>
+  </nav>
+  <div class="row" id="toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+  <section class="stats" aria-label="目前題庫統計">
+    <div class="stat"><strong id="answered">0</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <h2 id="bankTitle"></h2>
+      <label>選擇題庫
+        <select id="bank">
+          <option value="lecture2">Lecture 2｜50題</option>
+          <option value="code">Additional Code of Practice｜40題</option>
+        </select>
+      </label>
+      <div class="filters" style="margin-top:12px">
+        <label>課題<select id="topic"></select></label>
+        <label>範圍<select id="scope">
+          <option value="all">全部題目</option>
+          <option value="unanswered">未作答</option>
+          <option value="wrong">目前錯題</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffle">隨機排序</button>
+        <button id="ordered">原本次序</button>
+        <button id="refresh">更新篩選</button>
+      </div>
+      <p class="small muted">每題選擇後揭示答案及中文解說。可重新作答；統計記錄每題最新答案，不是首次作答考試分數。</p>
+      <progress id="progress" value="0" max="50" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeText" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">自製溫習題，並非老師或SWRB官方試題。題庫選項已打散；Additional題目的條款編號屬守則Part 2，除非另有註明。</div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>Lecture 2｜中英對照重點</h2>
+      <p><strong>OTOLD → Hong Kong professionalization → Regulation and CPD → Art and Science → Values and Morality</strong></p>
+      <div class="notice small">按上載的Lecture 2（2026）文字整理。PCF數目矛盾不設數目題；歷史數據保留年份，不當作已核實的現行統計。</div>
+      <div class="row noprint">
+        <button onclick="startBank('lecture2')" class="primary">開始50題MC</button>
+        <button onclick="expandAll('notes')">展開全部</button>
+        <button onclick="collapseAll('notes')">收起全部</button>
+        <button onclick="printSection('notes')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋筆記<input id="lectureSearch" type="search" placeholder="例如 OTOLD、CPD、1997"></label>
+    </div>
+    <div id="lectureNotes"></div>
+  </section>
+
+  <section id="additional" hidden>
+    <div class="card">
+      <h2>Additional｜Code of Practice中英對照</h2>
+      <p>涵蓋序言、Part 1七項基本價值、Part 2第1–53項及三項註釋。</p>
+      <div class="notice">
+        <strong>閱讀依據：</strong>使用者上載的完整Code of Practice_Eng.pdf。
+        文件列：首次刊憲1998年10月16日；2010年1月15日修訂；Part 2第7項於2013年11月15日修訂。
+        不宣稱此上載版本為已核實的最新版本。
+        中文為溫習意譯，不是官方中文譯文；文件規定中英文有差異時，以中文版本為準。
+      </div>
+      <p class="small">英文重點是摘要，不是逐字引文。條款編號以下均指Part 2，七項價值另標Part 1。完整適用及法律判斷應參閱正式守則及相關法律。</p>
+      <div class="row noprint">
+        <button onclick="startBank('code')" class="primary">開始40題守則MC</button>
+        <button onclick="expandAll('additional')">展開全部</button>
+        <button onclick="collapseAll('additional')">收起全部</button>
+        <button onclick="printSection('additional')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋守則<input id="codeSearch" type="search" placeholder="例如 confidentiality、32、私人執業"></label>
+    </div>
+    <div id="codeNotes"></div>
+    <div class="card">
+      <h3>Ethical reasoning｜情境題思考次序</h3>
+      <ol>
+        <li><strong>Identify the issue：</strong>涉及誰？是哪一類倫理問題？</li>
+        <li><strong>Locate the relevant provisions：</strong>找出相關條款，不只憑直覺。</li>
+        <li><strong>Consider rights, interests and legal requirements：</strong>考慮權利、各方利益及法律要求。</li>
+        <li><strong>Seek appropriate consultation：</strong>向具相關能力的人諮詢，只分享need-to-know資料。</li>
+        <li><strong>Choose and justify a responsible response：</strong>選擇並說明能保障案主及履行責任的做法。</li>
+      </ol>
+      <p class="small muted">以上是溫習用的推理框架，並非守則另列的五項正式條文。</p>
+    </div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>兩個題庫的作答紀錄</h2>
+      <div id="recordSummary"></div>
+      <p class="small muted">記錄每題最新答案；重做答對後便不再列為目前錯題。不保存每次作答歷史，不跨裝置同步。</p>
+      <div class="row">
+        <button id="reviewWrong" class="primary">重溫目前題庫錯題</button>
+        <button id="export">匯出全部紀錄JSON</button>
+        <button id="resetBank">清除目前題庫紀錄</button>
+      </div>
+    </div>
+    <div class="card"><h3 id="wrongTitle"></h3><div id="wrongList"></div></div>
+  </section>
+
+  <footer>
+    Lecture 2來源：使用者上載的SS5117_Lecture 2_2026.pptx。
+    守則來源：使用者上載的Code of Practice_Eng.pdf。
+    本網站為自製學習材料，不是官方試卷、官方翻譯或法律意見。
+    無外部程式庫、字型或題庫依賴。進度儲存在本瀏覽器；私密模式、清除瀏覽資料或改用其他網址可能令紀錄消失。
+    匯出JSON供備份及閱讀，本頁未設匯入功能。
+    GitHub Pages需網絡開啟；下載完整HTML可嘗試本地使用，方式視裝置而定。
+    請停下來或坐好才使用，不要在過馬路或駕駛時溫習。
+  </footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const BANK_NAMES={lecture2:"Lecture 2｜Development of Social Work",code:"Additional｜Code of Practice"};
+const TOPICS={
+  lecture2:{
+    pathway:"OTOLD與英美起源",hk:"香港專業化與組織",cpd:"CPD與PCF",
+    regulation:"守則與紀律",welfare:"社署與政府–NGO",practice:"藝術、科學及價值"
+  },
+  code:{
+    foundations:"序言、價值與註釋",clients:"案主權利與保密",
+    boundaries:"界線、持續服務與收費",colleagues:"同事、督導與諮詢",
+    agency:"機構責任",profession:"專業能力與私人執業",society:"社會責任"
+  }
+};
+
+// Notes: [heading, [[English summary, Traditional Chinese explanation], ...]]
+const LECTURE_NOTES=[
+  ["1｜OTOLD pathway：專業發展五階段",[
+    ["Occupation → Training → Organization → Licensing → Development","職業形成 → 正式訓練 → 專業組織 → 發牌／註冊 → 持續專業發展。"],
+    ["Occupation: practitioners form a specialized occupation.","持續提供特定服務的人，逐漸形成專門職業。"],
+    ["Training: formal programmes prepare practitioners.","因應從業者需求，提供正式專業訓練。"],
+    ["Organization: unions and professional associations protect and advance practitioners' interests.","工會及專業協會促進從業者權益。不同組織的具體職能不能一概而論。"],
+    ["Licensing: formalize qualifications, competence and service standards.","以法律或正式機構建立資格、能力及服務標準。"],
+    ["Continuing Professional Development: learning after initial qualification.","取得初始資格後繼續學習，維持及提升能力。"],
+    ["A general pathway, not a guaranteed identical chronology everywhere.","這是一般框架，不代表所有地方必須完全依同一時間次序發展。"]
+  ]],
+  ["2｜COS and Settlement Movement：英美起源",[
+    ["Late nineteenth and early twentieth centuries in the UK and USA.","講義把英美慈善及社區服務的發展放在19世紀末至20世紀初。"],
+    ["COS: Charity Organization Society.","慈善組織會／慈善組織協會。"],
+    ["SM: Settlement Movement.","睦鄰運動。"],
+    ["Charitable services → specialized practitioners → demand for formal training.","為貧困社區及弱勢人士服務，促成專門從業者及正式訓練的需求。"],
+    ["Detailed differences and founders are not supplied in this slide text.","提供的文字沒有詳述兩者的方法、理念及代表人物，不把未提供資料當成已列課程內容。"]
+  ]],
+  ["3｜Hong Kong timeline：重要年份",[
+    ["1950: development of social work education at HKU.","1950：香港大學發展社工教育。"],
+    ["1967: Department of Social Work at HKU.","1967：香港大學社會工作系。"],
+    ["1979: Welfare Class Review.","1979：福利職系檢討，按工作及學歷區分職級。"],
+    ["Degree holders → officer posts; sub-degree holders → assistant posts.","學位持有人對應officer；副學位持有人對應assistant。這是講義的歷史分類，不代表現時所有機構的統一規則。"],
+    ["1997: Social Workers Registration Ordinance.","1997：社會工作者註冊條例，建立註冊法律框架。"],
+    ["Since 2000: Lump Sum Grant system.","2000起：整筆撥款制度；講義指出服務單位不再有統一的學位與非學位人員比例。"]
+  ]],
+  ["4｜Professional organizations：組織及監管",[
+    ["HKSWGU: Hong Kong Social Workers' General Union; a trade union.","香港社會工作者總工會，屬工會，重視從業者勞工權益。"],
+    ["SWRB: Social Workers Registration Board; a regulatory body.","社會工作者註冊局，監察專業質素及行為，不是以提供會員福利為目的的工會。"],
+    ["HKSWA: Hong Kong Social Workers Association.","香港社會工作人員協會。"],
+    ["HKCSS: Hong Kong Council of Social Service.","香港社會服務聯會。"],
+    ["Protecting practitioners' interests is different from regulating professional standards.","保障從業者權益與規管專業標準，是不同職能。"]
+  ]],
+  ["5｜CPD and supervision：持續發展及督導",[
+    ["CPD maintains and improves professional competence.","知識及科技會改變，社工需更新知識技能。"],
+    ["According to the lecture, CPD and supervision hours are nonmandatory for new or renewed registration.","按講義，CPD及督導時數不是新註冊或續期的強制要求；非強制不代表不重要。"],
+    ["Less than three years of full-time experience: at least one uninterrupted hour of individual face-to-face supervision every month is recommended.","少於三年全職經驗的近期畢業生：建議每月最少一小時不中斷的個別面對面督導。不要改成強制註冊条件。"],
+    ["SWRB (2017): 6.5% activated accounts in the voluntary CPD scheme.","2017年資料：6.5%啟動計劃帳戶。不等於完成CPD比例，也不等於有進修的社工比例。"]
+  ]],
+  ["6｜PCF：通用到專門實務",[
+    ["PCF: Professional Competency Framework.","專業能力框架，協助由generic practice走向specialized practice。"],
+    ["Listed areas: school; family and children; mental health; rehabilitation.","講義列出學校、家庭及兒童、精神健康、康復四個領域。"],
+    ["The slide says three Specific PCFs but lists four areas.","原文數目矛盾，需老師澄清；題庫不要求猜數目。"],
+    ["PCF concerns competence; PCS concerns recognition of social work qualifications.","PCF是能力框架；PCS是學歷認可的原則、準則及標準。"]
+  ]],
+  ["7｜Code and discipline：守則及紀律",[
+    ["Code of Practice provides practical guidance on professional conduct.","守則提供專業行為及倫理的實務指引。"],
+    ["As at 2 September 2026: 869 complaints; 194 cases referred for inquiry.","按講義截至2026年9月2日：869宗投訴，194宗轉交查訊。"],
+    ["The lecture also lists 34 removals: 4 permanent; 30 for three months to five years.","講義另列34人除名：4人永久除名，30人限期3個月至5年。"],
+    ["A complaint or inquiry does not itself prove misconduct.","收到投訴不等於證实違規；轉交查訊不等於必然處分。"],
+    ["The supplied slides do not list every disciplinary sanction.","不能把除名當成唯一可能的處分。"]
+  ]],
+  ["8｜Social Welfare Department：社署發展",[
+    ["Post-war destruction, poverty and population influx increased welfare needs.","二戰後破壞、貧困及人口流入，增加福利需要。"],
+    ["1958: Social Welfare Office → Social Welfare Department.","1958：Social Welfare Office改稱Social Welfare Department。"],
+    ["Social Welfare Officer → Director of Social Welfare.","職位名稱改為Director of Social Welfare。"],
+    ["Anson Chan and Carrie Lam formerly served as Director of Social Welfare.","陳方安生及林鄭月娥曾任社會福利署署長。"]
+  ]],
+  ["9｜Partnership to contractor/agent?：政府與NGO",[
+    ["Early government reliance on voluntary organizations.","早期香港政府依賴志願組織提供大量福利。"],
+    ["1980s: government viewed some social workers as radical.","講義指出政府在1980年代開始認為部分社工較激進。"],
+    ["1990s: management reform; 1998: abolition of the five-year plan review mechanism.","1990年代管理改革；1998年取消原有五年計劃檢討機制。"],
+    ["The question concerns changing autonomy, accountability and relationships.","可分析機構自主、政府問責、服務要求與專業判斷的張力；不是所有NGO都完全相同的定論。"]
+  ]],
+  ["10｜Both an art and a science：藝術與科學",[
+    ["Science: social sciences, theories, research and outcome evaluation.","科學面向：心理學、社會學、人類學、研究、循證及統計評估。"],
+    ["Art: communication, empathy, intuition, creativity and flexible adaptation.","藝術面向：溝通、同理、建立信任、直覺、創意及靈活調整。"],
+    ["Evidence-based practice uses the best-quality relevant research to inform decisions.","Webber：尋找與實務處境相關的最佳質素研究證據，支持決策、評估及介入。"],
+    ["Art is not arbitrary practice; science is not mechanical application.","藝術不是任意行事；循證不是完全忽略處境、僵化照搬研究。"]
+  ]],
+  ["11｜Good social work：成效、價值與道德",[
+    ["Clark and Asquith: effectiveness alone cannot justify practice.","只有有效，不足以證明介入正當。"],
+    ["Practice necessarily involves value judgments and morality.","社工實務不可分割地涉及價值及道德判斷。"],
+    ["Does it work? is different from Is it right?","是否有效與是否正當是不同問題。有效方法也可能在道德上不可接受。"]
+  ]]
+];
+
+const CODE_NOTES=[
+  ["Preamble｜序言：目的及適用",[
+    ["Section 10, Cap. 505: practical guidance on professional conduct, including ethics.","《社會工作者註冊條例》第505章第10條：守則為專業行為及相關倫理提供實務指引。"],
+    ["Primary objective: protection of clients and society; enhance public trust.","主要目的是保障案主及社會大眾，提升公眾對專業的信任。"],
+    ["Section 11: a basis for adjudication of alleged violations.","第11條：當社工被指違反標準時，守則作為裁斷依據。不是投訴一提出便已證實違規。"],
+    ["Applies to professional conduct and relationships with clients, colleagues, agency, profession and society.","適用於專業行為，以及對案主、同事、機構、專業及社會的關係。"],
+    ["Cooperate with implementation, abide by disciplinary rulings and keep abreast of Hong Kong laws.","配合守則實施、遵守相關紀律裁決，並留意香港法律修訂。"],
+    ["Prevent, discourage, correct or expose unethical conduct; reasonably monitor supervised staff and assistants.","採取適當措施處理其他社工的不倫理行為，合理監察受督導員工及協助服務的人，避免違反守則或損害案主利益。"]
+  ]],
+  ["Part 1｜Seven basic values and beliefs：七項基本價值",[
+    ["1. Help people in need and address social problems.","協助有需要的人，致力處理社會問題。"],
+    ["2. Respect every person's unique value and dignity.","尊重每人的獨特價值及尊嚴，不因族裔、文化、性別、年齡、意見、經濟狀況、殘疾、教育程度或性傾向等而有所不同。"],
+    ["3. Facilitate self-realization with due regard to others' interests.","相信個人發展潛能，協助自我實現，同时適當顧及他人利益。"],
+    ["4. Advance social justice and safeguard human rights.","促進社會公義及保障人權。"],
+    ["5. Society should provide maximum benefits to its members.","社會不論形式，應為其成員提供最大利益。"],
+    ["6. Update and upgrade knowledge and skills; empower people to act on their own behalf.","更新及提升專業知識技能，改善個人及社會，盡可能讓人為自身利益行動。"],
+    ["7. Strengthen human relationships to enhance wellbeing and relieve hardship.","重視人際關係，有目的地強化各層面關係，促進福祉及預防、紓緩困苦。"],
+    ["These are not Biestek's seven relationship principles or the PCS.","不要與Biestek七項關係原則或PCS學歷認可標準混淆。"]
+  ]],
+  ["Clients §1–3｜責任及文化",[
+    ["§1 Primary responsibility to clients.","對案主負首要責任；理解案主利益時仍須參照註釋2的專業平衡。"],
+    ["§2 Recognise ethnic and cultural diversity in communities served.","認識服務社區的族裔及文化多元。"],
+    ["§3 Be acquainted with and sensitive to clients' cultures and differences.","熟悉及敏感理解案主的族裔、來源、國籍、宗教及習俗差異。"]
+  ]],
+  ["Clients §4–6｜Informed decision and self-determination",[
+    ["§4 Inform clients of rights, appropriate services, obligations and possible consequences as far as possible.","告知權利，協助取得適切服務，盡可能說明相關義務及可能後果。"],
+    ["§5 Explain rights and their limits in compulsory services; maximize autonomy.","強制服務案主仍應獲說明權利及限制，並盡可能保留自主。"],
+    ["§6 Encourage participation in goals, alternatives and services, considering limits to self-determination.","考慮自決權限制，盡可能讓案主參與目標、選項及服務決定。自決不是無限制，也不是由社工包辦。"]
+  ]],
+  ["Clients §7–8｜Privacy and disclosure：私隱及披露",[
+    ["§7 Respect privacy and confidentiality, subject to statutory requirements, particularly Cap. 486.","尊重私隱及保密，受相關法定要求規限，尤其《個人資料（私隱）條例》第486章。"],
+    ["§7 Explain confidentiality limits, collection purposes and possible uses as far as possible.","盡可能說明保密限制、資料收集目的及用途。"],
+    ["§8 Remove all identifying information responsibly; seek client and agency consent as far as possible.","披露個案材料時，負責任地去除所有可識別資料，盡可能取得案主及相關機構同意。只刪姓名不一定足夠。"]
+  ]],
+  ["Clients §9–12｜Electronic media and legal proceedings",[
+    ["§9 Protect confidentiality in electronic transmission; avoid identifying disclosure where possible.","電子傳送需有保密預防措施，盡可能避免披露可識別資料。"],
+    ["§10 Explain limits and risks of services via electronic media.","告知電子服務的限制及風險。"],
+    ["§11 Do not discuss confidential information unless privacy can be ensured.","不能確保私隱時，不應討論保密資料。公共場所不因沒說姓名便安全。"],
+    ["§12 Protect confidentiality during legal proceedings to the extent permitted by law.","在法律容許範圍內，於法律程序中保護案主保密。保密不是凌駕一切法律要求。"]
+  ]],
+  ["Clients §13–15｜利益衝突及性關係",[
+    ["§13 Do not abuse the worker–client relationship for personal interests.","不得濫用社工與案主關係追求個人利益。"],
+    ["§14 Under no circumstances engage in sexual activities or contacts with clients, consensual or forced.","任何情況下，不得與案主進行性活動或性接觸，無論自願或強迫。下班後或雙方同意並不能消除禁令。"],
+    ["§15 Do not provide clinical services to someone with whom there was a prior sexual relationship.","不得向曾與自己有性關係的人提供臨床服務。"],
+    ["Note 1 defines clients as current direct service recipients.","這份文件的clients定義是現時直接服務使用者；不能自行推導為所有前案主關係一律安全或獲允許。"]
+  ]],
+  ["Clients §16–18｜持續服務及收費",[
+    ["§16 Fees should not deny clients timely services they need because of financial constraints.","需要收費時，須確保案主不因經濟限制而被拒絕所需的及時服務；不宜簡化成所有服務一律永久免費。"],
+    ["§17 Billing accurately reflects the nature and extent of services.","帳單須準確反映服務性質及程度。"],
+    ["§17 Private or independent billing also identifies who provided the service.","私人／獨立執業帳單亦須能識別提供服務的人。"],
+    ["§18 Explain all fee rates and charges before services are delivered.","提供服務前清楚說明全部費率及收費，不能完成服務後才第一次告知。"]
+  ]],
+  ["Colleagues §19–23｜尊重及跨專業合作",[
+    ["§19 Respect differing views and practices; express criticism and resolve conflicts responsibly.","尊重社工、其他專業及義工的不同意見與實務，負責任地提出批評及處理衝突。"],
+    ["§20 Treat co-workers fairly and professionally regardless of organization.","公平及專業地對待不同機構的同事。"],
+    ["§21 Collaborate with social workers and other disciplines to improve effectiveness.","盡可能跨專業合作，提升服務效能。"],
+    ["§22 Contribute social work perspectives, values and experience to team decisions.","以社工觀點、價值及經驗參與影響案主福祉的團隊決定，協助釐清團隊及成員的專業與倫理責任。"],
+    ["§23 Resolve ethical concerns through appropriate channels; pursue other appropriate avenues if unresolved.","團隊決定引起倫理疑慮時，循適當渠道處理；未能解決則尋求符合案主福祉的其他適當途徑。尊重團隊不等於盲從。"]
+  ]],
+  ["Colleagues §24–26｜Supervision and training：督導",[
+    ["§24 Maintain knowledge, skills and methodology through education, training, consultation and research.","督導／專業諮詢者須具備並維持所需能力，以勝任督導及訓練。"],
+    ["§24 Provide instruction only within areas of knowledge or competence.","只能在自身知識或能力範圍內提供訓練或指導。"],
+    ["§25 Recognise educational, supportive, developmental and work-focused roles; do not abuse supervisee relationships.","認識教育、支持、發展及工作導向角色，不得濫用與受督導者的專業關係謀取利益。"],
+    ["§26 Monitor supervisees' compliance with the Code.","監察受督導者按守則行事。"],
+    ["Lecture 1's three supervision functions and §25 use different wording.","Lecture 1的行政、支持、教育三功能，與本條文字不同；回答守則題時應按§25的用語。"]
+  ]],
+  ["Colleagues §27–29｜Consultation：諮詢",[
+    ["§27 Seek colleagues' advice when in clients' best interests.","符合案主最佳利益時，向同事尋求意見。"],
+    ["§28 Consult colleagues with relevant demonstrated knowledge, expertise and competence.","向具有相關知識、專長及能力的人諮詢，不是只看職級或熟悉程度。"],
+    ["§29 Share information on a need-to-know basis.","諮詢時只提供對方需要知道的案主資料，不因對方是同事便交出全部記錄。"]
+  ]],
+  ["Colleagues §30–32｜選擇、內部溝通及性關係",[
+    ["§30 Respect clients' choice; do not solicit other social workers' clients.","尊重案主選擇，並尊重同事及機構；不得招攬其他社工的案主。"],
+    ["§31 Do not relay co-worker communications beyond clients' personal particulars without the author's explicit permission.","未經通訊作者明確許可，不得把同事間通訊中超出案主個人資料範圍的內容轉告案主。不是所有内部通訊都可自行轉發。"],
+    ["§32 No sexual activities or contacts with supervisees, students or trainees over whom professional authority is exercised.","督導或教育者不得與受其專業權力影響的受督導者、學生或受訓者有性活動或性接觸。"]
+  ]],
+  ["Agency §33–36｜機構責任",[
+    ["§33 Efficient and effective performance of professional duties.","對僱用機構負責，以有效率及有效能方式履行專業職責。"],
+    ["§34 Constructively improve policies, procedures and practice; prevent Code violations.","建設性及負責任地改善機構政策、程序及實務，提升服務並避免執行政策時違反守則。"],
+    ["§35 Clarify personal or organizational capacity in public statements and activities.","公開發言或活動時，清楚表明是個人身分還是代表團體／機構。"],
+    ["§36 Do not use institutional affiliation to recruit private clients without consent.","未經機構同意，不得利用機構隸屬關係招攬私人執業案主。機構同意也不等於免除其他相關守則責任。"]
+  ]],
+  ["Profession §37–39｜專業責任",[
+    ["§37 Honesty, integrity and responsibility.","保持誠實、正直及責任感。"],
+    ["§38 Uphold values and ethics; advance professional knowledge.","維護專業價值及倫理，推進專業知識。"],
+    ["§39 Report violations risking clients' interests to appropriate bodies; defend against unjust accusations.","把可能危及案主利益的違規向適當機構提出，同時準備維護被不公指控的社工。不是一味包庇，也不是未查明便公開定罪。"]
+  ]],
+  ["Profession §40–42｜Competence：能力界線及新方法",[
+    ["§40 Practise and claim competence only within relevant education, training and professional experience.","只在自身教育、訓練、資格、諮詢、受督導及相關經驗界線內提供服務及聲稱具能力。"],
+    ["§41 Use unfamiliar areas or methods only after appropriate study, training, consultation and competent supervision.","新領域或不熟悉方法，須先有適當學習、訓練、諮詢及具能力者的督導。"],
+    ["§42 In emerging fields without recognized standards, exercise careful judgment and take responsible steps.","新興領域缺乏公認標準時，仍須審慎判斷，透過教育、研究、訓練、諮詢及督導確保能力及防止傷害。沒有標準不等於可以任意試驗。"]
+  ]],
+  ["Profession §43–45｜批評、陳述及私人執業",[
+    ["§43 Criticize the profession responsibly and constructively.","以負責任及建設性方式批評專業。"],
+    ["§44 No misrepresentation or false claims about qualifications, competence, services or results.","不得虛報個人資料、資格、學歷、能力、服務性質、方法或預期結果。"],
+    ["§45 Private practice within competence; refer when needs exceed competence.","私人／獨立執業限於能力範圍；需要超出能力時提供適切轉介。"],
+    ["§45 Publicity based on actual qualifications, experience and expertise.","宣傳須根據真實資格、經驗及專長，不保證無根據的成效。"]
+  ]],
+  ["Profession §46–48｜專業發展及Call to duty",[
+    ["§46 Accept responsibility to upgrade knowledge and skills.","承擔提升專業知識及技能的責任。"],
+    ["§47 Help newcomers develop ethics, values, skills and knowledge.","協助新入行者建立及發展倫理、價值、技能及知識。"],
+    ["§48 Respond to explicit, specific calls for social workers on the spot under specific circumstances.","明確要求在場社工於特定情況提供某項服務時，應回應職責召喚。"],
+    ["Note 3: does not apply to mass-media calls to social workers at large.","不適用於大眾媒體向全體社工的一般呼籲。不要把任何新聞呼籲都當成此條的call to duty。"]
+  ]],
+  ["Society §49–53｜社會責任",[
+    ["§49 Draw attention to policies and activities creating or worsening hardship, or obstructing its relief.","向政策制定者或公眾指出造成、增加或阻礙紓緩困苦的政策、程序及活動。"],
+    ["§50 Advocate policy and legislative change for justice and welfare; do not further unjust or inhuman practices.","倡議改善政策及法律，促進社會公義及福祉；不得讓知識技能經驗被用來推進不公政策或不人道實務。"],
+    ["§51 Prevent discrimination; promote fairer resource distribution and equal access.","防止及消除歧視，爭取更合理資源分配及平等取得必要資源服務。"],
+    ["§52 Promote respect for cultural diversity.","促進尊重文化多元的社會條件。"],
+    ["§53 Encourage informed public participation in social policy and institutions.","鼓勵公眾知情參與社會政策及制度的制定與發展。"]
+  ]],
+  ["Notes and dates｜註釋及文件日期",[
+    ["Note 1: clients are current direct recipients of individual, group or programme services.","Clients指現時接受社工個別、小組服務或活動的直接服務使用者。"],
+    ["Note 2: make professional judgments balancing client interests and those of related parties.","案主利益須經專業判斷，考慮並平衡案主與家庭、機構、社區及社會等相關方利益。不是只滿足案主所有要求。"],
+    ["Note 3: mass-media appeals to all social workers are excluded from call to duty.","一般媒體呼籲不屬這份文件註釋所定義的call to duty。"],
+    ["Chinese prevails if the language versions differ.","中英文版本有差異時，以中文版本為準。"],
+    ["First gazetted: 16 October 1998; amended: 15 January 2010; Part 2 §7 amended: 15 November 2013.","這是上載文件列出的日期；不把它當成已核實最新版本的證明。"]
+  ]]
+];
+
+// Question format:
+// [topic, English question, correct option, distractor 1, distractor 2, distractor 3, Chinese explanation]
+const L2=[
+  ["pathway","Which sequence correctly represents OTOLD?","Occupation → Training → Organization → Licensing → Development","Organization → Occupation → Licensing → Training → Development","Training → Licensing → Occupation → Development → Organization","Licensing → Organization → Training → Occupation → Development","OTOLD依次是職業、訓練、組織、發牌／註冊及持續發展。"],
+  ["pathway","What does the first O in OTOLD stand for?","Occupation","Organization","Outcome","Obligation","第一個O是Occupation，第二個O才是Organization。"],
+  ["pathway","Which development most directly represents the Training stage?","Establishing formal programmes for practitioners","Introducing registration legislation","Creating a trade union","Requiring learning after initial qualification","正式課程屬Training；註冊屬Licensing，工會屬Organization，資格後學習屬CPD。"],
+  ["pathway","Which development most directly represents the Organization stage?","Formation of unions and professional associations","Opening the first training course","Introducing a licensing law","Starting a client intervention","專業組織及工會的形成，對應Organization階段。"],
+  ["pathway","What is a major purpose of licensing or registration?","Formalizing qualifications, competence and service standards","Guaranteeing identical salaries in all workplaces","Replacing all professional education","Removing accountability from practitioners","Licensing建立正式資格、能力及服務標準，不是保障所有職位同薪。"],
+  ["pathway","Why is CPD introduced in a profession?","Knowledge and technology change, so competence must be maintained and improved","Initial qualifications never provide useful knowledge","Professional associations must be abolished","Learning becomes unnecessary after registration","CPD回應知識及科技變化，維持並提升專業能力。"],
+  ["pathway","Which statement about OTOLD is most accurate?","It is a general framework, not proof of an identical chronology everywhere","Every region must complete it in exactly the same years","Professional organizations always precede any occupation","CPD is identical to initial qualification training","一般發展框架不等於各地都按完全相同的歷史次序發展。"],
+  ["pathway","When does the lecture locate early COS and Settlement Movement developments in the UK and USA?","The late nineteenth and early twentieth centuries","The early seventeenth century only","After the year 2000 only","The middle of the twenty-first century","講義列19世紀末至20世紀初。"],
+  ["pathway","What does COS stand for?","Charity Organization Society","Community Officer System","Continuing Occupational Supervision","Council of Social Registration","COS是Charity Organization Society。"],
+  ["pathway","Which movement is abbreviated as SM in the lecture?","Settlement Movement","Salary Management","Supervision Mandate","Statutory Membership","SM是Settlement Movement，睦鄰運動。"],
+  ["pathway","Why did formal training become necessary as early services expanded?","Demand increased for practitioners with specialized preparation","Charitable work eliminated all need for knowledge","Licensing automatically taught all necessary skills","Professional associations prohibited education","服務及專門從業者需求增加，帶來正式訓練的需要。"],
+  ["hk","Which year is linked to the development of social work education at HKU?","1950","1958","1979","1997","講義列1950年港大發展社工教育。"],
+  ["hk","Which year is linked to HKU's Department of Social Work?","1967","1947","2000","2013","講義列1967年港大社會工作系。"],
+  ["hk","What did the 1979 Welfare Class Review differentiate?","Officer posts for degree holders and assistant posts for sub-degree holders","Registered workers and volunteers using identical duties","Mandatory CPD participants and nonparticipants","Government and NGO clients only","講義的歷史分類是degree對應officer，sub-degree對應assistant。"],
+  ["hk","Which pairing matches the lecture's historical classification?","Degree → officer; sub-degree → assistant","Degree → assistant; sub-degree → officer","Degree → volunteer; sub-degree → regulator","Both qualifications → licensing board membership","背熟職級對應；這不是所有現行NGO必須採用的統一規則。"],
+  ["hk","Which year is associated with the Social Workers Registration Ordinance in the lecture?","1997","1950","1979","2000","講義列1997年註冊條例。"],
+  ["hk","What does registration establish in the lecture's professionalization discussion?","A formal legal framework for registered professional status","Automatic expertise in every intervention","A guarantee of permanent employment","Exemption from ethical standards","註冊確立正式法律及專業地位，不代表具所有專長或免於倫理責任。"],
+  ["hk","Since which year does the lecture discuss the Lump Sum Grant system?","2000","1967","1979","2017","講義列整筆撥款制度自2000年起。"],
+  ["hk","What staffing implication of the Lump Sum Grant is stated in the lecture?","No standardized degree/non-degree staffing ratio in a service unit","Every unit must use the same fixed ratio","All sub-degree posts were legally prohibited","Registration became unnecessary for all staff","講義指出不再有統一學位與非學位人員比例；不等於完全没有服務要求。"],
+  ["hk","Which organization is identified as a trade union?","Hong Kong Social Workers' General Union","Social Workers Registration Board","Social Welfare Department","A university social work department","HKSWGU是工會；SWRB是監管機構。"],
+  ["hk","How does the lecture distinguish the SWRB from a trade union?","The SWRB monitors professional quality rather than operating as a membership-benefit union","The SWRB exists only to negotiate wages","The SWRB provides no regulatory oversight","The SWRB is a voluntary student society","講義強調SWRB不以工會會員福利模式運作，重點是專業質素監察。"],
+  ["hk","Which statement best distinguishes representation from regulation?","Protecting workers' interests and monitoring professional standards are different functions","Both always mean providing membership discounts","Regulation means guaranteeing promotions","Trade unions determine all legal registration decisions","從業者權益代表與專業規管的目標不同，不可混淆。"],
+  ["cpd","According to the lecture, CPD and supervision hours for registration are:","Nonmandatory requirements","Always compulsory statutory quotas","Prohibited after graduation","Required only for unpaid volunteers","按講義屬非強制；這是講義內容，不是對未核實最新政策的保證。"],
+  ["cpd","Which conclusion about nonmandatory CPD is justified?","It can still be important for professional competence","It has no professional value","Learning should stop after registration","Ethical responsibility to improve skills disappears","非強制不等於不重要，也不取消提升能力的責任。"],
+  ["cpd","Who is covered by the cited recommendation for monthly individual supervision?","Recent graduates with less than three years of full-time experience","Only workers with more than twenty years of experience","Every volunteer regardless of role","Only retired practitioners","建議對象是少於三年全職經驗的近期畢業生。"],
+  ["cpd","Which supervision arrangement matches the cited recommendation?","At least one uninterrupted hour of individual face-to-face supervision every month","One group meeting every five years","One annual email without discussion","Daily supervision required as a registration law","記住每月、最少一小時、不受打擾、個別及面對面；屬建議。"],
+  ["cpd","What does the lecture's 2017 figure of 6.5% describe?","Social workers who activated accounts in the voluntary CPD scheme","Social workers who completed every CPD requirement","All social workers with postgraduate degrees","The female proportion of registered social workers","6.5%是啟動帳戶比例，不能當成完成CPD或有進修者的比例。"],
+  ["cpd","What is a stated aim of the Academy's CPD system?","Supporting movement from generic to specialized practice","Replacing initial qualifications with advertising","Removing professional competence standards","Ensuring all workers practise only one method","由generic走向specialized practice，是講義所述目的。"],
+  ["cpd","What does PCF stand for?","Professional Competency Framework","Personal Client Funding","Professional Confidentiality Fee","Public Contractor Formula","PCF是Professional Competency Framework，專業能力框架。"],
+  ["cpd","How should the slide's inconsistent number of Specific PCFs be handled?","Recognise the inconsistency and seek clarification","Assume the written number overrides every listed area","Invent an extra category to make the count fit","Treat the number as permanently fixed without checking","原文寫three但列四領域，應澄清，不以臆測補齊。"],
+  ["regulation","What is the purpose of the Code of Practice described in Lecture 2?","Practical guidance on professional conduct","A universal salary table","A list of television programmes","A replacement for all legal requirements","Code of Practice提供專業行為及倫理指引。"],
+  ["regulation","As at 2 September 2026, how many complaint cases had been received according to the lecture?","869","194","34","6.5","869是收到的投訴個案數；194是轉交查訊數。"],
+  ["regulation","As at 2 September 2026, how many cases had been referred for inquiry according to the lecture?","194","869","30","53","194宗轉交查訊；不要與總投訴數869混淆。"],
+  ["regulation","Which conclusion cannot be drawn merely from a complaint being received?","That misconduct has already been proven","That an allegation has been raised","That the matter may need assessment","That complaint statistics can be recorded","投訴不等於已證實違規；須按程序處理。"],
+  ["regulation","Which removal figures are stated in the lecture?","34 removals: 4 permanent and 30 for specified periods","34 removals, all permanent","194 removals, all for one month","869 removals, all for five years","講義列34人除名，4人永久，30人限期。"],
+  ["regulation","What range is stated for the 30 time-limited removals?","Three months to five years","One day to one week","Ten to twenty years","Exactly six months in every case","講義列3個月至5年。限期與永久除名不同。"],
+  ["welfare","Which circumstances contributed to the development of the welfare administration described in the lecture?","Post-war destruction, poverty and population influx","The absence of any social need","A policy banning all voluntary organizations","A guarantee that poverty had ended","戰後破壞、貧困及人口流入增加福利需要。"],
+  ["welfare","What change occurred in 1958 according to the lecture?","The Social Welfare Office was renamed the Social Welfare Department","The SWRB became a trade union","The Lump Sum Grant was introduced","The first CPD account was activated","1958年Social Welfare Office改称Social Welfare Department。"],
+  ["welfare","What did the position of Social Welfare Officer become?","Director of Social Welfare","Chairperson of the SWRB","Private Practice Consultant","University Registrar","講義指出職位名稱改為Director of Social Welfare。"],
+  ["welfare","Which two people are mentioned as former Directors of Social Welfare?","Anson Chan and Carrie Lam","Mary Richmond and Jane Addams","Clark and Asquith","England and Webber","講義提及陳方安生及林鄭月娥。"],
+  ["welfare","What does the partnership-to-contractor question mainly invite students to examine?","Changing government–NGO relationships, autonomy and accountability","Whether all NGOs have identical legal ownership","Whether social work no longer needs ethics","Whether volunteers must become doctors","這是關係變化的分析提問，不是所有NGO一律相同的定論。"],
+  ["welfare","Which change is associated with 1998 in the lecture?","Abolition of the five-year plan review mechanism","Creation of COS","Introduction of the first HKU social work education","Amendment of confidentiality Paragraph 7","1998年取消原有五年計劃檢討機制。"],
+  ["welfare","When does the lecture locate management reform in social services?","The 1990s","The 1750s","Only after 2030","Before the nineteenth century","講義列1990年代社會服務管理改革。"],
+  ["practice","Which statement best represents the lecture's position on art and science?","Social work can be understood as both an art and a science","Social work is only statistical calculation","Social work rejects all research","Social work is artistic only when it ignores ethics","本課認為藝術及科學面向可並存。"],
+  ["practice","Which activity most directly illustrates the science dimension?","Using research and statistical methods to evaluate intervention outcomes","Relying exclusively on personal impressions","Avoiding theory because clients differ","Choosing methods only because they feel creative","研究及統計評估屬科學面向；不同處境不代表可以忽略證據。"],
+  ["practice","Which activity most directly illustrates the art dimension?","Using empathy and creativity to build rapport and adapt an approach","Guaranteeing success through a formula","Treating every person identically","Ignoring relationships during assessment","同理、創意、關係及靈活調整屬藝術面向。"],
+  ["practice","What does evidence-based social work require in the cited account?","Seeking the best-quality relevant research to inform decisions","Following any study regardless of relevance or quality","Using research instead of all professional judgment","Rejecting evidence whenever intuition differs","最佳質素及與處境相關的研究，用以支持判斷；不是不加思考地照搬。"],
+  ["practice","Why is effectiveness alone insufficient to justify social work practice?","Practice also involves value judgments and moral considerations","Outcomes never matter","Research cannot inform practice","All values are irrelevant to interventions","Clark與Asquith指出實務涉及價值及道德；有效不是唯一正當性標準。"],
+  ["practice","An intervention achieves its target but humiliates clients. Which conclusion best follows the lecture?","Its effectiveness does not establish its moral acceptability","Meeting the target automatically makes it good practice","Humiliation is justified whenever it is efficient","Ethics apply only when an intervention fails","有效方法也可能道德上不可接受，不能用成效合理化羞辱。"],
+  ["practice","Which question complements 'Does it work?' when judging good social work?","Is it morally and ethically acceptable?","Does it eliminate all need for judgment?","Can it ignore the client's rights?","Was it used once in any course?","還須問是否倫理上可接受；學過或研究有效都不足以取代價值判斷。"]
+];
+
+const CODE=[
+  ["foundations","What is the primary objective of the Code of Practice?","Protecting clients and members of society at large","Maximizing private practitioners' profit","Guaranteeing every worker a promotion","Replacing all Hong Kong laws","序言：首要目的為保障案主及社會大眾，並提升公眾信任。"],
+  ["foundations","Which statement about the Code's legal context is correct?","Section 10 concerns issuing guidance; Section 11 concerns its use as a basis for adjudication","Section 10 fixes all fees; Section 11 sets salaries","The Code has no role in considering alleged misconduct","The Code applies only after a criminal conviction","序言把第10條與發出實務指引相連，第11條與被指違規時的裁斷依據相連。"],
+  ["foundations","Which statement about the seven basic values is correct?","They include dignity, human rights, empowerment and human relationships","They are identical to Biestek's seven relationship principles","They focus exclusively on private financial success","They exclude social problems and social justice","Part 1包括尊嚴、公義、人權、充權及關係；不是Biestek七原則。"],
+  ["foundations","How does Note 1 define clients in this document?","Current direct recipients of individual, group or programme services","Every person a worker has ever met","Only people who pay fees","Only people receiving individual counselling","註釋1：現時接受個別、小組服務或活動的直接服務使用者；不限於付費或個別輔導。"],
+  ["foundations","How should 'interest of clients' be understood under Note 2?","Through professional judgment balancing clients' interests with those of relevant parties","As satisfying every client demand regardless of consequences","As always prioritizing the agency's budget","As ignoring family, community and society in every case","註釋2要求考慮及平衡案主與家庭、機構、社區、社會等利益。"],
+  ["foundations","If the Chinese and English versions differ, which version prevails under the uploaded document?","The Chinese version","The English version in every case","Whichever translation a student prefers","Neither version may be used","文件明列中文版本優先；本頁中文只是意譯，不能取代正式中文守則。"],
+  ["clients","Which response best reflects Paragraphs 1–3?","Give primary responsibility to clients while recognising and respecting cultural differences","Require clients to adopt the worker's cultural beliefs","Ignore culture because all clients need identical responses","Rank clients' dignity by educational attainment","§1–3涉及案主首要責任及文化敏感；Part 1亦要求不因背景而減損尊嚴。"],
+  ["clients","What should a worker do when a client receives compulsory services?","Explain rights and limits and support as much autonomy as possible","Assume the client has no rights","Avoid explaining consequences","Make every decision without participation","§4–6：強制服務仍需告知權利及限制，盡可能保留自主與參與。"],
+  ["clients","Which statement best reflects self-determination under Paragraph 6?","Encourage participation in goals, alternatives and services while considering limits","Always follow every choice regardless of legal constraints","Exclude clients whenever the worker disagrees","Offer participation only to fee-paying clients","§6自決有界限，但仍須盡可能讓案主參與。"],
+  ["clients","Which ordinance is specifically mentioned in Paragraph 7?","Personal Data (Privacy) Ordinance, Cap. 486","Companies Ordinance as the only relevant law","A salary ordinance requiring identical NGO wages","An ordinance prohibiting all electronic services","§7明列《個人資料（私隱）條例》第486章；同時受其他法定要求規限。"],
+  ["clients","Which information should be explained as far as possible when collecting client information?","Confidentiality limits, the collection purpose and possible uses","Only the worker's preferred storage brand","Only the agency's advertising plans","A promise that disclosure is impossible under every law","§7要求說明保密限制、收集目的及用途，不可承諾任何情況都絕不披露。"],
+  ["clients","A worker removes a client's name but leaves uniquely identifying details in a case presentation. What is the concern?","Identifying information may remain, contrary to responsible anonymization","Removing the name always guarantees anonymity","Case materials never require consent consideration","An audience of professionals removes all privacy duties","§8須負責任去除所有可識別資料，盡可能取得案主及機構同意；刪姓名未必足夠。"],
+  ["clients","Which approach best reflects Paragraphs 9 and 10?","Protect electronic confidentiality and explain the limitations and risks of electronic services","Send full records openly because electronic communication is convenient","Assume online services have no risks","Explain risks only after an actual data breach","§9–10：電子傳送保密措施及告知電子服務限制風險，均重要。"],
+  ["clients","A worker discusses confidential case details on a crowded train. Which principle is most directly relevant?","Do not discuss confidential information unless privacy can be ensured","Public spaces are acceptable if the client is absent","Confidentiality applies only inside an agency","Removing a name always permits public discussion","§11不能確保私隱時，不應討論保密資料。"],
+  ["clients","How should confidentiality be handled during legal proceedings under Paragraph 12?","Protect it to the extent permitted by law","Disregard all legal requirements","Disclose all information without considering relevance","Assume the Code prohibits every lawful disclosure","§12是在法律容許範圍內保護保密，不是凌駕一切法律。"],
+  ["boundaries","A worker pressures a client to buy the worker's unrelated products for personal profit. Which paragraph is most directly implicated?","Paragraph 13: abuse of the worker–client relationship for personal interests","Paragraph 18: all services must be free","Paragraph 48: media appeals","Paragraph 52: cultural diversity only","§13不得濫用專業關係追求個人利益；此情境最直接涉及利益衝突。"],
+  ["boundaries","Under Paragraph 14, sexual contact with a current client is:","Prohibited even if consensual","Permitted after office hours","Permitted if no fee is charged","Permitted if the worker records consent","§14在任何情況下禁止與案主性活動或性接觸，自願、下班後或免費都不是例外。"],
+  ["boundaries","What does Paragraph 15 say about someone with whom a worker had a prior sexual relationship?","The worker should not provide clinical services to that person","The worker may provide clinical services if the person agrees","The prior relationship is irrelevant in every service decision","Only the agency's fee policy matters","§15明文禁止向曾有性關係的人提供臨床服務。不要擅自改成只有現時關係才受限。"],
+  ["boundaries","Which approach best reflects Paragraph 16 when fees are required?","Ensure financial constraints do not deny clients the timely services they need","Automatically reject every client who cannot pay immediately","Treat financial barriers as unrelated to client interests","Assume the paragraph requires every service to be permanently free","§16保障有經濟限制者及時獲得所需服務，不宜簡化成所有服務永久免費。"],
+  ["boundaries","Which billing arrangement complies with Paragraphs 17 and 18?","Accurate billing, identifiable private-service providers and fees explained before service","Inflated service hours and fees first revealed afterward","No record of service nature in private practice","Advertising alone replaces an explanation of all charges","§17帳單準確反映服務，私人執業可識別服務者；§18服務前告知所有收費。"],
+  ["colleagues","What does respectful interdisciplinary work require under Paragraphs 19–22?","Fair treatment, responsible disagreement and contributions from social work perspectives","Automatic agreement with every other profession","Refusal to cooperate with outside agencies","Silence whenever social work values differ","§19–22尊重、公平、合作及提出社工觀點，不等於放棄專業立場。"],
+  ["colleagues","A team decision raises unresolved ethical concerns. What should a worker do under Paragraph 23?","Use appropriate channels and, if unresolved, pursue appropriate avenues consistent with client wellbeing","Follow the decision solely because a majority supports it","Ignore the concern to avoid all disagreement","Immediately disclose confidential records publicly","§23循適當渠道處理；未解決則尋求符合案主福祉的其他適當途徑。"],
+  ["colleagues","Which statement about supervision and training reflects Paragraph 24?","Maintain necessary competence and teach only within knowledge or competence","Seniority alone guarantees competence in every method","Training may be offered in any unfamiliar method without preparation","Supervisors do not need further education","§24督導者要具備及維持能力，指導須在知識或能力範圍內。"],
+  ["colleagues","Which set of roles is stated in Paragraph 25?","Educational, supportive, developmental and work-focused","Commercial, political, medical and judicial","Government, NGO, market and volunteer","Individual, family, school and hospital","§25用語是教育、支持、發展及工作導向；不要直接套入其他講義的分類。"],
+  ["colleagues","What responsibility is stated in Paragraph 26?","Monitor supervisees' compliance with the Code","Guarantee supervisees never make any mistake","Transfer every ethical duty away from the supervisor","Avoid discussing the Code with supervisees","§26監察受督導者按守則行事；不是保證絕無錯誤，也不是免除其個人責任。"],
+  ["colleagues","Which consultation practice reflects Paragraphs 27–29?","Consult a relevant competent colleague and share information on a need-to-know basis","Share full records with any colleague regardless of relevance","Choose a consultant only because of friendship","Never consult even when it would benefit the client","§27–29考慮案主利益、對方相關能力及need-to-know資料原則。"],
+  ["colleagues","Which approach reflects Paragraphs 30 and 31?","Respect client choice without soliciting others' clients, and obtain permission before relaying specified co-worker communications","Recruit every colleague's clients and freely forward all internal messages","Treat clients as an agency's permanent property","Assume all co-worker communications belong to the public","§30尊重選擇但不招攬同事案主；§31指定範圍的內部通訊需作者明確許可。"],
+  ["colleagues","Under Paragraph 32, a supervisor or educator must not engage in sexual contact with:","Supervisees, students or trainees over whom professional authority is exercised","Only students younger than eighteen","Only trainees who refuse consent","Only people paying supervision fees","§32重點是專業權力下的受督導者、學生或受訓者，沒有列年齡、付費或同意例外。"],
+  ["agency","An agency policy may lead workers to violate the Code. What response best reflects Paragraphs 33 and 34?","Perform duties responsibly while constructively seeking policy improvement","Follow the policy without any ethical consideration","Assume agency employment cancels the Code","Abandon all responsibilities without attempting appropriate action","§33要有效履職；§34亦須建設性改善政策，避免執行政策時違規。"],
+  ["agency","What should a worker clarify when speaking publicly under Paragraph 35?","Whether acting personally or on behalf of a group or organization","Only the worker's preferred social media platform","That all personal views are automatically agency policy","That professional responsibilities never apply to public activities","§35公開發言或活動時，須說明個人或代表團體／機構身分。"],
+  ["agency","What does Paragraph 36 prohibit without institutional consent?","Using institutional affiliation to recruit clients for private practice","Reading research outside office hours","Seeking relevant supervision","Helping clients understand their rights","§36未經機構同意，不得利用機構隸屬關係招攬私人案主。"],
+  ["profession","Which approach reflects Paragraphs 37–39?","Maintain integrity, uphold professional ethics, report risks appropriately and defend against unjust accusations","Protect every colleague from investigation regardless of evidence","Make public accusations without responsible assessment","Prioritize the profession's image over every client risk","§37–39兼顧誠實、倫理、適當提出違規及維護被不公指控者，不是包庇或任意定罪。"],
+  ["profession","Which approach reflects Paragraphs 40 and 41?","Practise within competence and prepare appropriately before using unfamiliar methods","Assume registration means expertise in every intervention","Use any new technique after reading its title","Advertise specialist competence without training or experience","§40能力界線；§41不熟悉領域或方法要先有適當學習、訓練、諮詢及督導。"],
+  ["profession","What should a worker do in an emerging field without generally recognized standards?","Exercise careful judgment and take responsible steps to ensure competence and protect clients","Treat the lack of standards as freedom from all responsibility","Promise guaranteed outcomes","Reject every form of consultation","§42沒有公認標準仍須審慎及準備，確保能力並防止傷害。"],
+  ["profession","Which conduct reflects Paragraphs 43 and 44?","Constructive criticism and truthful claims about qualifications, services and results","False credentials if they attract more clients","Guaranteed outcomes without a basis","Irresponsible criticism because honesty is unnecessary","§43建設性批評；§44不得虛報資格、能力、服務或結果。"],
+  ["profession","A private practitioner's client needs services beyond the practitioner's competence. What does Paragraph 45 require?","Offer suitable referrals and base publicity on actual qualifications and expertise","Keep the client at all costs","Invent specialist credentials","Avoid referral because the client pays privately","§45限於能力範圍，超出時適切轉介；宣傳須真實。"],
+  ["profession","Which statement best reflects Paragraphs 46 and 47?","Workers should improve their knowledge and skills and support newcomers' professional development","Voluntary CPD removes the duty to maintain competence","Only students need professional learning","Newcomers need skills but no ethics or values","§46提升自身知識技能；§47協助新入行者發展倫理、價值、技能及知識。"],
+  ["profession","Which situation falls within the call to duty described in Paragraph 48 and Note 3?","An explicit request for social workers present to provide a specific service in particular circumstances","A general mass-media appeal to every social worker","Every advertisement requesting volunteers","Any newspaper article about welfare","§48及註釋3強調明確、在場、特定情境及服務；排除大眾媒體的一般呼籲。"],
+  ["society","Which approach reflects Paragraphs 49 and 50?","Identify harmful policies, advocate improvements and avoid furthering unjust or inhuman practices","Treat all policy effects as outside social work","Use professional knowledge to advance unjust practices when efficient","Restrict social work to individual change only","§49–50包含指出造成困苦的政策、倡議改變及不得推進不公或不人道實務。"],
+  ["society","Which set reflects Paragraphs 51–53?","Prevent discrimination, improve fair access, respect cultural diversity and encourage informed public participation","Preserve unequal access, suppress diversity and exclude public participation","Provide resources only to socially powerful groups","Avoid every discussion of social policy","§51合理資源分配與平等取得；§52文化多元；§53公眾知情參與。"]
+];
+
+function makeQuestions(raw,bank){
+  return raw.map((r,i)=>{
+    const id=i+1;
+    const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+    // Stable, deterministic option shuffle. Saved choices remain valid on reload.
+    let seed=(bank==="code"?98731:314159)+id*7919;
+    function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    for(let n=entries.length-1;n>0;n--){
+      const j=Math.floor(rnd()*(n+1));[entries[n],entries[j]]=[entries[j],entries[n]];
+    }
+    return {id,key:bank+"-"+id,bank,topic:r[0],q:r[1],
+      options:entries.map(x=>x.text),answer:entries.findIndex(x=>x.right),explanation:r[6]};
+  });
+}
+const QUESTIONS={lecture2:makeQuestions(L2,"lecture2"),code:makeQuestions(CODE,"code")};
+if(QUESTIONS.lecture2.length!==50||QUESTIONS.code.length!==40)throw new Error("Question count mismatch.");
+
+const STORAGE_KEY="ss5117_l2_code_90_v2";
+let state={answers:{},large:false,bank:"lecture2",last:{lecture2:1,code:1}};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    state.bank=saved.bank==="code"?"code":"lecture2";
+    Object.keys(QUESTIONS).forEach(bank=>{
+      if(saved.last&&Number.isInteger(saved.last[bank]))state.last[bank]=saved.last[bank];
+      QUESTIONS[bank].forEach(q=>{
+        const v=saved.answers&&saved.answers[q.key];
+        if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.key]=v;
+      });
+    });
+  }
+}catch(e){storageOK=false;}
+let active=[],position=0,currentView="practice";
+const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.key);
+const wrong=q=>has(q)&&state.answers[q.key]!==q.answer;
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;
+}
+function save(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("saveStatus").textContent=storageOK
+    ?"本瀏覽器儲存進度，不會跨裝置同步。"
+    :"目前瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+}
+function totals(bank){
+  const qs=QUESTIONS[bank],a=qs.filter(has).length,w=qs.filter(wrong).length;
+  return {total:qs.length,answered:a,wrong:w,correct:a-w};
+}
+function updateStats(){
+  const t=totals(state.bank);
+  $("answered").textContent=t.answered+"/"+t.total;
+  $("correct").textContent=t.correct;$("wrong").textContent=t.wrong;
+  $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+  const done=active.filter(has).length;
+  $("progress").max=Math.max(active.length,1);$("progress").value=done;
+  $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+}
+function showView(view,changeHash=true){
+  if(!["practice","notes","additional","records"].includes(view))view="practice";
+  currentView=view;
+  ["practice","notes","additional","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.view===view;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+  });
+  if(view==="records")renderRecords();
+  if(changeHash&&location.hash!=="#"+view){
+    try{history.replaceState(null,"","#"+view);}catch(e){}
+  }
+}
+function setBank(bank,resume=false){
+  state.bank=bank==="code"?"code":"lecture2";$("bank").value=state.bank;
+  $("bankTitle").textContent=BANK_NAMES[state.bank];
+  const topic=$("topic");topic.replaceChildren();
+  const all=el("option","全部課題");all.value="all";topic.append(all);
+  Object.entries(TOPICS[state.bank]).forEach(([key,name])=>{
+    const o=el("option",name);o.value=key;topic.append(o);
+  });
+  $("scope").value="all";
+  buildScope(false,resume);save();
+}
+function buildScope(shuffle=false,resume=false){
+  const topic=$("topic").value,scope=$("scope").value;
+  active=QUESTIONS[state.bank].filter(q=>
+    (topic==="all"||q.topic===topic)&&
+    (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q)))
+  );
+  if(shuffle){
+    for(let i=active.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]];}
+  }
+  position=resume?Math.max(0,active.findIndex(q=>q.id===state.last[state.bank])):0;
+  renderQuestion();
+}
+function renderQuestion(){
+  updateStats();const card=$("questionCard");card.replaceChildren();
+  if(!active.length){
+    card.append(el("h2","沒有符合條件的題目"),el("p","請調整範圍或課題；錯題及未答題按最新答案篩選。","muted"));
+    const b=el("button","顯示目前題庫全部題目","primary");
+    b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),active.length-1);
+  const q=active[position];state.last[state.bank]=q.id;save();
+  card.append(el("span",TOPICS[state.bank][q.topic],"badge"));
+  card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+  const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+  const group=el("div",undefined,"options");
+  group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(has(q)){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.key])b.classList.add("selected");
+      if(i===state.answers[q.key]&&i!==q.answer)b.classList.add("wrong");
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+(i===q.answer?"，正確答案":i===state.answers[q.key]?"，你的答案，答錯":""));
+    }
+    b.onclick=()=>{state.answers[q.key]=i;save();renderQuestion();};
+    group.append(b);
+  });
+  card.append(group);
+  const feedback=el("div");feedback.setAttribute("aria-live","polite");
+  if(has(q)){
+    const good=state.answers[q.key]===q.answer;
+    feedback.className="feedback "+(good?"good":"bad");
+    feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"),el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.key];save();renderQuestion();};feedback.append(retry);
+  }else feedback.append(el("p","Choose the best answer. 選擇最佳答案後顯示解說。","small muted"));
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{if(position===active.length-1){showView("records");window.scrollTo({top:0,behavior:"smooth"});}
+    else{position++;renderQuestion();focusQuestion();}};
+  nav.append(previous,next);card.append(nav);
+  if($("scope").value!=="all")card.append(el("p","這一輪清單保持不變，方便連續重溫；按「更新篩選」才重建清單。","small muted"));
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function startBank(bank){setBank(bank,true);showView("practice");window.scrollTo({top:0,behavior:"smooth"});}
+function renderRecords(){
+  const summary=$("recordSummary");summary.replaceChildren();
+  Object.keys(QUESTIONS).forEach(bank=>{
+    const t=totals(bank);
+    summary.append(el("h3",BANK_NAMES[bank]));
+    summary.append(el("p","已答 "+t.answered+"/"+t.total+" · 答對 "+t.correct+" · 答錯 "+t.wrong+" · 未答 "+(t.total-t.answered)));
+    const b=el("button","切換至此題庫");
+    b.onclick=()=>{setBank(bank,true);renderRecords();};summary.append(b);
+  });
+  $("wrongTitle").textContent="目前錯題："+BANK_NAMES[state.bank];
+  const list=$("wrongList");list.replaceChildren();
+  const ws=QUESTIONS[state.bank].filter(wrong);
+  if(!ws.length){list.append(el("p","目前題庫沒有錯題，或尚未作答。","muted"));return;}
+  ws.forEach(q=>{
+    const item=el("div",undefined,"review");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[state.bank][q.topic]));
+    item.append(el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.key]]+". "+q.options[state.answers[q.key]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topic").value="all";$("scope").value="all";active=QUESTIONS[state.bank].slice();
+      position=q.id-1;showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function renderNotes(container,data){
+  data.forEach((note,index)=>{
+    const d=el("details");d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+    if(index===0)d.open=true;
+    d.append(el("summary",note[0]));
+    const content=el("div");
+    note[1].forEach(([en,zh])=>{content.append(el("p",en,"en"),el("p",zh,"zh"));});
+    d.append(content);$(container).append(d);
+  });
+}
+function filterNotes(container,query){
+  const needle=query.trim().toLowerCase();
+  $(container).querySelectorAll("details").forEach(d=>{
+    d.hidden=!d.dataset.search.includes(needle);if(needle&&!d.hidden)d.open=true;
+  });
+}
+function expandAll(section){$(section).querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});}
+function collapseAll(section){$(section).querySelectorAll("details").forEach(d=>d.open=false);}
+function printSection(section){
+  const search=section==="notes"?$("lectureSearch"):$("codeSearch");
+  search.value="";filterNotes(section==="notes"?"lectureNotes":"codeNotes","");
+  showView(section);expandAll(section);window.print();
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("bank").onchange=()=>setBank($("bank").value,true);
+$("topic").onchange=()=>buildScope();$("scope").onchange=()=>buildScope();
+$("shuffle").onclick=()=>buildScope(true);$("ordered").onclick=()=>buildScope(false);$("refresh").onclick=()=>buildScope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("lectureSearch").oninput=()=>filterNotes("lectureNotes",$("lectureSearch").value);
+$("codeSearch").oninput=()=>filterNotes("codeNotes",$("codeSearch").value);
+$("reviewWrong").onclick=()=>{$("topic").value="all";$("scope").value="wrong";showView("practice");buildScope();focusQuestion();};
+$("resetBank").onclick=()=>{
+  if(!confirm("確定清除「"+BANK_NAMES[state.bank]+"」全部作答紀錄？不能復原，另一題庫不受影響。"))return;
+  QUESTIONS[state.bank].forEach(q=>delete state.answers[q.key]);
+  state.last[state.bank]=1;save();$("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+};
+$("export").onclick=()=>{
+  const data={site:"SS5117 Lecture 2 and Code of Practice",version:"v2",exportedAt:new Date().toISOString(),banks:{}};
+  Object.keys(QUESTIONS).forEach(bank=>{
+    data.banks[bank]={summary:totals(bank),records:QUESTIONS[bank].filter(has).map(q=>({
+      id:q.id,topic:TOPICS[bank][q.topic],question:q.q,
+      selected:"ABCD"[state.answers[q.key]],selectedText:q.options[state.answers[q.key]],
+      correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+      isCorrect:state.answers[q.key]===q.answer,explanation:q.explanation
+    }))};
+  });
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SS5117-L2-Code-records.json";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+renderNotes("lectureNotes",LECTURE_NOTES);renderNotes("codeNotes",CODE_NOTES);
+applyFont();setBank(state.bank,true);
+showView(location.hash.slice(1)||"practice",false);
+</script>
+</body>
+</html>
