@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#183d50">
+<title>SS5117 Lecture 1 Additional｜36題MC</title>
+<style>
+:root{--bg:#f2f5f8;--ink:#193344;--muted:#536879;--line:#d8e2e9;--primary:#183d50;--green:#176344;--red:#9d3038}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:var(--primary);color:#fff;padding:26px 18px}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(1.4rem,4vw,2rem);line-height:1.35;margin:0 0 10px}
+h2{font-size:1.35rem;margin:0 0 14px}
+h3{font-size:1.1rem}
+header p{margin:5px 0;color:#e1edf3}
+main{padding:18px 16px 45px}
+button,select{font:inherit}
+button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--primary)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d79721;outline-offset:3px}
+button:disabled{cursor:default;opacity:.65}
+.primary,.tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.row,.tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:16px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin-bottom:17px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.notice{background:#fff7e5;border:1px solid #ead5a1;padding:14px;border-radius:10px;margin:14px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 4px}
+.stat strong{display:block;font-size:1.45rem}
+.stat span{font-size:.84rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-weight:650;font-size:.92rem}
+select{display:block;width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px;min-height:44px;margin-top:5px}
+.badge{display:inline-block;background:#eaf0f5;border-radius:20px;padding:3px 10px;font-size:.85rem;margin:0 7px 8px 0}
+.question{font-size:1.23rem;line-height:1.6;margin:10px 0 18px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;padding:14px}
+.letter{flex-shrink:0;background:#edf2f6;border-radius:6px;width:27px;text-align:center;font-weight:700}
+.option.correct{background:#eaf7ef;border:2px solid var(--green);opacity:1}
+.option.wrong{background:#fff0f0;border:2px solid var(--red);opacity:1}
+.option.selected .letter{background:var(--primary);color:#fff}
+.feedback{padding:16px;border-radius:9px;background:#eef5fa;border-left:4px solid var(--primary);margin-top:16px}
+.feedback.good{background:#edf8f1;border-color:var(--green)}
+.feedback.bad{background:#fff2f1;border-color:var(--red)}
+.feedback p{margin:8px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:11px;text-align:left;vertical-align:top}
+th{background:#edf3f7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .card{margin:0}
+ul{padding-left:23px}
+li{margin:7px 0}
+a{color:#175781;overflow-wrap:anywhere}
+.review{border-top:1px solid var(--line);padding:13px 0}
+.review:first-child{border-top:0}
+progress{width:100%;height:12px;accent-color:var(--primary)}
+[hidden]{display:none!important}
+.large #notes,.large .option,.large .feedback{font-size:1.15rem}
+.large .question{font-size:1.55rem}
+footer{color:var(--muted);font-size:.86rem;margin-top:24px}
+@media(max-width:650px){
+  .filters,.grid{grid-template-columns:1fr}
+  .card{padding:17px}
+  .tabs button{flex:1;padding:10px 7px}
+  .question{font-size:1.12rem}
+  .nav button{flex:1}
+  th,td{padding:9px}
+}
+@media print{
+  header{background:white;color:black}
+  header p{color:black}
+  .tabs,.toolbar,.stats,#quiz,#records,footer,.no-print{display:none!important}
+  #notes{display:block!important}
+  .grid{display:block}
+  .card{break-inside:avoid;margin-bottom:16px!important}
+  .tablebox{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <h1>SS5117｜Lecture 1 Additional</h1>
+  <p>認可社工課程 · 社工相關組織 · Specialist範疇</p>
+  <p class="small">補充筆記＋36題英文MC · 作答後繁體中文解說</p>
+</div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="功能分頁">
+    <button class="tab active" data-view="notes" aria-pressed="true">補充筆記</button>
+    <button class="tab" data-view="quiz" aria-pressed="false">36題MC</button>
+    <button class="tab" data-view="records" aria-pressed="false">紀錄／錯題</button>
+  </nav>
+  <div class="row toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <button id="downloadBtn">下載完整HTML</button>
+    <a href="lecture1.html">Lecture 1主頁</a>
+    <a href="index.html">原本測驗網站</a>
+  </div>
+  <p id="storageStatus" class="small muted" role="status"></p>
+  <div class="stats">
+    <div class="stat"><strong id="doneStat">0/36</strong><span>已答題目</span></div>
+    <div class="stat"><strong id="correctStat">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrongStat">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracyStat">—</strong><span>已答正確率</span></div>
+  </div>
+
+  <section id="notes">
+    <article class="card">
+      <h2>閱讀前先知道</h2>
+      <div class="notice">
+        本頁是Lecture 1的補充溫習，不是老師原題或完整官方課程目錄。
+        課程及認可安排可能改變；升學時須核對SWRB與院校的指定課程資料。
+        資料整理日期：2026年11月28日；並不表示每個課程的現行招生安排都已逐項確認。
+      </div>
+      <p><strong>最重要的三組區分：</strong></p>
+      <ul>
+        <li><strong>認可學歷 ≠ 自動註冊。</strong></li>
+        <li><strong>RSW是人；SWRB是局；Ordinance是法；HKSWA是協會；HKSWGU是工會。</strong></li>
+        <li><strong>Specialist是特定專長，不等於統一的法定專科牌照。</strong></li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>一｜哪些院校提供認可社工課程？</h2>
+      <p><strong>較準確的問法：</strong>「哪些院校的哪些社工學歷，在適用年份及條件下獲SWRB認可，可作註冊之用？」</p>
+      <p>完成指定認可學歷，是符合註冊的<strong>學歷要求</strong>，仍須按法例及註冊局要求申請。一般口語所說「拿社工牌」，正式概念是<strong>社工註冊</strong>。</p>
+      <div class="notice">
+        SWRB名單包含現行及歷史課程，也可能列有有條件認可的課程。
+        「院校出現在名單上」不代表它所有課程獲認可，也不代表所有舊課程目前仍收生。
+      </div>
+      <h3>A．Master’s｜入職專業訓練碩士：六間優先記</h3>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>院校</th><th>英文辨識</th></tr></thead>
+          <tbody>
+            <tr><td>香港大學</td><td>HKU</td></tr>
+            <tr><td>香港中文大學</td><td>CUHK</td></tr>
+            <tr><td>香港理工大學</td><td>PolyU</td></tr>
+            <tr><td>香港城市大學</td><td>CityU</td></tr>
+            <tr><td>香港浸會大學</td><td>HKBU</td></tr>
+            <tr><td>香港樹仁大學</td><td>HKSYU / Shue Yan</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>口訣：港、中、理、城、浸＋樹仁。</strong></p>
+      <p class="small muted">各課程名稱不一定都叫Master of Social Work；須以SWRB所列指定學歷為準。進修碩士、研究碩士或輔導碩士，也不一定是供非社工取得入職資格的認可課程。</p>
+
+      <h3>B．Bachelor’s｜學士：六間＋其他院校</h3>
+      <p>上述<strong>港大、中大、理大、城大、浸大、樹仁</strong>亦提供社工學士課程。其他需認識的提供者包括：</p>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>院校</th><th>英文辨識／提醒</th></tr></thead>
+          <tbody>
+            <tr><td>港專學院</td><td>HKCT Institute of Higher Education</td></tr>
+            <tr><td>香港能仁專上學院</td><td>Hong Kong Nang Yan College of Higher Education</td></tr>
+            <tr><td>宏恩基督教學院</td><td>Gratia Christian College</td></tr>
+            <tr><td>聖方濟各大學</td><td>Saint Francis University；前稱明愛專上學院</td></tr>
+            <tr><td>香港伍倫貢學院</td><td>UOW College Hong Kong；SWRB英文名單亦列有社工學士，不能只記成「副學士院校」</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>注意：</strong>不同層次課程是否同時收生、是否有條件認可及適用年份，應逐一查核，不以本表代替官方確認。</p>
+
+      <h3>C．Higher Diploma｜高級文憑：提供者例子</h3>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>院校／提供單位</th><th>英文辨識</th></tr></thead>
+          <tbody>
+            <tr><td>聖方濟各大學</td><td>Saint Francis University</td></tr>
+            <tr><td>香港專業進修學校</td><td>Hong Kong College of Technology — HKCT</td></tr>
+            <tr><td>香港專業教育學院（沙田）</td><td>IVE (Sha Tin)</td></tr>
+            <tr><td>香港中文大學專業進修學院</td><td>CUSCS</td></tr>
+            <tr><td>香港理工大學香港專上學院</td><td>HKCC</td></tr>
+            <tr><td>青年會專業書院</td><td>YMCA College of Careers</td></tr>
+            <tr><td>宏恩基督教學院</td><td>Gratia Christian College；相關認可可附條件</td></tr>
+            <tr><td>香港浸會大學國際學院</td><td>HKBU College of International Education — CIE</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">本表是溫習用提供者例子，不宣稱為所有現行招生課程的完整名單。SPEED等單位若出現在講義或認可資料中，須核對其指定課程、層次及年份，不自行推定。</p>
+
+      <h3>D．Associate Degree｜副學士</h3>
+      <ul>
+        <li><strong>香港伍倫貢學院：</strong>社會科學副學士（社會工作）。</li>
+        <li><strong>前香港城市大學專上學院：</strong>認可名單有歷史社工副學士課程，並列有最後收生年份。</li>
+        <li><strong>Higher Diploma ≠ Associate Degree：</strong>兩者同屬副學位，但不是相同學歷名稱。</li>
+      </ul>
+
+      <h3>四組院校名稱陷阱</h3>
+      <ul>
+        <li><strong>CUHK ≠ CUSCS：</strong>中文大學與中大專業進修學院。</li>
+        <li><strong>PolyU ≠ SPEED ≠ HKCC：</strong>理大、理大專業進修學院、理大香港專上學院。</li>
+        <li><strong>HKBU ≠ CIE：</strong>浸大與浸大國際學院的課程不能混為一談。</li>
+        <li><strong>HKCT Institute of Higher Education ≠ Hong Kong College of Technology：</strong>中文名稱分別是港專學院與香港專業進修學校，須看正式提供者。</li>
+      </ul>
+      <p><a href="https://www.swrb.org.hk/tc/hk.asp" target="_blank" rel="noopener">SWRB中文認可學歷名單</a> ·
+      <a href="https://www.swrb.org.hk/en/hk.asp" target="_blank" rel="noopener">英文認可學歷名單</a> ·
+      <a href="https://www.swrb.org.hk/tc/qa_schedule.asp" target="_blank" rel="noopener">學歷認可評審及檢討</a></p>
+    </article>
+
+    <article class="card">
+      <h2>二｜社工相關身分、機構及法例</h2>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>名稱</th><th>性質</th><th>主要作用</th><th>不是甚麼</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>RSW</strong><br>Registered Social Worker<br>註冊社會工作者</td>
+              <td>個人註冊身分</td>
+              <td>表示個人在香港具有相關社工註冊身分；須遵守適用專業及法律要求。</td>
+              <td>不是機構，不是法例。</td>
+            </tr>
+            <tr>
+              <td><strong>SWRB</strong><br>Social Workers Registration Board<br>社會工作者註冊局</td>
+              <td>法定規管機構</td>
+              <td>社工註冊、認可作註冊之用的社工學歷、制定及維護專業標準；依法處理相關投訴及紀律程序。</td>
+              <td>不是工會，也不是社工僱主。</td>
+            </tr>
+            <tr>
+              <td><strong>Social Workers Registration Ordinance</strong><br>《社會工作者註冊條例》<br>Cap. 505</td>
+              <td>法例</td>
+              <td>提供註冊局、社工註冊、稱銜保障及相關程序的法律框架。</td>
+              <td>不是組織，不是一般培訓課程。</td>
+            </tr>
+            <tr>
+              <td><strong>HKSWA</strong><br>Hong Kong Social Workers Association<br>香港社會工作人員協會</td>
+              <td>專業協會</td>
+              <td>「團結社工、發展專業」；提升專業水平與倫理、培訓及持續專業發展、就專業及福利政策提出意見。</td>
+              <td>會員身分不能代替SWRB註冊。</td>
+            </tr>
+            <tr>
+              <td><strong>HKSWGU</strong><br>Hong Kong Social Workers General Union<br>香港社會工作者總工會（社總）</td>
+              <td>工會</td>
+              <td>關注社工僱傭權益、薪酬及工作條件、業界與福利政策倡議；亦提供培訓及資訊。</td>
+              <td>不負責頒發社工註冊資格或認可學歷。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>情境辨識：最直接找誰？</h3>
+      <ul>
+        <li><strong>申請社工註冊／核對認可學歷 → SWRB。</strong></li>
+        <li><strong>查法律規定 → Social Workers Registration Ordinance。</strong></li>
+        <li><strong>專業交流及發展 → HKSWA是相關專業協會。</strong></li>
+        <li><strong>薪酬、合約及僱傭權益支援 → HKSWGU是相關工會。</strong></li>
+        <li><strong>懷疑社工違反專業守則 → 按SWRB適用投訴及紀律機制處理。</strong></li>
+      </ul>
+      <div class="notice">
+        「最直接相關」不等於唯一途徑。勞資問題也可能涉及僱主程序、勞工處或法律支援；
+        專業投訴也可能同時涉及機構及其他法定部門。
+        不應把所有問題都交給同一機構。
+      </div>
+      <h3>會員身分與註冊：不要混淆</h3>
+      <p><strong>加入HKSWA或HKSWGU，不等於完成社工註冊。</strong>反過來，RSW也不代表自動成為上述組織的會員。</p>
+      <p class="small muted">不同組織的工作可能重疊，例如都可能提供培訓或參與倡議；區分的是性質、主要角色及法定權力，不是認為其他工作一概不能做。</p>
+      <p>
+        <a href="https://www.swrb.org.hk/" target="_blank" rel="noopener">SWRB</a> ·
+        <a href="https://www.elegislation.gov.hk/hk/cap505" target="_blank" rel="noopener">第505章法例</a> ·
+        <a href="https://www.hkswa.org.hk/" target="_blank" rel="noopener">HKSWA</a> ·
+        <a href="https://www.hkswgu.org.hk/" target="_blank" rel="noopener">HKSWGU</a>
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>三｜Specialist可能包括甚麼？</h2>
+      <p><strong>Generalist：</strong>有廣泛基礎能力，能回應不同需要及介入層次。<br>
+      <strong>Specialist：</strong>在特定領域、對象、方法或場域有更深入的知識、經驗及技能。</p>
+      <div class="notice">
+        以下是社工專長的常見例子，不是官方統一專科資格清單。
+        熟悉某領域不代表可從事所有醫療、診斷或其他受規管專業工作，也不代表不再需要督導。
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>專長範疇</th><th>英文辨識</th><th>工作例子</th></tr></thead>
+          <tbody>
+            <tr><td>兒童保護</td><td>Child protection</td><td>虐待／疏忽風險評估、安全計劃、家庭支援及跨專業協作。</td></tr>
+            <tr><td>家庭及伴侶</td><td>Family and couple work</td><td>家庭衝突、親職支援、關係介入；涉及暴力時須重視安全。</td></tr>
+            <tr><td>精神健康</td><td>Mental health social work</td><td>心理社會評估、復元支援、家庭及社區資源連結。</td></tr>
+            <tr><td>醫務社會工作</td><td>Medical social work</td><td>疾病適應、患者及家屬支援、出院安排和資源協調。</td></tr>
+            <tr><td>長者及認知障礙症</td><td>Gerontological / dementia care</td><td>照顧者支援、長者需要、認知障礙症相關服務。</td></tr>
+            <tr><td>殘疾及復康</td><td>Disability and rehabilitation</td><td>社會參與、無障礙、家庭支援及復康資源。</td></tr>
+            <tr><td>成癮</td><td>Addiction services</td><td>物質使用、賭博等問題的評估、復元及復發預防支援。</td></tr>
+            <tr><td>青少年及學校</td><td>Youth / school social work</td><td>青少年發展、家庭及朋輩關係、學校適應與危機支援。</td></tr>
+            <tr><td>矯正及重返社會</td><td>Correctional / offender rehabilitation</td><td>更生、家庭關係、重返社區及資源連結。</td></tr>
+            <tr><td>紓緩、臨終及哀傷</td><td>Palliative, end-of-life and bereavement care</td><td>患者及家屬支援、失落與哀傷、跨專業協作。</td></tr>
+            <tr><td>創傷及危機介入</td><td>Trauma-informed practice / crisis intervention</td><td>安全、穩定、危機評估、避免再創傷及適當轉介。</td></tr>
+            <tr><td>社區及政策</td><td>Community development / policy practice</td><td>居民組織、社區參與、政策分析及倡議。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Specialist也可按「方法」理解</h3>
+      <ul>
+        <li>例如經適當訓練的家庭工作、特定輔導介入、團體工作或創傷知情實踐。</li>
+        <li>須按自己的訓練、能力、督導及相關規範工作；不能只因有RSW身分便宣稱精通所有方法。</li>
+        <li><strong>Specialist ≠ Supervisor：</strong>前者是專長；後者是工作角色。兩者可以重疊，但不是同一概念。</li>
+        <li><strong>Specialist ≠ Primary setting：</strong>專才可在primary或secondary setting工作，例如醫務社工可在醫院這個secondary setting發展專長。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>考前速記</h2>
+      <ul>
+        <li><strong>碩士六間：</strong>港、中、理、城、浸、樹仁。</li>
+        <li><strong>學歷認可：</strong>看指定課程，不只看校名。</li>
+        <li><strong>註冊：</strong>認可學歷不是自動註冊。</li>
+        <li><strong>人、局、法、協會、工會：</strong>RSW、SWRB、Ordinance、HKSWA、HKSWGU。</li>
+        <li><strong>Specialist：</strong>對象、問題、方法、場域的深入專長。</li>
+      </ul>
+      <div class="row no-print">
+        <button id="startBtn" class="primary">開始36題MC</button>
+        <button onclick="window.print()">列印／另存筆記PDF</button>
+      </div>
+    </article>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="card">
+      <div class="filters">
+        <label>課題
+          <select id="topicFilter">
+            <option value="all">全部36題</option>
+            <option value="schools">認可學歷及院校（12題）</option>
+            <option value="organisations">身分、組織及法例（12題）</option>
+            <option value="specialist">Specialist範疇（12題）</option>
+          </select>
+        </label>
+        <label>範圍
+          <select id="statusFilter">
+            <option value="all">全部題目</option>
+            <option value="unanswered">未作答</option>
+            <option value="wrong">目前錯題</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffleBtn">隨機排序</button>
+        <button id="originalBtn">原本次序／更新篩選</button>
+      </div>
+      <p class="small muted">每題選一個最佳答案。統計採各題最新答案，不是正式考試成績。錯題／未答題清單在本輪保持不變，按「更新篩選」才重新整理。</p>
+      <progress id="progress" max="36" value="0" aria-label="範圍作答進度"></progress>
+      <div id="scopeInfo" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2>
+      <p id="summary"></p>
+      <div class="row">
+        <button id="wrongBtn" class="primary">重溫目前錯題</button>
+        <button id="exportBtn">匯出作答紀錄</button>
+        <button id="resetBtn">清除全部紀錄</button>
+      </div>
+      <p class="small muted">重做答對後，該題不再列為目前錯題。這個版本不保留歷次作答歷史，也不提供JSON匯入。</p>
+    </div>
+    <div class="card"><h3>目前錯題</h3><div id="wrongList"></div></div>
+  </section>
+  <footer>
+    自製溫習題，不是官方試題。機構角色、法律及課程資料應以官方最新內容為準。
+    本頁不使用外部程式庫，不將學習紀錄傳送到伺服器。
+    瀏覽器儲存可因私密模式、限制或清除資料而失效。
+    網頁已開啟後可繼續使用，但GitHub Pages不保證無網絡時能重新開啟。
+    可下載完整HTML作本地使用，實際開啟方式視裝置而定。
+    請停下來或坐好才溫習，切勿在駕駛或過馬路時使用。
+  </footer>
+</main>
+<script>
+"use strict";
+const TOPICS={
+  schools:"認可學歷及院校",
+  organisations:"身分、組織及法例",
+  specialist:"Specialist範疇"
+};
+// First option in source data is correct.
+// Display order is deterministically rotated so correct letters vary.
+const DATA=[
+  ["schools","Which statement about eligibility for social worker registration is most accurate?",
+    ["A recognised qualification meets the relevant academic requirement, but other registration requirements still apply.","Graduation automatically completes registration.","Any degree from a listed institution is acceptable.","Joining a professional association replaces registration."],
+    "認可學歷是符合相關學歷要求，仍須按其他適用要求申請註冊。畢業或加入協會都不是自動註冊。"],
+  ["schools","What should a prospective student verify before enrolling in a social work programme?",
+    ["The exact qualification, study mode, applicable years and recognition conditions.","Only the institution's logo.","Only whether the programme includes the word 'social'.","Only the tuition fee."],
+    "須核對指定課程、模式、年份及認可條件，而不是只看校名、標誌或課程宣傳。"],
+  ["schools","Which group contains institutions offering recognised qualifying social work master's programmes discussed in these notes?",
+    ["HKU, CUHK and PolyU.","CUSCS, IVE and YMCA College of Careers.","HKCC, CIE and IVE.","All institutions in Hong Kong without exception."],
+    "港大、中大、理大均屬筆記列出的入職專業訓練碩士提供者；其他常見提供者包括城大、浸大及樹仁。須核對指定課程。"],
+  ["schools","Which institution is included alongside HKU, CUHK, PolyU, CityU and HKBU in the master's-provider group?",
+    ["Hong Kong Shue Yan University.","YMCA College of Careers.","IVE (Sha Tin).","Hong Kong Community College."],
+    "筆記列碩士六間：港、中、理、城、浸，加樹仁。"],
+  ["schools","Which pair is associated with social work bachelor's education in these notes?",
+    ["Gratia Christian College and Hong Kong Nang Yan College of Higher Education.","Every secondary school and every hospital.","SWRB and HKSWGU as degree-awarding institutions.","HKSWA and TVB as universities."],
+    "宏恩及能仁是需認識的社工學士提供者。SWRB、工會及專業協會不是這裏所說的學位頒授院校。"],
+  ["schools","Saint Francis University was formerly known as:",
+    ["Caritas Institute of Higher Education.","Hong Kong Community College.","The Chinese University of Hong Kong.","Hong Kong Shue Yan University."],
+    "聖方濟各大學前稱明愛專上學院。舊講義與現行資料可能使用不同名稱，須辨識更名。"],
+  ["schools","Which statement about UOW College Hong Kong is most appropriate?",
+    ["It should not be assumed to offer only an associate qualification; the SWRB English list also includes a social work bachelor's qualification.","It is the social worker registration authority.","It can recognise every counselling programme in Hong Kong.","Every programme it offers automatically leads to RSW status."],
+    "SWRB英文名單亦列有伍倫貢的社工學士，不應只記成副學士院校。但仍須核對指定課程年份及條件。"],
+  ["schools","Which statement correctly distinguishes CUSCS from CUHK?",
+    ["They are distinct programme-providing units, so the exact provider and qualification should be checked.","Their programme names and qualification levels are always identical.","CUSCS is a trade union.","CUHK is a registration title."],
+    "中大與中大專業進修學院不能直接混為一談，應核對正式提供者及指定學歷。"],
+  ["schools","Which provider is associated with the Higher Diploma in Social Work in these notes?",
+    ["Hong Kong Baptist University College of International Education (CIE).","The Social Workers Registration Board.","The Hong Kong Social Workers General Union.","The Social Workers Registration Ordinance."],
+    "浸大國際學院CIE提供社工高級文憑。這不等於把浸大所有課程都歸類為高級文憑。"],
+  ["schools","Which statement about Higher Diplomas and Associate Degrees is correct?",
+    ["They are different qualifications within the sub-degree level.","They are the same qualification name.","Both are master's degrees.","Neither can ever be recognised for social worker registration."],
+    "高級文憑與副學士是不同學歷，同屬副學位。能否作註冊之用，要看指定社工學歷的認可。"],
+  ["schools","What does conditional recognition mean?",
+    ["Recognition depends on the institution continuing to meet specified conditions.","The qualification is recognised without any obligations.","Every programme at that institution is automatically recognised.","Students are automatically registered on admission."],
+    "有條件認可要求院校持續符合指定条件。若未能按要求滿足條件，相關認可可能受影響。"],
+  ["schools","Why should a student be cautious when reading the SWRB qualification list?",
+    ["It may include historical programmes and recognition arrangements that require year-specific checking.","All listed programmes must be accepting applications today.","Historical entries make the whole list legally irrelevant.","Programme titles never change."],
+    "名單包含歷史課程及不同時期安排。列在名單上，不等於目前仍招生；應核對最後收生年份及適用條件。"],
+
+  ["organisations","What does RSW refer to?",
+    ["An individual's Registered Social Worker status.","A trade union.","A university accreditation committee.","The title of a statute."],
+    "RSW是Registered Social Worker，指個人的註冊社工身分，不是組織或法例。"],
+  ["organisations","Which body is responsible for social worker registration in Hong Kong?",
+    ["The Social Workers Registration Board.","The Hong Kong Social Workers Association.","The Hong Kong Social Workers General Union.","Every NGO independently."],
+    "SWRB是法定註冊及規管機構。專業協會、工會及僱主不能代替法定註冊。"],
+  ["organisations","What is the Social Workers Registration Ordinance?",
+    ["The legal framework governing social worker registration and related matters.","A professional association.","A social work master's programme.","A trade union agreement applying to every employer."],
+    "《社會工作者註冊條例》是法例，香港法例第505章，並非組織或僱傭合約。"],
+  ["organisations","Which classification is correct?",
+    ["RSW: individual status; SWRB: statutory body; Ordinance: legislation.","RSW: union; SWRB: university; Ordinance: association.","RSW: degree; SWRB: employer; Ordinance: training course.","All three are voluntary membership organisations."],
+    "用「人、局、法」記：RSW是人之身分；SWRB是註冊局；Ordinance是法例。"],
+  ["organisations","Which organisation describes its mission in terms of uniting social workers and developing the profession?",
+    ["Hong Kong Social Workers Association (HKSWA).","A hospital's finance department.","TVB.","The Social Workers Registration Ordinance."],
+    "HKSWA香港社會工作人員協會以「團結社工、發展專業」為宗旨，關注專業水平、倫理及政策等。"],
+  ["organisations","Which organisation is a trade union concerned with social workers' employment interests?",
+    ["Hong Kong Social Workers General Union (HKSWGU).","SWRB acting as a wage-negotiating union.","The Social Workers Registration Ordinance.","A university admissions office."],
+    "HKSWGU香港社會工作者總工會是工會，關注僱傭權益及工作條件，也有倡議、培訓及資訊工作。"],
+  ["organisations","A worker wants to discuss pay, contract terms and employment-rights support with a social work union. Which organisation is most directly relevant?",
+    ["HKSWGU.","SWRB as the worker's employer.","A university's degree-awarding board.","The RSW title itself."],
+    "此題特別問社工工會，最直接是HKSWGU。實際勞資問題也可能需要僱主程序、勞工處或法律支援。"],
+  ["organisations","A graduate wants to confirm whether a qualification is recognised for registration. Which body should be consulted?",
+    ["SWRB.","HKSWGU as the qualification-recognition authority.","HKSWA as the statutory registration authority.","A television broadcaster."],
+    "SWRB負責認可作註冊之用的社工學歷。可同時向院校查核，但不能由協會或工會取代註冊局的認可。"],
+  ["organisations","Does membership of HKSWA automatically make a person an RSW?",
+    ["No. Association membership and statutory registration are different.","Yes, regardless of qualifications.","Yes, if the membership fee is paid.","Yes, but only for private practice."],
+    "專業協會會員身分不等於法定社工註冊。兩者是不同身分與程序。"],
+  ["organisations","Which statement about HKSWA and HKSWGU is most accurate?",
+    ["Their activities may overlap, but neither replaces SWRB's statutory registration role.","Only HKSWA may ever provide training.","Only HKSWGU may ever comment on welfare policy.","Both can grant RSW status independently."],
+    "兩者都可能培訓及參與倡議，不應作過度排他分類；但都不能取代SWRB的法定註冊角色。"],
+  ["organisations","A concern involves possible professional misconduct by a registered social worker. Which mechanism is most directly relevant to professional regulation?",
+    ["SWRB's applicable complaints and disciplinary procedures.","Automatic cancellation of a university degree by the union.","A compulsory television interview.","Association membership renewal only."],
+    "專業失當涉及SWRB適用投訴及紀律機制。若同時涉及機構、刑事或其他問題，也可能需要其他程序，不代表只存在一條途徑。"],
+  ["organisations","Which body is most directly associated with the PCS for recognising social work qualifications?",
+    ["SWRB.","HKSWGU.","TVB.","An individual RSW acting alone."],
+    "PCS是SWRB制定的社工學歷認可原則、準則及標準，不是工會薪酬指引，也不是Biestek七項關係原則。"],
+
+  ["specialist","What best describes specialist social work practice?",
+    ["In-depth expertise in a particular field, population, method or setting.","Automatic expertise in every field after graduation.","Exemption from professional ethics.","A role limited exclusively to management."],
+    "Specialist是特定範疇的深入專長，並非所有領域都精通，也不會免除倫理責任。"],
+  ["specialist","Which task is most closely associated with child protection expertise?",
+    ["Assessing abuse or neglect risks and contributing to safety planning.","Setting every NGO's salary scale.","Granting social worker registration.","Awarding university degrees."],
+    "兒童保護可能包括虐待／疏忽風險評估、安全計劃、家庭支援及跨專業合作。"],
+  ["specialist","A worker specialises in psychosocial recovery support and community resources for people experiencing mental health difficulties. Which field is most relevant?",
+    ["Mental health social work.","University accreditation.","Trade union administration only.","Payroll management."],
+    "精神健康社工可涉及心理社會評估、復元及社區支援。這不表示社工可自動進行所有醫療診斷或處方。"],
+  ["specialist","Which task is commonly associated with medical social work?",
+    ["Supporting patients and families with illness adjustment and discharge arrangements.","Replacing all medical treatment.","Issuing social worker registration certificates.","Determining the legal status of every university."],
+    "醫務社工可協助疾病適應、家屬支援、出院安排及資源連結，但不取代醫療治療。"],
+  ["specialist","A worker develops expertise in dementia-related needs and caregiver support. Which field is most relevant?",
+    ["Gerontological social work and dementia care.","Social work qualification accreditation.","Trade union elections.","University admissions."],
+    "長者及認知障礙症服務涉及長者需要、照顧者支援及服務協調。"],
+  ["specialist","Which example best fits addiction services?",
+    ["Supporting recovery and relapse prevention for substance-use or gambling problems.","Treating every client as having the same addiction.","Providing support only after all risks have disappeared.","Ignoring family and community factors."],
+    "成癮服務可涉及物質使用或賭博問題、復元及復發預防，也須理解家庭及社區因素。"],
+  ["specialist","A worker supports dying patients and families coping with loss. Which specialism is most relevant?",
+    ["Palliative, end-of-life and bereavement care.","Qualification recognition.","Payroll administration.","Social worker registration management."],
+    "紓緩、臨終及哀傷工作聚焦患者、家屬、失落及哀傷，並可能需要跨專業協作。"],
+  ["specialist","Which task best fits correctional or offender-rehabilitation practice?",
+    ["Supporting reintegration into the community and rebuilding relevant social connections.","Guaranteeing that no person will ever reoffend.","Replacing all judicial decisions.","Granting professional licences."],
+    "矯正及更生服務可支援重返社區、家庭關係及資源連結，但不能保證零再犯或取代司法決定。"],
+  ["specialist","Which example shows specialisation beyond individual counselling?",
+    ["Community development and policy advocacy.","A claim that social work never engages structures.","Avoidance of all community participation.","A requirement that every specialist work in a clinic."],
+    "專長不限於個人輔導，也可以是社區組織、政策分析及倡議，符合社工與人及結構工作的方向。"],
+  ["specialist","Which statement about specialist status in these notes is correct?",
+    ["The listed fields are illustrative expertise areas, not a uniform SWRB specialist-licence list.","Each listed field automatically grants a separate statutory licence.","RSW registration automatically proves competence in all listed fields.","A specialist no longer needs continuing development."],
+    "這裏是常見專長例子，不是統一法定專科牌照清單。RSW身分也不代表精通全部領域。"],
+  ["specialist","Which statement correctly distinguishes specialist and supervisor?",
+    ["Specialist describes expertise; supervisor describes a role, and the two may overlap.","Every specialist is automatically a supervisor.","Every supervisor is an expert in every practice method.","The terms always mean the same thing."],
+    "專才是專長分類，督導是角色。專才可能擔任督導，但兩者不是同義詞。"],
+  ["specialist","A medical social worker has specialised expertise while working in a hospital. Which statement is most accurate?",
+    ["Specialist expertise can exist within a secondary setting.","Specialists can work only in primary settings.","Hospitals become primary settings whenever they hire one social worker.","Secondary settings do not require professional competence."],
+    "醫院通常以醫療為核心，屬社工secondary setting；這不妨礙醫務社工發展專長。專長與機構場域是兩條分類軸。"]
+];
+const questions=DATA.map((r,i)=>{
+  const shift=(i*3+1)%4;
+  const order=[0,1,2,3].map((_,j)=>(j+shift)%4);
+  return {id:i+1,topic:r[0],question:r[1],options:r[2],explanation:r[3],order};
+});
+const KEY="ss5117_lecture1additional_v1";
+const $=id=>document.getElementById(id);
+let state={answers:{},large:false,lastId:1};
+let ids=questions.map(q=>q.id),position=0;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    state.lastId=Number(saved.lastId)||1;
+    questions.forEach(q=>{
+      const a=saved.answers&&saved.answers[q.id];
+      if(Number.isInteger(a)&&a>=0&&a<4)state.answers[q.id]=a;
+    });
+  }
+}catch(e){}
+position=Math.max(0,ids.indexOf(state.lastId));
+function answered(q){return Object.prototype.hasOwnProperty.call(state.answers,q.id);}
+function wrong(q){return answered(q)&&state.answers[q.id]!==0;}
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+    $("storageStatus").textContent="學習紀錄保存在此裝置的瀏覽器，不會自動跨裝置同步。";
+  }catch(e){
+    $("storageStatus").textContent="瀏覽器不允許儲存；仍可作答，建議在關閉前匯出紀錄。";
+  }
+}
+function node(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function show(view){
+  ["notes","quiz","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const selected=b.dataset.view===view;
+    b.classList.toggle("active",selected);
+    b.setAttribute("aria-pressed",String(selected));
+  });
+  if(view==="records")renderRecords();
+}
+function updateStats(){
+  const done=questions.filter(answered).length;
+  const misses=questions.filter(wrong).length;
+  $("doneStat").textContent=done+"/36";
+  $("correctStat").textContent=done-misses;
+  $("wrongStat").textContent=misses;
+  $("accuracyStat").textContent=done?Math.round((done-misses)/done*100)+"%":"—";
+  const scoped=ids.filter(id=>answered(questions[id-1])).length;
+  $("progress").max=Math.max(ids.length,1);
+  $("progress").value=scoped;
+  $("scopeInfo").textContent="目前範圍 "+ids.length+"題 · 已答 "+scoped+"題 · 未答 "+(ids.length-scoped)+"題";
+}
+function scope(shuffle=false){
+  const topic=$("topicFilter").value,status=$("statusFilter").value;
+  ids=questions.filter(q=>
+    (topic==="all"||q.topic===topic)&&
+    (status==="all"||(status==="wrong"&&wrong(q))||(status==="unanswered"&&!answered(q)))
+  ).map(q=>q.id);
+  if(shuffle){
+    for(let i=ids.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [ids[i],ids[j]]=[ids[j],ids[i]];
+    }
+  }
+  position=0;renderQuestion();
+}
+function displayedLetter(q,canonical){
+  return "ABCD"[q.order.indexOf(canonical)];
+}
+function renderQuestion(){
+  updateStats();
+  const card=$("questionCard");card.replaceChildren();
+  if(!ids.length){
+    card.append(node("h2","目前沒有符合條件的題目"));
+    card.append(node("p","可切換課題或範圍。沒有錯題也可能表示尚未作答。","muted"));
+    const b=node("button","顯示全部36題","primary");
+    b.onclick=()=>{
+      $("topicFilter").value="all";$("statusFilter").value="all";scope();
+    };
+    card.append(b);return;
+  }
+  position=Math.max(0,Math.min(position,ids.length-1));
+  const q=questions[ids[position]-1];
+  state.lastId=q.id;save();
+  card.append(node("span",TOPICS[q.topic],"badge"));
+  card.append(node("span","範圍 "+(position+1)+"/"+ids.length+" · 題庫 #"+q.id,"badge"));
+  const heading=node("h2",q.question,"question");heading.id="questionHeading";card.append(heading);
+  const opts=node("div",undefined,"options");
+  opts.setAttribute("role","group");
+  opts.setAttribute("aria-labelledby","questionHeading");
+  q.order.forEach((canonical,display)=>{
+    const b=node("button",undefined,"option");
+    b.append(node("span","ABCD"[display],"letter"),node("span",q.options[canonical]));
+    if(answered(q)){
+      b.disabled=true;
+      if(canonical===0)b.classList.add("correct");
+      if(canonical===state.answers[q.id])b.classList.add("selected");
+      if(canonical===state.answers[q.id]&&canonical!==0)b.classList.add("wrong");
+      const status=canonical===0?"（正確答案）":canonical===state.answers[q.id]?"（你的答案，答錯）":"";
+      b.setAttribute("aria-label","ABCD"[display]+". "+q.options[canonical]+status);
+    }
+    b.onclick=()=>{state.answers[q.id]=canonical;save();renderQuestion();};
+    opts.append(b);
+  });
+  card.append(opts);
+  const feedback=node("div");
+  feedback.setAttribute("aria-live","polite");
+  if(answered(q)){
+    const ok=state.answers[q.id]===0;
+    feedback.className="feedback "+(ok?"good":"bad");
+    feedback.append(node("strong",ok?"✓ 答對":"✗ 答錯"));
+    feedback.append(node("p","Correct answer: "+displayedLetter(q,0)+". "+q.options[0]));
+    feedback.append(node("strong","中文解說"));
+    feedback.append(node("p",q.explanation));
+    const retry=node("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+    feedback.append(retry);
+  }else{
+    feedback.append(node("p","請選擇一個最佳答案，然後閱讀中文解說。","small muted"));
+  }
+  card.append(feedback);
+  const nav=node("div",undefined,"nav");
+  const prev=node("button","← 上一題");prev.disabled=position===0;
+  prev.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=node("button",position===ids.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===ids.length-1){show("records");window.scrollTo({top:0,behavior:"smooth"});}
+    else{position++;renderQuestion();focusQuestion();}
+  };
+  nav.append(prev,next);card.append(nav);
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function renderRecords(){
+  const done=questions.filter(answered).length,misses=questions.filter(wrong);
+  $("summary").textContent="共36題：已答 "+done+"題；目前答對 "+(done-misses.length)+"題；答錯 "+misses.length+"題；未答 "+(36-done)+"題。";
+  const list=$("wrongList");list.replaceChildren();
+  if(!misses.length){list.append(node("p","目前沒有錯題。可繼續完成未答題。","muted"));return;}
+  misses.forEach(q=>{
+    const item=node("div",undefined,"review");
+    item.append(node("strong","#"+q.id+" · "+TOPICS[q.topic]));
+    item.append(node("p",q.question));
+    item.append(node("p","你的答案："+displayedLetter(q,state.answers[q.id])+". "+q.options[state.answers[q.id]],"small"));
+    item.append(node("p","正確答案："+displayedLetter(q,0)+". "+q.options[0],"small"));
+    const b=node("button","查看解說／重做");
+    b.onclick=()=>{
+      $("topicFilter").value="all";$("statusFilter").value="all";
+      ids=questions.map(x=>x.id);position=q.id-1;show("quiz");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").textContent=state.large?"正常字體":"大字模式";
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+}
+function download(content,type,name){
+  const blob=new Blob([content],{type});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$("startBtn").onclick=()=>{show("quiz");focusQuestion();};
+$("topicFilter").onchange=()=>scope();
+$("statusFilter").onchange=()=>scope();
+$("shuffleBtn").onclick=()=>scope(true);
+$("originalBtn").onclick=()=>scope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("wrongBtn").onclick=()=>{
+  $("topicFilter").value="all";$("statusFilter").value="wrong";
+  show("quiz");scope();focusQuestion();
+};
+$("exportBtn").onclick=()=>{
+  const data={
+    quiz:"SS5117 Lecture 1 Additional",version:"v1",exportedAt:new Date().toISOString(),
+    records:questions.filter(answered).map(q=>({
+      id:q.id,topic:TOPICS[q.topic],question:q.question,
+      selectedLetter:displayedLetter(q,state.answers[q.id]),
+      selectedText:q.options[state.answers[q.id]],
+      correctLetter:displayedLetter(q,0),correctText:q.options[0],
+      isCorrect:state.answers[q.id]===0,explanation:q.explanation
+    }))
+  };
+  download(JSON.stringify(data,null,2),"application/json;charset=utf-8","lecture1additional-records.json");
+};
+$("resetBtn").onclick=()=>{
+  if(!confirm("確定清除全部作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.lastId=1;save();
+  $("topicFilter").value="all";$("statusFilter").value="all";
+  scope();renderRecords();
+};
+$("downloadBtn").onclick=()=>{
+  const copy=document.documentElement.cloneNode(true);
+  // Remove live-rendered question and record content; script rebuilds them on load.
+  copy.querySelector("#questionCard").replaceChildren();
+  copy.querySelector("#wrongList").replaceChildren();
+  copy.querySelector("#summary").textContent="";
+  ["notes","quiz","records"].forEach(id=>{
+    copy.querySelector("#"+id).hidden=id!=="notes";
+  });
+  copy.querySelectorAll(".tab").forEach(b=>{
+    const active=b.dataset.view==="notes";
+    b.classList.toggle("active",active);
+    b.setAttribute("aria-pressed",String(active));
+  });
+  copy.querySelectorAll("select option").forEach(o=>o.removeAttribute("selected"));
+  copy.querySelector("#topicFilter option[value='all']").setAttribute("selected","");
+  copy.querySelector("#statusFilter option[value='all']").setAttribute("selected","");
+  download("<!DOCTYPE html>\n"+copy.outerHTML,"text/html;charset=utf-8","lecture1additional.html");
+};
+if(questions.length!==36)throw new Error("Expected 36 MC questions.");
+applyFont();renderQuestion();
+</script>
+</body>
+</html>
