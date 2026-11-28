@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153e58">
+<title>SS5117 Lecture 1｜重點筆記及50題MC</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#172c3d;--muted:#526575;--primary:#153e58;--line:#d6e0e8;--green:#146342;--red:#a02e36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}
+header{background:var(--primary);color:white;padding:28px 20px}
+.wrap{max-width:960px;margin:auto}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 8px;line-height:1.3}
+h2{font-size:1.3rem;margin:0 0 14px}
+h3{font-size:1.08rem}
+header p{margin:6px 0;color:#dfebf3}
+main{padding:20px 16px 50px}
+button,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 15px;min-height:44px}
+button:hover{border-color:var(--primary)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e29b27;outline-offset:3px}
+button:disabled{cursor:default;opacity:.7}
+button.primary,.tab.active{background:var(--primary);color:white;border-color:var(--primary)}
+.tabs,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #172c3d06}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--line);border-radius:12px;text-align:center;padding:12px 6px}
+.stat strong{display:block;font-size:1.5rem;color:var(--primary)}
+.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.9rem;font-weight:650}
+select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);min-height:44px;margin-top:5px}
+progress{width:100%;height:12px;accent-color:var(--primary)}
+.badge{display:inline-block;padding:3px 10px;background:#eaf0f6;border-radius:20px;font-size:.85rem;margin:0 6px 8px 0}
+.question{font-size:1.25rem;font-weight:650;line-height:1.6;margin:10px 0 18px}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:12px;text-align:left;align-items:flex-start;width:100%;padding:14px}
+.letter{flex-shrink:0;width:28px;height:28px;text-align:center;background:#edf2f6;border-radius:7px;font-weight:700}
+.option.correct{background:#e8f5ee;border:2px solid var(--green);opacity:1}
+.option.wrong{background:#fff0f0;border:2px solid var(--red);opacity:1}
+.option.chosen .letter{background:var(--primary);color:white}
+.feedback{padding:16px;border-left:4px solid var(--primary);background:#eff5fa;border-radius:8px;margin-top:18px}
+.feedback.good{border-color:var(--green);background:#edf8f1}
+.feedback.bad{border-color:var(--red);background:#fff3f2}
+.feedback p{margin:8px 0}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note-grid .card{margin:0}
+ul{padding-left:22px}
+li{margin:7px 0}
+.notice{padding:14px;background:#fff8e6;border:1px solid #ecd59b;border-radius:10px;margin:14px 0}
+.hidden,[hidden]{display:none!important}
+.review-item{border-top:1px solid var(--line);padding:14px 0}
+.review-item:first-child{border-top:0}
+.review-item button{margin-top:8px}
+.footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+.large .question{font-size:1.6rem}
+.large .option,.large .feedback{font-size:1.15rem}
+.large #notes{font-size:1.13rem}
+@media(max-width:600px){
+  header{padding:22px 16px}
+  .card{padding:17px}
+  .filters,.note-grid{grid-template-columns:1fr}
+  .question{font-size:1.14rem}
+  .stats{gap:6px}
+  .stat strong{font-size:1.3rem}
+  .tabs button{flex:1;padding:10px 7px}
+  .navigation button{flex:1}
+}
+@media print{
+  header{background:white;color:black}
+  header p{color:black}
+  .tabs,#practice,#results,.footer{display:none!important}
+  #notes{display:block!important}
+  .note-grid{display:block}
+  .card{break-inside:avoid;box-shadow:none;margin-bottom:14px!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>SS5117｜Lecture 1 隨身溫習</h1>
+    <p>What Is Social Work? · Kwan Chi Kin · 2026</p>
+    <p class="small">重點筆記＋50題英文MC · 繁體中文解說 · 本機進度紀錄</p>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="頁面功能">
+    <button class="tab active" data-view="practice" aria-pressed="true">MC練習</button>
+    <button class="tab" data-view="notes" aria-pressed="false">重點筆記</button>
+    <button class="tab" data-view="results" aria-pressed="false">作答紀錄</button>
+  </nav>
+  <div class="row" style="margin-bottom:16px">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="storageStatus" class="muted small" role="status">紀錄只保存在本瀏覽器。</span>
+  </div>
+  <section class="stats" aria-label="全題庫作答統計">
+    <div class="stat"><strong id="answeredStat">0/50</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correctStat">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrongStat">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracyStat">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="practice">
+    <div class="card">
+      <div class="filters">
+        <label>課題
+          <select id="topicFilter"><option value="all">全部課題</option></select>
+        </label>
+        <label>溫習範圍
+          <select id="statusFilter">
+            <option value="all">全部題目</option>
+            <option value="unanswered">未作答</option>
+            <option value="wrong">目前錯題</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button id="shuffleBtn">隨機排序</button>
+        <button id="originalBtn">原本次序</button>
+        <button id="refreshBtn">更新篩選</button>
+      </div>
+      <p class="muted small">每題首次選擇後即揭示答案。可按「重新作答此題」再試；統計記錄的是每題最新一次答案，不是正式考試分數。</p>
+      <progress id="scopeProgress" max="50" value="0" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeLabel" class="muted small"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">
+      題目依據上載的Lecture 1文字製作，部分情境為教學延伸，並非官方試題。
+      院校完整名單、BSW或以上學歷比例、Baby P事件細節及守則條文未在所提供文字中列出，因此不要求猜測。
+    </div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>Lecture 1 概念地圖</h2>
+      <p><strong>專業性 → 全球定義 → 香港規管及教育 → 薪酬與工作模式 → 工作場域 → 督導</strong></p>
+      <div class="notice">英文用來辨識MC；中文用來理解概念。Biestek七項關係原則並未在這份Lecture 1文字中列出，亦不是這裏所說的PCS。</div>
+    </div>
+    <div class="note-grid">
+      <article class="card">
+        <h3>1｜Professional identity</h3>
+        <ul>
+          <li><strong>Social workers ≠ Volunteers：</strong>正式社工職位通常涉及受薪工作、專業資格及責任。</li>
+          <li><strong>≠ Welfare providers：</strong>不限於派錢或提供物資，重視助人自助。</li>
+          <li><strong>≠ Clients’ friends：</strong>助人關係是專業關係，須維持界線。</li>
+          <li><strong>Professional liability：</strong>社工須承擔專業責任。</li>
+          <li>與現有案主約會涉及界線、權力不對等及利益衝突；「雙方同意」不足以消除倫理問題。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>2｜Global definition：性質與目的</h3>
+        <ul>
+          <li><strong>Practice-based profession：</strong>實踐為本的專業。</li>
+          <li><strong>Academic discipline：</strong>同時是一門學術學科。</li>
+          <li><strong>Social change and development：</strong>社會改變及發展。</li>
+          <li><strong>Social cohesion：</strong>社會凝聚。</li>
+          <li><strong>Empowerment and liberation：</strong>人的充權及解放。</li>
+          <li><strong>Enhance wellbeing：</strong>提升福祉。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>3｜Global definition：原則與知識</h3>
+        <ul>
+          <li><strong>Social justice：</strong>社會公義。</li>
+          <li><strong>Human rights：</strong>人權。</li>
+          <li><strong>Collective responsibility：</strong>集體責任。</li>
+          <li><strong>Respect for diversities：</strong>尊重多元差異。</li>
+          <li>知識包括社工理論、社會科學、人文學科及<strong>indigenous knowledges</strong>。</li>
+          <li><strong>People and structures：</strong>既介入個人需要，也關注制度及環境。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>4｜Hong Kong：註冊與教育</h3>
+        <ul>
+          <li><strong>RSW：</strong>Registered Social Worker，註冊社會工作者。</li>
+          <li><strong>SWRB：</strong>Social Workers Registration Board，社會工作者註冊局。</li>
+          <li><strong>Cap. 505：</strong>Social Workers Registration Ordinance。</li>
+          <li>講義指出「social worker」是受法律保障的稱銜。</li>
+          <li><strong>PCS：</strong>Principles, Criteria and Standards for Recognising Qualifications in Social Work。</li>
+          <li>PCS用於社工學歷認可；完成認可學歷不等於自動完成註冊。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>5｜Public image與統計</h3>
+        <ul>
+          <li><strong>Beidouxing《北斗星》：</strong>1976年、TVB、社工公眾形象。</li>
+          <li><strong>Baby P：</strong>講義提出討論題；可連結兒童保護、問責及跨專業協作，但所提供文字沒有事件詳情。</li>
+          <li>按講義，<strong>2026年8月28日</strong>有<strong>30,069名RSWs</strong>。</li>
+          <li>同一日期，女性佔<strong>67.59%</strong>。</li>
+          <li>BSW或以上學歷比例：所提供文字<strong>沒有答案</strong>。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>6｜Salary and funding</h3>
+        <ul>
+          <li>講義列政府薪級起點：<strong>Degree → MPS 16</strong>。</li>
+          <li><strong>Sub-degree → MPS 9</strong>。</li>
+          <li>學位例子：BSSSW、MSW；副學位例子：社工副學士、高級文憑。</li>
+          <li><strong>Not all NGOs follow MPS：</strong>不是所有NGO都按政府薪級表支薪。</li>
+          <li><strong>LSGSS：</strong>Lump Sum Grant Subvention System，整筆撥款津助制度。</li>
+          <li>薪級是講義所列情境，不是所有社工職位的薪酬保證。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>7｜Employee / Private practitioner</h3>
+        <ul>
+          <li><strong>Employee：</strong>薪金、機構規則、相對穩定。</li>
+          <li><strong>Private practitioner：</strong>服務收費、較自主、受市場需求影響。</li>
+          <li>香港多數社工以受僱形式工作。</li>
+          <li><strong>Both are regulated：</strong>受僱與私人執業社工都受專業規管。</li>
+          <li>工作自主不等於免除專業責任。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>8｜Sectors and settings</h3>
+        <ul>
+          <li>三個界別：<strong>Government、NGO、Market</strong>。</li>
+          <li><strong>Primary setting：</strong>社工／福利服務是機構核心業務。</li>
+          <li><strong>Secondary setting：</strong>機構核心業務不是社工，社工提供支援，例如學校、醫院。</li>
+          <li>Secondary不表示較低級或不重要。</li>
+          <li>跨專業協作須處理角色理解、目標差異及資料分享界線。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>9｜Generalist / Specialist</h3>
+        <ul>
+          <li><strong>Generalist：</strong>廣泛基礎能力，能處理不同需要及介入層次。</li>
+          <li><strong>Specialist：</strong>特定領域、對象或方法的深入專長。</li>
+          <li>完成MSW不代表自動成為所有領域的專家。</li>
+          <li>講義就畢業後定位提出問題；指定答案應以課堂說明為準。</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>10｜Supervision</h3>
+        <ul>
+          <li><strong>Administrative：</strong>行政，工作安排、程序及責任管理。</li>
+          <li><strong>Supportive：</strong>支持，協助處理壓力及情緒負擔。</li>
+          <li><strong>Educational：</strong>教育，提升技能、知識及判斷。</li>
+          <li>督導有監察及評核職能，評核可能影響續約及薪酬。</li>
+          <li>守則練習涉及私人執業及督導／教育者與學生關係，具體條文需另讀指定文件。</li>
+        </ul>
+      </article>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h2>容易混淆的四組</h2>
+      <ul>
+        <li><strong>PCS vs 七項關係原則：</strong>前者是學歷認可標準；後者是助人關係原則。</li>
+        <li><strong>Sector vs Setting：</strong>前者問政府／NGO／市場；後者問機構核心業務。</li>
+        <li><strong>Private practice vs No regulation：</strong>私人執業同樣受規管。</li>
+        <li><strong>Recognized qualification vs Registration：</strong>符合學歷要求不等於自動取得註冊。</li>
+      </ul>
+      <button onclick="window.print()">列印／另存筆記PDF</button>
+    </div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2>
+      <p id="resultSummary"></p>
+      <p class="muted small">紀錄為各題最新答案。重做答對後，該題會從「目前錯題」移除；不保留每次作答歷史。</p>
+      <div class="row">
+        <button id="reviewWrongBtn" class="primary">重溫目前錯題</button>
+        <button id="exportBtn">匯出紀錄JSON</button>
+        <button id="resetBtn">清除全部紀錄</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>目前錯題清單</h3>
+      <div id="wrongList"></div>
+    </div>
+  </section>
+  <footer class="footer">
+    題庫版本：Lecture 1 · 50 MC · v1。依據使用者提供的SS5117 Lecture 1（2026）文字。
+    本頁不是官方考試或專業資格評核。無外部字型、程式庫或網絡題庫依賴。
+    網頁已開啟後可繼續作答，但GitHub Pages不保證無網絡時能重新開啟；下載完整HTML到裝置可作本地使用，實際開啟方式視裝置而定。
+    清除瀏覽資料或使用私密模式可能令進度消失，紀錄不會自動同步到其他裝置。
+    請坐好或停下來才使用，不要在過馬路或駕駛時溫習。
+  </footer>
+</main>
+<script>
+"use strict";
+// Each item: topic, English question, four English options, correct index (0–3), Traditional Chinese explanation.
+const TOPICS={
+  professional:"專業身分與界線",
+  global:"全球社工定義",
+  hk:"香港形象、註冊與教育",
+  salary:"薪酬與資助",
+  employment:"工作模式與界別",
+  setting:"服務場域",
+  supervision:"通才、專才與督導"
+};
+const RAW=[
+  ["professional","Which statement best distinguishes professional social work from volunteering?",
+    ["Social work requires only goodwill.","Formal social work posts usually involve professional qualifications, accountability and paid employment.","Volunteers cannot contribute to welfare services.","Social workers never work outside office hours."],1,
+    "講義強調社工是職業及專業，正式職位通常涉及註冊資格、受薪工作及專業責任。這不代表義工沒有貢獻。"],
+  ["professional","Which description of social work employment is consistent with the lecture?",
+    ["Every post is permanent.","Social workers have no career development opportunities.","Posts may be contractual or long-term, with opportunities for career development.","All social workers work identical office hours."],2,
+    "講義列出合約或長期職位、晉升及事業發展機會。不同服務場域也可能需要非固定工時。"],
+  ["professional","What does 'Help others help themselves' most directly emphasise?",
+    ["Supporting people's capacity to address their own needs.","Providing cash as the only intervention.","Making every decision for clients.","Removing all professional support immediately."],0,
+    "助人自助強調提升案主的能力及自主性，不是替案主包辦，也不是立即撤走支援。"],
+  ["professional","Which statement best reflects the claim that social workers are not merely welfare providers?",
+    ["Social workers must refuse all financial assistance requests.","Financial aid is unrelated to social work.","Social work is limited to distributing benefits.","Social work includes support and interventions beyond welfare payments."],3,
+    "社工可處理經濟需要，但工作不限於派錢，亦涉及能力、關係、資源及社會環境。"],
+  ["professional","A client asks a current social worker to begin a romantic relationship. What is the most appropriate response?",
+    ["Accept if both parties consent.","Maintain professional boundaries and address the request appropriately.","Accept outside working hours.","Treat the relationship as unrelated to professional ethics."],1,
+    "這是專業界線的應用題。與現有案主約會涉及權力不對等及倫理風險，私人時間或雙方同意不能消除這些問題。"],
+  ["professional","Which factor helps explain why a worker–client relationship is not simply a friendship?",
+    ["Clients can never feel trust.","Social workers must be emotionally cold.","The relationship involves professional roles, responsibilities and unequal power.","Friends and social workers have identical obligations."],2,
+    "專業關係有特定目的、責任及權力差異。維持界線不等於冷漠，也不妨礙信任。"],
+  ["professional","What does professional liability imply for social workers?",
+    ["They may be held accountable for their professional conduct.","Their conduct is regulated only by personal preference.","Agency employment removes individual responsibility.","Only private practitioners have professional obligations."],0,
+    "社工承擔專業責任，不會因受僱於機構便免除個人責任；私人執業也同樣受規管。"],
+  ["professional","Which statement about working hours is supported by the lecture?",
+    ["Social workers never work evenings.","Every social work post has the same schedule.","Non-regular hours prove that a post is not professional.","Some settings and client groups require non-regular working hours."],3,
+    "講義指出社工常可能需要非固定工時，尤其在某些場域或服務特定案主群體時。"],
+  ["global","According to the global definition, social work is:",
+    ["Only an academic discipline.","Both a practice-based profession and an academic discipline.","Only unpaid community service.","A profession without a theoretical foundation."],1,
+    "全球定義同時指出社工是實踐為本的專業及學術學科，實務與知識基礎並存。"],
+  ["global","Which set of aims appears in the global definition?",
+    ["Profit maximisation, competition and surveillance.","Uniformity, obedience and dependency.","Social change and development, social cohesion, empowerment and liberation.","Financial aid alone, with no social change."],2,
+    "定義列明社會改變及發展、社會凝聚，以及人的充權與解放。"],
+  ["global","Which is a central principle in the global definition?",
+    ["Social justice.","Organisational profit above all else.","Cultural uniformity.","Unquestioning obedience."],0,
+    "社會公義是核心原則之一；其他包括人權、集體責任及尊重多元差異。"],
+  ["global","Which combination contains only central principles from the global definition?",
+    ["Human rights, market dominance and cultural uniformity.","Social cohesion, profit and obedience.","Individual blame, competition and standardisation.","Human rights, collective responsibility and respect for diversities."],3,
+    "三者均屬定義的核心原則。Social cohesion主要在此定義中作為社工推動的目標，而非取代所列原則。"],
+  ["global","A worker challenges a rule that unfairly excludes people with disabilities from services. Which principle is most directly illustrated?",
+    ["Cultural uniformity.","Social justice.","Profit maximisation.","Avoidance of structural issues."],1,
+    "挑戰不公平的服務規則，最直接體現社會公義；同時也可能涉及人權。這是一道原則應用題。"],
+  ["global","Which statement best reflects respect for diversities?",
+    ["All clients should adopt the worker's culture.","Differences should be ignored in every assessment.","Different identities and circumstances should be recognised and respected.","One cultural perspective is sufficient for all practice."],2,
+    "尊重多元差異要求理解不同身分、文化及處境，不是迫使所有案主符合社工的標準。"],
+  ["global","Which knowledge base is explicitly included in the global definition?",
+    ["Social work theories, social sciences, humanities and indigenous knowledges.","Only personal experience.","Only biomedical knowledge.","Only administrative procedures."],0,
+    "四項均在講義引述的全球定義中出現，不能把社工知識縮減為個人經驗或單一學科。"],
+  ["global","The phrase 'engages people and structures' means that social work:",
+    ["Focuses only on individual motivation.","Avoids policies and institutions.","Addresses structures but never individual needs.","Works with people and with social arrangements affecting their lives."],3,
+    "社工既處理人的需要，也處理影響生活的制度、政策及環境。個人與結構不是二選一。"],
+  ["global","A worker provides job-search support and also advocates against discriminatory recruitment rules. This best illustrates:",
+    ["A rejection of direct practice.","Engagement with both people and structures.","Welfare payments as the sole intervention.","A purely individual explanation of unemployment."],1,
+    "求職支援屬於協助個人；挑戰歧視招聘規則涉及結構。兩者結合符合全球定義。"],
+  ["global","Which statement most clearly contradicts the global definition?",
+    ["Social work draws on theory.","Social work seeks to enhance wellbeing.","Social work should address only personal faults and ignore social structures.","Social work promotes empowerment."],2,
+    "全球定義明確提及people and structures，因此只歸咎個人、忽略結構是不完整且相違的理解。"],
+  ["global","Which action best illustrates empowerment?",
+    ["Helping clients understand options and participate in decisions affecting them.","Making clients dependent on the worker.","Replacing clients' goals with the worker's preferences.","Excluding clients from planning."],0,
+    "充權涉及增加理解、參與及影響自身生活的能力，而非造成依賴或剝奪參與。"],
+  ["global","Which outcome is explicitly included in the final part of the global definition?",
+    ["Guaranteed organisational profit.","Elimination of every disagreement.","Replacement of all community knowledge.","Addressing life challenges and enhancing wellbeing."],3,
+    "定義最後指出社工與人及結構工作，以回應生活挑戰並提升福祉。"],
+  ["hk","According to the lecture, Beidouxing was:",
+    ["A registration examination introduced in 1976.","A TVB drama produced in 1976 portraying social work.","A government salary scheme.","An international code of ethics."],1,
+    "《北斗星》是1976年TVB製作的電視劇，講義用它說明社工的公眾形象。"],
+  ["hk","Why is Beidouxing discussed in this lecture?",
+    ["It established the PCS.","It replaced social worker registration.","It helped portray social work during the development of professionalisation in Hong Kong.","It introduced the Lump Sum Grant."],2,
+    "講義把《北斗星》放在社工專業化及公眾形象的脈絡中，並非註冊、學歷認可或津助制度。"],
+  ["hk","What does RSW stand for?",
+    ["Registered Social Worker.","Regional Service Welfare.","Recognised Social Workplace.","Registered Student Worker."],0,
+    "RSW是Registered Social Worker，即註冊社會工作者。"],
+  ["hk","Which body regulates the social work profession in Hong Kong according to the lecture?",
+    ["TVB.","Every employer independently, without professional oversight.","CSWE acting as Hong Kong's registration authority.","The Social Workers Registration Board."],3,
+    "SWRB是香港社會工作者註冊局。CSWE並不是香港的社工註冊機構。"],
+  ["hk","Which statement about the title 'social worker' follows the lecture?",
+    ["Anyone may use it merely because they provide help.","It is a protected title, and improper unregistered use may have legal consequences.","Only private practitioners need registration.","Possessing any social science degree automatically authorises its use."],1,
+    "講義強調稱銜受法律保障，不當使用可能涉及法律責任。熱心助人或持有一般社會科學學位並不等於註冊。"],
+  ["hk","Which distinction is made in the lecture about social work in Hong Kong?",
+    ["There is no legal framework because definitions vary.","A universal definition and legal registration are identical.","There may be no single agreed definition of social work, while an ordinance provides a legal framework for registration.","Employers alone decide who is legally registered."],2,
+    "專業概念是否有單一定義，與法律如何處理註冊，是不同問題。缺乏單一共識不代表沒有法律規管。"],
+  ["hk","What is the main role of the PCS discussed in the lecture?",
+    ["Setting principles, criteria and standards for recognising social work qualifications.","Listing Biestek's seven casework relationship principles.","Setting every NGO's salary.","Ranking television portrayals of social workers."],0,
+    "PCS是社工學歷認可的原則、準則及標準，不是七項個案工作關係原則，也不是薪酬制度。"],
+  ["hk","Which statement about recognised social work education is most accurate?",
+    ["All social science programmes are automatically recognised.","Graduation automatically completes every registration requirement.","Universities can disregard the PCS.","Providers must comply with SWRB standards for relevant qualifications to meet recognition requirements."],3,
+    "講義指出課程須符合SWRB的PCS。符合認可學歷要求，不等於已自動完成全部註冊程序及要求。"],
+  ["hk","Which statement correctly reports the lecture's dated statistics?",
+    ["On 28 August 2026, there were 30,069 RSWs and women made up 67.59%.","The female percentage is also the percentage holding a BSW or above.","The figures are permanent and never require a date.","The lecture supplies the percentage holding a BSW or above."],0,
+    "講義提供2026年8月28日的RSW人數30,069及女性比例67.59%，但未提供BSW或以上學歷比例。兩種比例不可混用。"],
+  ["salary","According to the lecture's government pay-scale example, degree holders start at:",
+    ["MPS Point 9.","MPS Point 16.","MPS Point 30.","The same point in every private company."],1,
+    "講義列學位持有人起點為MPS 16。這是講義中的政府薪級例子，不是所有社工職位的普遍保證。"],
+  ["salary","According to the lecture's government pay-scale example, sub-degree holders start at:",
+    ["MPS Point 16.","MPS Point 20.","MPS Point 9.","An automatically negotiated private-practice fee."],2,
+    "講義列副學位持有人起点為MPS 9，包括社工副學士及高級文憑等例子。"],
+  ["salary","Which pair matches the qualification examples given in the lecture?",
+    ["Degree: BSSSW or MSW; sub-degree: associate qualification or Higher Diploma in Social Work.","Degree: Higher Diploma; sub-degree: MSW.","Degree: volunteering certificate; sub-degree: BSSSW.","Degree and sub-degree are identical categories."],0,
+    "講義將BSSSW、MSW放在學位類別；社工副學士及高級文憑放在副學位類別。此處分類不表示學士與碩士是同一學術層級。"],
+  ["salary","Which salary claim should be rejected?",
+    ["Some NGOs have different employment arrangements.","The lecture gives government pay-scale examples.","Funding arrangements can affect organisational employment decisions.","Every NGO must pay every social worker exactly according to the government MPS."],3,
+    "講義明確指出不是所有NGO跟隨政府MPS，因此不能把政府薪級當作所有機構的必然安排。"],
+  ["salary","What does LSGSS stand for?",
+    ["Local Social Graduate Salary Standard.","Lump Sum Grant Subvention System.","Legal Social Guidance and Supervision Scheme.","Long Service Government Salary Scale."],1,
+    "LSGSS是Lump Sum Grant Subvention System，即整筆撥款津助制度。"],
+  ["salary","Which distinction between MPS and LSGSS is most appropriate?",
+    ["Both terms refer to a social work degree.","LSGSS is a registration title.","MPS concerns a pay scale; LSGSS concerns a funding/subvention system.","MPS is a casework relationship principle."],2,
+    "MPS是總薪級表概念；LSGSS是津助制度概念。兩者互有政策脈絡，但並不是同一制度名稱。"],
+  ["employment","How do most social workers practise in Hong Kong according to the lecture?",
+    ["As employees within organisations.","Only as self-employed practitioners.","Only as unpaid volunteers.","Only as university researchers."],0,
+    "講義指出香港多數社工在組織內以受僱身分工作，私人執業相對少見。"],
+  ["employment","Which pairing best describes employee and private-practitioner income?",
+    ["Employee: client fees only; private practitioner: guaranteed government salary.","Both always receive an identical salary.","Neither may receive payment.","Employee: salary; private practitioner: fees."],3,
+    "講義的比較是受僱者領薪金，私人執業者收取服務費。這是一般工作模式比較，不是所有個別安排的完整描述。"],
+  ["employment","Which statement about professional regulation is correct?",
+    ["Only employees are regulated.","Both employees and private practitioners are subject to professional regulation.","Only private practitioners are regulated.","Self-employment removes professional obligations."],1,
+    "兩種工作模式都受專業規管。自主或獨立不等於豁免專業責任。"],
+  ["employment","Which feature is associated with private practice in the lecture?",
+    ["No need for professional standards.","Guaranteed stability regardless of demand.","Greater autonomy together with exposure to market demand.","Automatic exemption from registration."],2,
+    "講義將私人執業與自主、獨立及市場需求連結；市場風險與專業責任不會因自主性而消失。"],
+  ["employment","Which three sectors are identified in the lecture?",
+    ["Government, NGO and market.","Primary, secondary and tertiary.","Administrative, supportive and educational.","Individual, group and family only."],0,
+    "三個工作界別是Government、NGO、Market。Primary／Secondary是場域分類；行政／支持／教育則是督導功能。"],
+  ["setting","What defines a primary social work setting?",
+    ["It employs the largest number of staff.","It is always a government department.","It is located in a primary school.","Social work or social welfare service is the organisation's core business."],3,
+    "Primary setting看的是核心業務是否社工／福利服務，不是員工人數、政府身分或學校年級。"],
+  ["setting","Why is a school commonly described as a secondary social work setting?",
+    ["School social workers are less professional.","Education is the core business, while social work provides a supporting function.","Schools cannot employ registered social workers.","School social work has no professional responsibilities."],1,
+    "學校以教育為核心，社工在其中提供支援。因此屬secondary setting，而不是指社工專業地位較低。"],
+  ["setting","A hospital employs social workers to support patients and families. How is this setting most appropriately classified?",
+    ["A primary setting because all work with people is social work.","An unregulated setting.","A secondary setting because healthcare is the core business.","A market sector in every case."],2,
+    "醫院核心是醫療服務，社工提供支援，因此屬secondary setting。單憑醫院這一場域，不能一概判定為市場界別。"],
+  ["setting","Which situation illustrates a possible challenge in a secondary setting?",
+    ["Different professions have different priorities and understandings of the social worker's role.","Professional boundaries are automatically unnecessary.","Only one profession is ever involved.","Social workers no longer need to consider confidentiality."],0,
+    "這是講義討論題的延伸：跨專業場域可能出現目標及角色理解差異，需要協作及清楚說明社工的觀點。"],
+  ["setting","Which question best distinguishes sector from setting?",
+    ["Sector asks about case severity; setting asks about salary.","Sector and setting are interchangeable.","Setting asks whether a worker is registered.","Sector asks whether an organisation belongs to government, NGO or market; setting asks whether welfare is its core business."],3,
+    "界別是政府／NGO／市場；場域是社工福利是否核心業務。兩條分類軸不能互相取代。"],
+  ["supervision","Which distinction best describes generalist and specialist practice?",
+    ["Generalists have no training; specialists need no ethics.","Generalists have broad practice foundations; specialists have deeper expertise in a particular area.","All MSW graduates are experts in every service area.","Specialists cannot work directly with clients."],1,
+    "Generalist指廣泛基礎能力；Specialist指特定領域的深入專長。完成學位不等於自動精通所有領域。此題屬概念補充。"],
+  ["supervision","Which three functions of supervision are listed in the lecture?",
+    ["Legal, commercial and medical.","Individual, group and community.","Administrative, supportive and educational.","Government, NGO and market."],2,
+    "督導三功能是Administrative、Supportive、Educational，即行政、支持及教育。"],
+  ["supervision","A supervisor assigns duties and monitors compliance with agency procedures. Which function is most directly illustrated?",
+    ["Administrative.","Supportive.","Educational only.","Private practice."],0,
+    "工作分派、程序及責任管理最直接屬行政性督導。督導也可能兼具其他功能，但本題問最直接的一項。"],
+  ["supervision","A supervisor helps a worker process work-related stress and emotional strain. Which function is most directly illustrated?",
+    ["Administrative appraisal only.","Market regulation.","Qualification recognition.","Supportive."],3,
+    "協助處理工作壓力及情緒負擔，最直接屬支持性督導。不是指督導替代所有心理治療或其他支援。"],
+  ["supervision","A supervisor reviews an interview and helps a worker improve assessment skills. Which function is most directly illustrated?",
+    ["Supportive only.","Educational.","Salary determination.","Programme recognition."],1,
+    "透過回顧實務提升評估知識、技能及判斷，最直接屬教育性督導。"]
+];
+const questions=RAW.map((r,i)=>({id:i+1,topic:r[0],q:r[1],options:r[2],answer:r[3],explanation:r[4]}));
+const KEY="ss5117_lecture1_mc_v1";
+const $=id=>document.getElementById(id);
+let state={answers:{},large:false,lastId:1};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    state.lastId=Number(saved.lastId)||1;
+    if(saved.answers&&typeof saved.answers==="object"){
+      questions.forEach(q=>{
+        const v=saved.answers[q.id];
+        if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+      });
+    }
+  }
+}catch(e){storageOK=false;}
+let activeIds=questions.map(q=>q.id);
+let position=Math.max(0,activeIds.indexOf(state.lastId));
+function hasAnswer(q){return Object.prototype.hasOwnProperty.call(state.answers,q.id);}
+function isWrong(q){return hasAnswer(q)&&state.answers[q.id]!==q.answer;}
+function store(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("storageStatus").textContent=storageOK
+    ?"紀錄只保存在本瀏覽器，不會自動跨裝置同步。"
+    :"瀏覽器無法儲存紀錄；目前仍可作答，建議匯出紀錄。";
+}
+function showView(view){
+  ["practice","notes","results"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const selected=b.dataset.view===view;
+    b.classList.toggle("active",selected);
+    b.setAttribute("aria-pressed",String(selected));
+  });
+  if(view==="results")renderResults();
+}
+function stats(){
+  const answered=questions.filter(hasAnswer).length;
+  const correct=questions.filter(q=>hasAnswer(q)&&state.answers[q.id]===q.answer).length;
+  $("answeredStat").textContent=answered+"/50";
+  $("correctStat").textContent=correct;
+  $("wrongStat").textContent=answered-correct;
+  $("accuracyStat").textContent=answered?Math.round(correct/answered*100)+"%":"—";
+  const done=activeIds.filter(id=>hasAnswer(questions[id-1])).length;
+  $("scopeProgress").max=Math.max(activeIds.length,1);
+  $("scopeProgress").value=done;
+  $("scopeLabel").textContent="目前範圍："+activeIds.length+"題 · 已答 "+done+"題 · 未答 "+(activeIds.length-done)+"題";
+}
+function buildScope(shuffle=false){
+  const topic=$("topicFilter").value,filter=$("statusFilter").value;
+  activeIds=questions.filter(q=>
+    (topic==="all"||q.topic===topic)&&
+    (filter==="all"||(filter==="unanswered"&&!hasAnswer(q))||(filter==="wrong"&&isWrong(q)))
+  ).map(q=>q.id);
+  if(shuffle){
+    for(let i=activeIds.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [activeIds[i],activeIds[j]]=[activeIds[j],activeIds[i]];
+    }
+  }
+  position=0;renderQuestion();
+}
+function el(tag,text,className){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(className)e.className=className;
+  return e;
+}
+function renderQuestion(){
+  stats();
+  const card=$("questionCard");card.replaceChildren();
+  if(!activeIds.length){
+    card.append(el("h2","目前沒有符合條件的題目"));
+    card.append(el("p","可更改課題或溫習範圍；錯題及未答題會按最新紀錄篩選。","muted"));
+    const b=el("button","顯示全部題目","primary");
+    b.onclick=()=>{$("topicFilter").value="all";$("statusFilter").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),activeIds.length-1);
+  const q=questions[activeIds[position]-1];
+  state.lastId=q.id;store();
+  card.append(el("span",TOPICS[q.topic],"badge"));
+  card.append(el("span","範圍內 "+(position+1)+" / "+activeIds.length+" · 題庫 #"+q.id,"badge"));
+  const heading=el("h2",q.q,"question");heading.id="questionTitle";card.append(heading);
+  const options=el("div",undefined,"options");
+  options.setAttribute("role","group");
+  options.setAttribute("aria-labelledby","questionTitle");
+  const answered=hasAnswer(q);
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(answered){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.id])b.classList.add("chosen");
+      if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      const status=i===q.answer?"（正確答案）":i===state.answers[q.id]?"（你的答案，答錯）":"";
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+status);
+    }
+    b.onclick=()=>{state.answers[q.id]=i;store();renderQuestion();};
+    options.append(b);
+  });
+  card.append(options);
+  const feedback=el("div");
+  feedback.setAttribute("aria-live","polite");
+  if(answered){
+    const correct=state.answers[q.id]===q.answer;
+    feedback.className="feedback "+(correct?"good":"bad");
+    feedback.append(el("strong",correct?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"));
+    feedback.append(el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];store();renderQuestion();};
+    feedback.append(retry);
+  }else{
+    feedback.className="muted small";
+    feedback.append(el("p","選擇一個最佳答案。作答後會顯示英文答案及中文解說。"));
+  }
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===activeIds.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===activeIds.length-1){showView("results");window.scrollTo({top:0,behavior:"smooth"});}
+    else{position++;renderQuestion();focusQuestion();}
+  };
+  nav.append(previous,next);card.append(nav);
+  if($("statusFilter").value!=="all"){
+    card.append(el("p","此輪題目清單會保持不變，方便連續溫習。按「更新篩選」才按最新答案重建清單。","muted small"));
+  }
+}
+function focusQuestion(){
+  const h=$("questionTitle");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function renderResults(){
+  const answered=questions.filter(hasAnswer).length;
+  const wrong=questions.filter(isWrong);
+  const correct=answered-wrong.length;
+  $("resultSummary").textContent="全題庫共50題。已答 "+answered+"題，答對 "+correct+"題，答錯 "+wrong.length+"題，未答 "+(50-answered)+"題。";
+  const list=$("wrongList");list.replaceChildren();
+  if(!wrong.length){list.append(el("p",answered?"目前沒有錯題。可繼續完成未答題。":"尚未作答。請先到MC練習。","muted"));return;}
+  wrong.forEach(q=>{
+    const item=el("div",undefined,"review-item");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic]));
+    item.append(el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topicFilter").value="all";$("statusFilter").value="all";
+      activeIds=questions.map(x=>x.id);position=q.id-1;
+      showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+Object.entries(TOPICS).forEach(([key,label])=>{
+  const option=el("option",label);option.value=key;$("topicFilter").append(option);
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("topicFilter").onchange=()=>buildScope();
+$("statusFilter").onchange=()=>buildScope();
+$("shuffleBtn").onclick=()=>buildScope(true);
+$("originalBtn").onclick=()=>buildScope(false);
+$("refreshBtn").onclick=()=>buildScope(false);
+$("reviewWrongBtn").onclick=()=>{
+  $("topicFilter").value="all";$("statusFilter").value="wrong";
+  showView("practice");buildScope();focusQuestion();
+};
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();store();};
+$("resetBtn").onclick=()=>{
+  if(!confirm("確定清除全部50題的作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.lastId=1;store();
+  $("topicFilter").value="all";$("statusFilter").value="all";
+  buildScope();renderResults();
+};
+$("exportBtn").onclick=()=>{
+  const data={
+    quiz:"SS5117 Lecture 1",version:"v1",exportedAt:new Date().toISOString(),
+    answered:questions.filter(hasAnswer).length,
+    records:questions.filter(hasAnswer).map(q=>({
+      id:q.id,topic:TOPICS[q.topic],question:q.q,
+      selected:"ABCD"[state.answers[q.id]],correctAnswer:"ABCD"[q.answer],
+      isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+    }))
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SS5117-Lecture1-records.json";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if(questions.length!==50)throw new Error("Expected exactly 50 questions.");
+applyFont();renderQuestion();
+</script>
+</body>
+</html>
