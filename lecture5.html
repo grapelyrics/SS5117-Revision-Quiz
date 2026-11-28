@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b50">
+<title>SS5117 Lecture 5｜Ecological Perspective</title>
+<style>
+:root{--bg:#f3f7f6;--ink:#19342e;--muted:#526b64;--main:#245b50;--line:#d6e4de;--good:#16643d;--bad:#a33039}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+header{background:var(--main);color:white;padding:25px 18px}
+.wrap{max-width:1000px;margin:auto}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;margin:0 0 9px}
+h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.08rem;margin:10px 0}
+header p{margin:5px 0;color:#e1f0ea}
+main{padding:18px 16px 45px}
+button,select,input{font:inherit}
+button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}
+button:disabled{cursor:default;opacity:.65}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+.primary,.tab.active{background:var(--main);border-color:var(--main);color:white}
+.row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.tabs{margin-bottom:14px}.tabs button{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.notice{background:#fff7e5;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+.stat strong{display:block;color:var(--main);font-size:1.4rem}.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.92rem;font-weight:650}
+select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+progress{width:100%;height:12px;accent-color:var(--main)}
+.badge{display:inline-block;background:#eaf3ee;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+.question{font-size:1.2rem;line-height:1.65;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+.letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf3ef;text-align:center;font-weight:700}
+.option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+.option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+.option.selected .letter{background:var(--main);color:white}
+.feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;background:#edf5f1;margin-top:17px}
+.feedback.good{border-color:var(--good);background:#edf8f1}
+.feedback.bad{border-color:var(--bad);background:#fff2f1}
+.feedback p{margin:8px 0}
+.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:35px}
+.en{font-weight:650;color:#245b50}.zh{margin:6px 0 14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}
+th{background:#eef5f0}
+ul,ol{padding-left:23px}li{margin:7px 0}
+.review{border-top:1px solid var(--line);padding:14px 0}.review p{margin:7px 0}
+.large{font-size:1.13rem}.large .question{font-size:1.5rem}
+[hidden]{display:none!important}
+footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+@media(max-width:620px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr}
+  .card{padding:16px}.question{font-size:1.12rem}.navigation button{flex:1}th,td{padding:8px}
+}
+@media print{
+  header{background:white;color:black}header p{color:black}
+  nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}
+  body{background:white}.card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SS5117 Lecture 5｜Ecological Perspective</h1>
+  <p>The Ecological Perspective &amp; Three Levels of Intervention</p>
+  <p>Kwan Chi Kin · 2026 · 中英筆記＋40題英文MC＋中文解說</p>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="溫習頁面">
+    <button class="tab" data-view="practice">40題MC</button>
+    <button class="tab" data-view="notes">中英重點筆記</button>
+    <button class="tab" data-view="application">案例與比較</button>
+    <button class="tab" data-view="records">紀錄／錯題</button>
+  </nav>
+  <div class="row" id="toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+  <section class="stats" aria-label="全部40題統計">
+    <div class="stat"><strong id="answered">0/40</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <h2>Lecture 5｜40題MC</h2>
+      <div class="filters">
+        <label>課題<select id="topic"></select></label>
+        <label>範圍<select id="scope">
+          <option value="all">全部題目</option>
+          <option value="unanswered">未作答</option>
+          <option value="wrong">目前錯題</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffle">隨機排序</button>
+        <button id="ordered">原本次序</button>
+        <button id="refresh">更新篩選</button>
+      </div>
+      <p class="small muted">每題選擇後揭示答案及中文解說，可重新作答。統計是每題最新答案，不是首次作答的模擬考分數。</p>
+      <progress id="progress" value="0" max="40" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeText" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">
+      自製溫習題，並非老師原題。概念及自製情境均以所提供講義為基礎。
+      「補充理解」標籤代表投影片只列名稱或問題，而本頁提供標準概念解釋及延伸應用。
+      未取得影片及圖片內容不設事實猜測題。
+    </div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>Lecture 5｜中英對照重點</h2>
+      <p><strong>Person-in-environment → Systems → Three key concepts → Generalist practice → Three intervention levels</strong></p>
+      <p>環境中的人 → 系統 → 三個概念 → 通才實務 → 三個介入層次。</p>
+      <div class="row noprint">
+        <button onclick="startPractice()" class="primary">開始40題MC</button>
+        <button onclick="expandAll()">展開全部</button>
+        <button onclick="collapseAll()">收起全部</button>
+        <button onclick="printSection('notes')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋筆記<input id="noteSearch" type="search" placeholder="例如 equilibrium、micro、醫療"></label>
+    </div>
+    <div id="noteList"></div>
+  </section>
+
+  <section id="application" hidden>
+    <div class="card">
+      <h2>案例與比較｜理解後再判斷MC</h2>
+      <div class="notice small">以下為自製概念應用，不是《鏗鏘集：掌聲過後》或其他影片人物的已核實資料。</div>
+      <button class="noprint" onclick="printSection('application')">列印／另存本頁PDF</button>
+    </div>
+
+    <div class="card">
+      <h3>Case A｜殘疾人士求職遇到障礙</h3>
+      <p class="en">A job seeker has relevant skills but encounters inaccessible recruitment and inflexible workplace arrangements.</p>
+      <p>求職者具相關技能，但招聘程序不便使用，工作安排亦缺乏彈性。</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>層次</th><th>可考慮的介入</th><th>主要改變目標</th></tr></thead>
+        <tbody>
+          <tr><td>Micro</td><td>個別求職、情緒及選擇支援。</td><td>個人的應對與行動能力。</td></tr>
+          <tr><td>Mezzo</td><td>與某僱主檢視招聘及工作調適。</td><td>特定組織的程序及環境。</td></tr>
+          <tr><td>Macro</td><td>倡議跨行業或社會層面的共融制度。</td><td>較大規模政策及制度。</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Ecological view：</strong>不是只問「他有甚麼缺陷」，也問「環境及互動有甚麼障礙」。</p>
+      <p><strong>Role vs level：</strong>Advocate是角色，不是介入層次。為個人爭取安排與倡議整體制度，可以涉及不同層次。</p>
+    </div>
+
+    <div class="card">
+      <h3>Case B｜家庭一方長期過度承擔</h3>
+      <p class="en">One partner becomes unable to manage usual duties; the other takes over most responsibilities.</p>
+      <p>一方暫時無法履行原有職責，另一方承擔大部分責任。</p>
+      <ul>
+        <li><strong>Wholeness：</strong>理解整個家庭的運作，不只是分別評估兩人的症狀。</li>
+        <li><strong>Relationship：</strong>檢視角色、回應及互動模式。</li>
+        <li><strong>Equilibrium：</strong>另一方的補位可能維持平衡，但代價是疲憊。</li>
+      </ul>
+      <p><strong>介入提醒：</strong>原有壓力減少後，仍須跟進角色重新分配及承擔者的狀況；不能假設外在危機結束便人人恢復。</p>
+    </div>
+
+    <div class="card">
+      <h3>三個系統概念的快速分辨</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th>概念</th><th>題幹線索</th><th>常見誤解</th></tr></thead>
+        <tbody>
+          <tr><td>Wholeness</td><td>整體、互動後形成的特徵、部分相加不足。</td><td>只列出各人的資料就是整體評估。</td></tr>
+          <tr><td>Relationship</td><td>互相影響、互動模式、人與環境interface。</td><td>只找單一原因，或只指友好關係。</td></tr>
+          <tr><td>Equilibrium</td><td>一部分改變、其他部分補位、維持平衡。</td><td>穩定一定健康，或系統永不改變。</td></tr>
+        </tbody>
+      </table></div>
+      <p>同一案例可能涉及三者。MC問<strong>“most directly”</strong>時，選最符合題幹強調機制的概念。</p>
+    </div>
+
+    <div class="card">
+      <h3>Medical model vs Social model｜補充理解</h3>
+      <div class="tablewrap"><table>
+        <thead><tr><th></th><th>Medical model</th><th>Social model</th></tr></thead>
+        <tbody>
+          <tr><th>主要焦點</th><td>個人損傷、健康及功能限制。</td><td>社會、環境及制度障礙。</td></tr>
+          <tr><th>常見行動</th><td>治療、復康、功能支援。</td><td>移除障礙、共融、合理調適。</td></tr>
+          <tr><th>不應推導</th><td>所有困難都只由個人造成。</td><td>醫療或復康需要都不存在。</td></tr>
+        </tbody>
+      </table></div>
+      <p>生態觀點可同時考慮健康需要與環境障礙；不用把兩者當作只能選一個。</p>
+    </div>
+
+    <div class="card">
+      <h3>MC判斷三個步驟</h3>
+      <ol>
+        <li><strong>What is being asked?</strong>問概念、層次、方法，還是角色？</li>
+        <li><strong>What is the main change target?</strong>主要改變個人、特定組織，還是較大制度？</li>
+        <li><strong>What mechanism is emphasized?</strong>強調整體、互動，還是重新平衡？</li>
+      </ol>
+      <p>不要只憑「小組」「社區」「倡議」或参加人數，機械判定介入層次。</p>
+    </div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2>
+      <div id="recordSummary"></div>
+      <p class="small muted">重做答對後會從「目前錯題」移除；不保存每次作答歷史，不跨裝置同步。</p>
+      <div class="row">
+        <button id="reviewWrong" class="primary">重溫全部錯題</button>
+        <button id="export">匯出JSON紀錄</button>
+        <button id="reset">清除全部紀錄</button>
+      </div>
+    </div>
+    <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+  </section>
+
+  <footer>
+    來源：使用者上載的SS5117_Lecture 5_2026.pptx。案例及部分定義為補充理解，並非逐字引文或官方答案。
+    本網站為自製學習材料，不是法律或專業實務指令。
+    無外部字型、程式庫或網絡題庫依賴。
+    本瀏覽器儲存作答；私密模式、清除資料或改用其他網址可能令紀錄消失。
+    匯出JSON供備份閱讀，本頁沒有匯入功能。
+    GitHub Pages需網絡開啟；下載HTML作本地使用的方式視裝置而定。
+    請停下來或坐好才使用，不要在過馬路或駕駛時溫習。
+  </footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TOPICS={
+  ecological:"生態與系統觀點｜8題",
+  concepts:"Wholeness／Relationship／Equilibrium｜10題",
+  generalist:"通才實務｜4題",
+  levels:"Micro／Mezzo／Macro｜10題",
+  disability:"殘疾模式與整合應用｜8題"
+};
+
+const NOTES=[
+  ["1｜Ecological perspective：生態觀點",[
+    ["Person-in-environment: understand people in their life-space environments.","環境中的人：案主不是孤立個體，須放在家庭、文化、物理環境及社會中理解。"],
+    ["Focus on transactions between people and environments.","聚焦人與環境的互動及配合；問題可能在人、環境或兩者的互動中。"],
+    ["Integrate treatment and reform.","整合個人支援／治療，以及環境、服務、機構或制度改善；不是只做其中一方。"],
+    ["Personal difficulties and social issues are interconnected.","個人問題與社會議題互相關聯，不宜只归咎個人。"]
+  ]],
+  ["2｜Systems perspective：系統觀點",[
+    ["Look beyond the presenting problem.","超越案主首先提出的問題，理解生活處境的複雜性。"],
+    ["Assess interrelationships among individuals, families, groups, organizations and communities.","評估不同系統及因素如何互相影響，而不只是逐項列出資料。"],
+    ["Changes in one part may have consequences elsewhere.","改變一部分可能影響其他部分，要留意連鎖效果及意外後果。"],
+    ["Systems and ecological perspectives are related, not mutually exclusive.","系統觀點較強調各部分的相互依存；生態觀點較強調人與環境的互動，兩者可互相配合。"]
+  ]],
+  ["3｜Wholeness：整體性",[
+    ["The whole is more than the sum of its parts.","整體不只是部分的簡單相加；互動可產生只看個別部分看不到的特徵。"],
+    ["A couple is more than two isolated individuals.","伴侶關係須看兩人共同形成的溝通及角色模式，不能只看兩人的個別特徵。"],
+    ["Conjoint interviews may reveal important interaction patterns.","共同面談可提供重要互動資料；但有暴力、脅迫或私隱風險時，須評估是否適合，不能一概優先。"],
+    ["Homelessness assessment should include structural conditions.","無家可歸不只涉及個人應對，也可能涉及住屋不足、工資差距及制度問題。"]
+  ]],
+  ["4｜Relationship：關係與互動模式",[
+    ["Problems depend on variables and the pattern of their relationships.","問題不只由因素本身決定，也受因素如何互相作用影響。"],
+    ["Intervene at the person–environment interface.","可在人與環境接合處介入，例如改善工作安排，而不只叫案主改變。"],
+    ["Reasonable workplace accommodations modify the interface.","協助爭取合理工作調適，是改善人與職場的配合。"],
+    ["Relationship here means interconnection, not only friendliness.","本概念指系統相互關聯，不只是社工與案主是否友好。"]
+  ]],
+  ["5｜Equilibrium：平衡",[
+    ["When one part changes, other parts may adjust to regain balance.","系統一部分改變，其他部分可能調整以維持或重建平衡。"],
+    ["A partner may become hyper-functional to keep the family operating.","一方失去功能時，另一方可能超負荷承擔，暫時維持家庭。"],
+    ["Stability does not necessarily mean healthy functioning.","平衡或穩定不等於健康；可能以某人成為過度承擔者為代價。"],
+    ["Exhaustion or hidden distress may surface after pressure eases.","壓力減少後，被壓住的疲憊或困擾可能浮現，仍須跟進。"],
+    ["Equilibrium does not mean a system can never change.","平衡不是永遠不變，也不是所有人都會以相同方式調整。"]
+  ]],
+  ["6｜Generalist social work：通才實務",[
+    ["An integrated and multileveled approach.","整合及多層次實務，理解個人與集體問題的交互作用。"],
+    ["Work with a variety of human systems to improve functioning.","可與個人、家庭、小組、組織及社區等不同系統工作。"],
+    ["Select intervention targets according to needs and context.","按需要、目標及處境選擇層次；不必每個案都同時做全部層次。"],
+    ["Broad foundations do not imply expertise in every specialty.","通才不等於精通所有治療；須有能力界線，必要時諮詢及轉介。這是實務理解的補充提醒。"]
+  ]],
+  ["7｜Micro：微觀層次",[
+    ["Direct work with individuals and families.","主要聚焦個人及家庭的直接工作。"],
+    ["Examples: individual counselling, family interviews and personalized support.","例：個別輔導、家庭面談及個人化計劃。"],
+    ["Some small-group interactions may be classified as micro depending on the framework.","講義也把small groups列於micro；需看目標及老師使用的分類，不只看group字眼。"]
+  ]],
+  ["8｜Mezzo：中觀層次",[
+    ["Groups, organizations, institutions and neighbourhood-scale systems.","小組、組織、機構及鄰里等較小規模集體。"],
+    ["Examples: a support group or changes to a specific organization's procedures.","例：互助小組，或改善某機構的招聘、工作安排及服務程序。"],
+    ["Neighbourhood work is not automatically macro.","鄰里規模的介入可能屬mezzo；要看規模及改變目標。"]
+  ]],
+  ["9｜Macro：宏觀層次",[
+    ["Large-scale communities, policy and systems of care.","較大規模社區、政策及整體服務制度。"],
+    ["Examples: policy advocacy, society-wide reforms and broad access improvements.","例：倡議整體政策、制度共融及較廣泛的資源改善。"],
+    ["Public education is not automatically macro in every case.","公眾教育可有不同規模及目標，不能單憑活動名稱分類。"]
+  ]],
+  ["10｜Levels, methods and roles：三種分類",[
+    ["Level asks where or at what scale change is targeted.","層次：主要改變哪一個系統、規模多大？"],
+    ["Method asks how practice is organized: casework, group work or community work.","方法：用個案、小組或社區工作等方式。"],
+    ["Role asks what function the worker performs: advocate, broker, educator and others.","角色：社工在做倡議、連結、教育、協調等哪一種任務？"],
+    ["These categories are related but not identical or strictly one-to-one.","三種分類可配合，但不完全等同。例如Advocate不是只能在macro工作。"]
+  ]],
+  ["11｜Medical and social models of disability：補充理解",[
+    ["The slides name both models but do not provide full definitions.","投影片列出兩模式；以下定義是協助理解的概念補充。"],
+    ["Medical model: focus on impairment, health and individual functioning.","醫療模式：較聚焦個人損傷、健康及功能限制，常涉及治療及復康。"],
+    ["Social model: focus on barriers in environments, institutions and society.","社會模式：較聚焦環境、制度及社會障礙，常涉及合理調適、反歧視及共融。"],
+    ["The social model does not mean medical needs are unreal.","社會模式不等於否定醫療需要；生態觀點可同時考慮個人支援及環境改善。"]
+  ]],
+  ["12｜Employment, inclusion and Human Library",[
+    ["Disability-related unemployment may involve personal needs and social barriers.","殘疾就業困難可能涉及個人需要、職場安排、歧視及制度，不能單一歸因。"],
+    ["Micro support, mezzo organizational changes and macro reforms can complement one another.","個人支援、機構改善及制度倡議可以互補。"],
+    ["Human Library is introduced in relation to inclusion and recovery.","講義提及真人圖書館與共融、復元；一般理解是透過對話及經驗分享促進理解。"],
+    ["The supplied text does not establish video facts or research outcomes.","未提供完整影片或研究結果，不斷言必然有效，也不臆造人物或成效數字。"]
+  ]]
+];
+
+// [topic, question, correct option, distractor 1, distractor 2, distractor 3, Chinese explanation, supplement]
+const RAW=[
+  ["ecological","Which statement best represents the ecological perspective?",
+    "People are understood in interaction with their environments",
+    "Problems should be explained only by personal traits",
+    "Environmental factors replace all attention to individuals",
+    "Clients should be assessed independently of their relationships",
+    "生態觀點重視人與環境的互動，不是只看個人，也不是完全不看個人。",false],
+  ["ecological","What does the ecological approach integrate in the lecture?",
+    "Treatment and reform",
+    "Licensing and salary grading",
+    "Punishment and advertising",
+    "Diagnosis without environmental assessment",
+    "講義明列整合treatment與reform，即個人支援／治療與環境或制度改善。",false],
+  ["ecological","A worker explores employment rules, family demands and health needs behind repeated absence from work. This illustrates:",
+    "Looking beyond the presenting problem",
+    "Treating the first complaint as a complete assessment",
+    "Excluding personal experiences from assessment",
+    "Assuming there is a single independent cause",
+    "缺勤是presenting problem；系統評估進一步了解相關生活因素及互相影響。情境為自製應用。",false],
+  ["ecological","What are dysfunctional transactions in an ecological account?",
+    "Problematic interactions between people and their environments",
+    "Only errors in an agency's financial accounts",
+    "All differences between a worker and a client",
+    "Only an individual's medical symptoms",
+    "Transactions在此指人與環境的互動，不是財務交易；失調可能涉及配合與互相影響。",false],
+  ["ecological","Which assessment is most consistent with a holistic view?",
+    "Consider personal circumstances together with family, culture, physical surroundings and society",
+    "Assess personal motivation while treating all surroundings as irrelevant",
+    "Focus only on social policy without speaking to the client",
+    "Use the first complaint as the sole source of information",
+    "整體理解涵蓋個人及家庭、文化、物理環境、社會，而非單一因素。",false],
+  ["ecological","Which statement best distinguishes systems and ecological perspectives?",
+    "Systems emphasize interdependence; ecological perspectives emphasize person–environment interaction",
+    "Systems exclude relationships; ecological perspectives exclude environments",
+    "They cannot be used together in practice",
+    "Both require ignoring presenting problems",
+    "兩者相關：系統較強調整體及相互依存，生態較強調人與環境互動；不是互斥。此比較屬補充理解。",true],
+  ["ecological","What does a systems perspective encourage when planning an intervention?",
+    "Consider how change in one part may affect other parts",
+    "Assume effects will remain confined to the target individual",
+    "Treat family and workplace systems as unrelated",
+    "Avoid reviewing unintended consequences",
+    "系統各部分相互影響，介入須留意連鎖效果及其他部分的反應。",false],
+  ["ecological","A worker provides emotional support and helps an employer improve work arrangements. This most directly illustrates:",
+    "Combining individual support with environmental change",
+    "Replacing every personal intervention with policy work",
+    "Treating health and work as unrelated",
+    "An exclusively individual explanation of the problem",
+    "同時支援個人及改善環境，是整合treatment與reform的應用。",false],
+
+  ["concepts","What does wholeness mean in systems thinking?",
+    "The whole cannot be fully understood by simply adding isolated parts",
+    "Each part can always be understood without reference to others",
+    "The largest part determines everything independently",
+    "A list of separate symptoms always explains the entire system",
+    "Wholeness：整體有由互動形成的特徵，不能只把獨立部分相加。",false],
+  ["concepts","Why may a conjoint interview provide important assessment information?",
+    "It may reveal interaction patterns not visible in separate accounts",
+    "It guarantees that both partners will disclose everything safely",
+    "It makes individual perspectives irrelevant",
+    "It is always the best option regardless of risk",
+    "共同面談可觀察互動，但不保證安全或全面披露；涉及暴力或脅迫時須判斷。",false],
+  ["concepts","Considering housing shortages and wage gaps in a homelessness assessment most directly supports:",
+    "A whole-system understanding rather than an individual-only account",
+    "An assumption that personal needs never matter",
+    "A requirement to stop all direct assistance",
+    "A purely medical definition of homelessness",
+    "講義以無家可歸說明整體性：個人處境須連同住屋、工資及制度理解。",false],
+  ["concepts","Which idea is central to the concept of relationship in this lecture?",
+    "The pattern of interaction among variables affects the problem",
+    "Only the number of variables matters",
+    "Relationship means friendliness and nothing else",
+    "Variables operate independently in every system",
+    "Relationship指因素如何相互關聯及作用，不只是數量或友好關係。",false],
+  ["concepts","Helping a client obtain reasonable workplace accommodations most directly modifies:",
+    "The person–environment interface",
+    "Only the client's medical diagnosis",
+    "The registration status of every employee",
+    "An unrelated part of society",
+    "合理工作調適改善個人與職場的配合，即人與環境的interface。",false],
+  ["concepts","Two people with similar health needs experience different outcomes under different workplace arrangements. What does this highlight?",
+    "The importance of interactions between needs and environment",
+    "The irrelevance of workplace conditions",
+    "The certainty that diagnoses alone predict all outcomes",
+    "The absence of relationships among variables",
+    "相似個人狀況在不同環境可能有不同結果，顯示互動及配合的重要。",false],
+  ["concepts","What is equilibrium in the lecture's systems account?",
+    "Other parts may adjust after a change to restore a sense of balance",
+    "All parts remain unchanged after any intervention",
+    "A system is healthy whenever it appears stable",
+    "Only individuals outside a system can change it",
+    "Equilibrium：一部分改變，其他部分可能調整以維持或重新取得平衡。",false],
+  ["concepts","One partner becomes unable to perform usual duties and the other takes over most responsibilities. Which concept is most directly illustrated?",
+    "Equilibrium through compensating role adjustment",
+    "Complete independence of family members",
+    "A guarantee of healthy functioning",
+    "The absence of any relationship between roles",
+    "另一方補位維持家庭，是重新平衡的機制，但可能過度承擔。",false],
+  ["concepts","Which statement about equilibrium is most accurate?",
+    "A stable pattern may still involve distress or unequal burdens",
+    "Balance proves that every member is functioning well",
+    "Equilibrium means that change is impossible",
+    "Only conflict-free systems have equilibrium",
+    "平衡不等於健康；穩定可能以某人疲憊或過度承擔為代價。",false],
+  ["concepts","Why might follow-up remain important after a family's external pressure decreases?",
+    "Previously suppressed exhaustion or distress may surface",
+    "Reduced pressure automatically ends every need for support",
+    "Family roles cannot change after a crisis",
+    "Only the originally unwell partner can experience distress",
+    "講義指出壓力減少後，原本被壓住的疲憊或创傷可能浮現；仍須評估。",false],
+
+  ["generalist","Which description best represents generalist social work?",
+    "An integrated and multileveled approach to human systems",
+    "Exclusive reliance on one method for every problem",
+    "Expertise in every specialty without additional preparation",
+    "Direct practice that excludes collective issues",
+    "通才實務整合不同系統及層次，理解個人與集體問題。",false],
+  ["generalist","What interplay do generalist practitioners acknowledge?",
+    "Personal and collective issues",
+    "Salary and registration as the only practice concerns",
+    "Individual problems without social relationships",
+    "Research and practice as necessarily unrelated",
+    "講義明列personal與collective issues的交互作用。",false],
+  ["generalist","Does multileveled practice require every case to use micro, mezzo and macro interventions simultaneously?",
+    "No; levels should be selected according to needs and goals",
+    "Yes; otherwise no intervention can be generalist",
+    "No; generalist practice must always remain micro",
+    "Yes; regardless of resources, relevance or competence",
+    "多層次是整合及選擇能力，不是每個案機械地做全部層次。",true],
+  ["generalist","A generalist worker encounters a specialized method outside their training. What is the most appropriate response?",
+    "Seek relevant consultation, preparation or referral",
+    "Assume generalist status establishes competence in every method",
+    "Use the method without preparation because the intention is helpful",
+    "Avoid explaining any limits to the client",
+    "通才不等於所有專門技術皆有能力；此題為能力界線的補充應用。",true],
+
+  ["levels","Individual counselling focused on one client's coping is primarily:",
+    "Micro",
+    "Mezzo",
+    "Macro",
+    "A policy system rather than direct practice",
+    "個人直接輔導，主要目標是個人應對，屬micro。",false],
+  ["levels","A family interview focused on household communication is primarily:",
+    "Micro",
+    "Macro",
+    "Society-wide reform",
+    "National policy advocacy",
+    "講義把個人及家庭直接工作列於micro。",false],
+  ["levels","An employer revises its own recruitment procedure with a social worker's support. The main intervention level is:",
+    "Mezzo",
+    "Micro because an employee is mentioned",
+    "Macro because every workplace change is national",
+    "Not an intervention because an organization is involved",
+    "主要改變對象是特定組織的程序，通常屬mezzo；不是只看有沒有個人。",false],
+  ["levels","A recurring mutual-support group develops peer connections among job seekers. Under the lecture's usual group-level classification, it is primarily:",
+    "Mezzo",
+    "Macro solely because several people attend",
+    "Individual casework by definition",
+    "A national legislative intervention",
+    "以小組及同儕網絡作主要系統的介入通常屬mezzo；仍須留意不同框架的small groups分類。",false],
+  ["levels","A campaign seeks changes to society-wide employment policy. Its primary level is:",
+    "Macro",
+    "Micro",
+    "An individual interview",
+    "A single household intervention",
+    "整體政策及大規模制度改變屬macro。",false],
+  ["levels","Why should a worker avoid classifying intervention levels only by participant numbers?",
+    "The principal system and change target also matter",
+    "Participant numbers establish every level conclusively",
+    "Small activities always have only individual targets",
+    "Large audiences always imply legislative reform",
+    "層次要看主要系統、規模及改變目標；人數或活動名稱不單獨決定。",true],
+  ["levels","How should the lecture's overlap between small groups at micro and groups at mezzo be handled?",
+    "Use the main target and the course framework rather than a rigid keyword rule",
+    "Assume every use of the word group means macro",
+    "Ignore the question's purpose and classify by room size",
+    "Invent a fourth level to remove all overlap",
+    "講義邊界有重疊；按主要目標及老師採用框架判断，不自行創造新層次。",false],
+  ["levels","Which statement distinguishes intervention levels from methods?",
+    "Levels concern the scale or system of change; methods concern how practice is organized",
+    "Casework is always identical to every micro intervention",
+    "Community work and macro always mean exactly the same thing",
+    "Group work cannot serve different intervention targets",
+    "層次與方法相關但不一對一。個案、小組、社區是方法，不直接取代micro／mezzo／macro。",true],
+  ["levels","A worker advocates for an individual client's workplace arrangement. What is the best conclusion?",
+    "Advocacy is a role; the level depends on the main change target",
+    "All advocacy is automatically macro",
+    "Advocacy cannot involve an individual",
+    "The word advocate removes the need to consider context",
+    "倡議是角色；個人權益、特定機構安排及整體政策可能對應不同層次。",true],
+  ["levels","A plan combines individual support, an employer's procedural changes and broader policy advocacy. This illustrates:",
+    "Coordinated micro, mezzo and macro interventions",
+    "Three unrelated activities that cannot support each other",
+    "Only micro work because one client initiated the case",
+    "Only macro work because advocacy appears somewhere",
+    "三個層次可互補：支援個人、改善組織、改變較大制度。",false],
+
+  ["disability","In a medical model of disability, the principal focus is usually:",
+    "Impairment, health and individual functioning",
+    "Institutional barriers as the only relevant explanation",
+    "Political participation with no attention to health",
+    "Employer procedures with no attention to the person",
+    "醫療模式較聚焦損傷、健康及功能，常涉及治療及復康。投影片只列名稱，定義屬補充理解。",true],
+  ["disability","In a social model of disability, the principal focus is usually:",
+    "Barriers created by social and environmental arrangements",
+    "Medical symptoms as the complete explanation",
+    "A person's motivation as the only cause",
+    "The elimination of every personal support service",
+    "社會模式聚焦環境及制度造成的障礙，不等於取消所有個人支援。",true],
+  ["disability","Which statement avoids a false opposition between the medical and social models?",
+    "Health support and removal of social barriers can both be relevant",
+    "Recognising barriers means health needs do not exist",
+    "Providing rehabilitation proves discrimination is irrelevant",
+    "A person must choose either treatment or inclusion, never both",
+    "個人健康需要及社會障礙可同時存在，生態實務可以整合。",true],
+  ["disability","A qualified applicant is excluded by an inaccessible recruitment process. A social-model response would focus most directly on:",
+    "Removing the recruitment barrier and improving access",
+    "Assuming the applicant lacks motivation",
+    "Treating recruitment procedures as fixed and irrelevant",
+    "Explaining exclusion solely through impairment",
+    "題幹障礙在招聘程序；社會模式着重移除環境及制度障礙。",true],
+  ["disability","A worker addresses a job seeker's anxiety while helping a workplace improve accessibility. Which perspective best fits?",
+    "An ecological approach addressing the person and environment",
+    "An exclusively individual explanation",
+    "A view that environmental change makes emotional support unnecessary",
+    "A view that all barriers must remain unchanged",
+    "同時回應個人需要及職場障礙，符合人與環境的整合介入。",true],
+  ["disability","Why should discrimination be considered when assessing disability-related unemployment?",
+    "Unemployment may involve social barriers as well as personal circumstances",
+    "Every unemployed person must have experienced the same discrimination",
+    "Personal goals become irrelevant if discrimination exists",
+    "Discrimination can be inferred without assessing any evidence",
+    "不能只歸因個人能力；也不能未評估便假設每個案原因相同。",false],
+  ["disability","From the supplied Human Library slide alone, which conclusion is justified?",
+    "It is introduced in relation to inclusion and recovery, but detailed outcomes are not provided",
+    "It is guaranteed to remove prejudice in every participant",
+    "It has a proven success rate supplied in the slide text",
+    "It is always macro regardless of design and target",
+    "講義只列相關研究標題，未提供方法或成果；不臆造保證、數字或固定層次。",false],
+  ["disability","Which assessment question best reflects ecological thinking about employment difficulties?",
+    "How do the person's needs, workplace conditions and wider barriers interact?",
+    "Which personal defect explains everything?",
+    "How can environmental information be excluded?",
+    "Why should the client's own priorities be ignored?",
+    "生態評估聚焦個人、環境及其互動，同时尊重案主需要及選擇。",false]
+];
+
+function makeQuestions(){
+  return RAW.map((r,i)=>{
+    const id=i+1;
+    const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+    let seed=(161803+id*7919)>>>0;
+    function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    for(let n=entries.length-1;n>0;n--){
+      const j=Math.floor(rnd()*(n+1));
+      [entries[n],entries[j]]=[entries[j],entries[n]];
+    }
+    return {id,topic:r[0],q:r[1],options:entries.map(x=>x.text),
+      answer:entries.findIndex(x=>x.right),explanation:r[6],supplement:!!r[7]};
+  });
+}
+const QUESTIONS=makeQuestions();
+if(QUESTIONS.length!==40)throw new Error("Expected exactly 40 questions.");
+
+const KEY="ss5117_lecture5_ecological_40_v1";
+let state={answers:{},large:false,last:1};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    if(Number.isInteger(saved.last))state.last=saved.last;
+    QUESTIONS.forEach(q=>{
+      const v=saved.answers&&saved.answers[q.id];
+      if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+    });
+  }
+}catch(e){storageOK=false;}
+let active=[],position=0;
+const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("saveStatus").textContent=storageOK
+    ?"本瀏覽器儲存進度，不會自動跨裝置同步。"
+    :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+}
+function total(qs){
+  const a=qs.filter(has).length,w=qs.filter(wrong).length;
+  return {total:qs.length,answered:a,correct:a-w,wrong:w};
+}
+function updateStats(){
+  const t=total(QUESTIONS);
+  $("answered").textContent=t.answered+"/40";
+  $("correct").textContent=t.correct;
+  $("wrong").textContent=t.wrong;
+  $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+  const done=active.filter(has).length;
+  $("progress").max=Math.max(active.length,1);
+  $("progress").value=done;
+  $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+}
+function showView(view,changeHash=true){
+  if(!["practice","notes","application","records"].includes(view))view="practice";
+  ["practice","notes","application","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.view===view;
+    b.classList.toggle("active",on);
+    b.setAttribute("aria-pressed",String(on));
+  });
+  if(view==="records")renderRecords();
+  if(changeHash&&location.hash!=="#"+view){
+    try{history.replaceState(null,"","#"+view);}catch(e){}
+  }
+}
+function buildScope(shuffle=false,resume=false){
+  const topic=$("topic").value,scope=$("scope").value;
+  active=QUESTIONS.filter(q=>(topic==="all"||q.topic===topic)&&
+    (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+  if(shuffle){
+    for(let i=active.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [active[i],active[j]]=[active[j],active[i]];
+    }
+  }
+  position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+  renderQuestion();
+}
+function renderQuestion(){
+  updateStats();
+  const card=$("questionCard");
+  card.replaceChildren();
+  if(!active.length){
+    card.append(el("h2","沒有符合條件的題目"));
+    card.append(el("p","請調整課題或範圍；錯題及未答題按最新答案篩選。","muted"));
+    const b=el("button","顯示全部40題","primary");
+    b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),active.length-1);
+  const q=active[position];
+  state.last=q.id;save();
+  card.append(el("span",TOPICS[q.topic].split("｜")[0],"badge"));
+  card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+  if(q.supplement)card.append(el("span","補充理解","badge"));
+  const h=el("h2",q.q,"question");
+  h.id="questionHeading";card.append(h);
+  const group=el("div",undefined,"options");
+  group.setAttribute("role","group");
+  group.setAttribute("aria-labelledby","questionHeading");
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(has(q)){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.id])b.classList.add("selected");
+      if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+
+        (i===q.answer?"，正確答案":i===state.answers[q.id]?"，你的答案，答錯":""));
+    }
+    b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};
+    group.append(b);
+  });
+  card.append(group);
+  const feedback=el("div");
+  feedback.setAttribute("aria-live","polite");
+  if(has(q)){
+    const good=state.answers[q.id]===q.answer;
+    feedback.className="feedback "+(good?"good":"bad");
+    feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"),el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+    feedback.append(retry);
+  }else{
+    feedback.append(el("p","Choose the best answer. 選擇最佳答案後顯示解說。","small muted"));
+  }
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");
+  previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===active.length-1){
+      showView("records");window.scrollTo({top:0,behavior:"smooth"});
+    }else{
+      position++;renderQuestion();focusQuestion();
+    }
+  };
+  nav.append(previous,next);card.append(nav);
+  if($("scope").value!=="all"){
+    card.append(el("p","此輪清單保持不變，方便連續重溫；按「更新篩選」才按最新答案重建清單。","small muted"));
+  }
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){
+    h.tabIndex=-1;h.focus({preventScroll:true});
+    $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+function startPractice(){
+  $("topic").value="all";$("scope").value="all";
+  showView("practice");buildScope();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRecords(){
+  const summary=$("recordSummary");
+  summary.replaceChildren();
+  const all=total(QUESTIONS);
+  summary.append(el("p","全部40題：已答 "+all.answered+" · 答對 "+all.correct+
+    " · 答錯 "+all.wrong+" · 未答 "+(all.total-all.answered)));
+  Object.entries(TOPICS).forEach(([key,name])=>{
+    const t=total(QUESTIONS.filter(q=>q.topic===key));
+    summary.append(el("p",name+"：已答 "+t.answered+"/"+t.total+
+      "，目前答錯 "+t.wrong+"題。","small"));
+  });
+  const list=$("wrongList");
+  list.replaceChildren();
+  const ws=QUESTIONS.filter(wrong);
+  if(!ws.length){
+    list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;
+  }
+  ws.forEach(q=>{
+    const item=el("div",undefined,"review");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic].split("｜")[0]));
+    item.append(el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+
+      q.options[state.answers[q.id]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topic").value="all";$("scope").value="all";
+      active=QUESTIONS.slice();position=q.id-1;
+      showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function renderNotes(){
+  NOTES.forEach((note,index)=>{
+    const d=el("details");
+    d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+    if(index===0)d.open=true;
+    d.append(el("summary",note[0]));
+    const content=el("div");
+    note[1].forEach(([en,zh])=>{
+      content.append(el("p",en,"en"),el("p",zh,"zh"));
+    });
+    d.append(content);$("noteList").append(d);
+  });
+}
+function filterNotes(query){
+  const needle=query.trim().toLowerCase();
+  $("noteList").querySelectorAll("details").forEach(d=>{
+    d.hidden=!d.dataset.search.includes(needle);
+    if(needle&&!d.hidden)d.open=true;
+  });
+}
+function expandAll(){
+  $("noteList").querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});
+}
+function collapseAll(){
+  $("noteList").querySelectorAll("details").forEach(d=>d.open=false);
+}
+function printSection(section){
+  if(section==="notes"){
+    $("noteSearch").value="";filterNotes("");expandAll();
+  }
+  showView(section);window.print();
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+[["all","全部40題"],...Object.entries(TOPICS)].forEach(([value,name])=>{
+  const o=el("option",name);o.value=value;$("topic").append(o);
+});
+document.querySelectorAll(".tab").forEach(b=>{
+  b.onclick=()=>showView(b.dataset.view);
+});
+$("topic").onchange=()=>buildScope();
+$("scope").onchange=()=>buildScope();
+$("shuffle").onclick=()=>buildScope(true);
+$("ordered").onclick=()=>buildScope(false);
+$("refresh").onclick=()=>buildScope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("noteSearch").oninput=()=>filterNotes($("noteSearch").value);
+$("reviewWrong").onclick=()=>{
+  $("topic").value="all";$("scope").value="wrong";
+  showView("practice");buildScope();focusQuestion();
+};
+$("reset").onclick=()=>{
+  if(!confirm("確定清除全部40題作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.last=1;save();
+  $("topic").value="all";$("scope").value="all";
+  buildScope();renderRecords();
+};
+$("export").onclick=()=>{
+  const data={
+    quiz:"SS5117 Lecture 5",version:"v1",
+    exportedAt:new Date().toISOString(),
+    summary:total(QUESTIONS),
+    records:QUESTIONS.filter(has).map(q=>({
+      id:q.id,topic:TOPICS[q.topic],supplement:q.supplement,
+      question:q.q,
+      selected:"ABCD"[state.answers[q.id]],
+      selectedText:q.options[state.answers[q.id]],
+      correctAnswer:"ABCD"[q.answer],
+      correctText:q.options[q.answer],
+      isCorrect:state.answers[q.id]===q.answer,
+      explanation:q.explanation
+    }))
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="SS5117-Lecture5-records.json";
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+window.addEventListener("hashchange",()=>{
+  showView(location.hash.slice(1),false);
+});
+renderNotes();applyFont();buildScope(false,true);
+showView(location.hash.slice(1)||"practice",false);
+</script>
+</body>
+</html>
