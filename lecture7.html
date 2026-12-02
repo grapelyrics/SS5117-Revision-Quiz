@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#235572">
+<title>SS5117 Lecture 7｜Current Trends＋50題MC</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#203440;--muted:#586c79;--main:#235572;--line:#d7e1e9;--good:#176543;--bad:#a33039}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+.wrap{max-width:1080px;margin:auto}header{background:var(--main);color:white;padding:25px 18px}
+h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;margin:0 0 9px}
+h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.1rem;margin:10px 0}
+header p{margin:5px 0;color:#e5f0fa}main{padding:18px 16px 45px}
+button,select,input{font:inherit}
+button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--main)}button:disabled{cursor:default;opacity:.65}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+a{color:var(--main)}.primary,.tab.active{background:var(--main);border-color:var(--main);color:white}
+.row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.tabs{margin-bottom:14px}.tabs button{flex:1}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.notice{background:#fff7e5;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+.highlight{background:#ebf3fa;border-left:4px solid var(--main);padding:14px;border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+.stat{background:white;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+.stat strong{display:block;color:var(--main);font-size:1.4rem}.stat span{font-size:.85rem;color:var(--muted)}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:.92rem;font-weight:650}
+select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+progress{width:100%;height:12px;accent-color:var(--main)}
+.badge{display:inline-block;background:#eaf1f7;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+.question{font-size:1.2rem;line-height:1.65;margin:8px 0 18px}
+.options{display:grid;gap:10px}.option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+.letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf2f6;text-align:center;font-weight:700}
+.option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+.option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+.option.selected .letter{background:var(--main);color:white}
+.feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;margin-top:17px}
+.feedback.good{border-color:var(--good);background:#edf8f1}.feedback.bad{border-color:var(--bad);background:#fff2f1}
+.feedback p{margin:8px 0}.navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:35px}.en{font-weight:650;color:var(--main)}.zh{margin:6px 0 14px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+caption{text-align:left;font-weight:700;margin-bottom:10px}
+th,td{text-align:left;vertical-align:top;padding:10px;border:1px solid var(--line)}th{background:#eef3f8}
+.population{font-size:.83rem;white-space:nowrap}.population td{text-align:right}.population th:first-child{text-align:left}
+.diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.diagram>div{background:#eef6ef;border:1px solid #cbdcc9;border-radius:12px;padding:15px}
+.diagram strong{display:block;color:var(--main)}
+ul,ol{padding-left:23px}li{margin:7px 0}.review{border-top:1px solid var(--line);padding:14px 0}.review p{margin:7px 0}
+.large{font-size:1.13rem}.large .question{font-size:1.5rem}[hidden]{display:none!important}
+footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+@media(max-width:650px){.tabs{display:grid;grid-template-columns:1fr 1fr}.filters,.diagram{grid-template-columns:1fr}.card{padding:16px}.navigation button{flex:1}th,td{padding:8px}}
+@media print{header{background:white;color:black}header p{color:black}nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}body{background:white}details,.card{break-inside:avoid}.population{font-size:8pt}.population th,.population td{padding:4px}.diagram{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>SS5117 Lecture 7｜Current Trends for the Social Work Profession</h1>
+  <p>文化多元 · 證據知情實務 · 服務創新</p>
+  <p>Kwan Chi Kin · 2026 · 中英筆記＋三張圖片內容重建＋50題英文MC</p>
+</div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="溫習頁面">
+    <button class="tab" data-view="notes">中英筆記</button>
+    <button class="tab" data-view="figures">三張圖片／圖表</button>
+    <button class="tab" data-view="practice">50題MC</button>
+    <button class="tab" data-view="records">紀錄／錯題</button>
+  </nav>
+  <div class="row" id="toolbar">
+    <button id="fontBtn" aria-pressed="false">大字模式</button>
+    <span id="saveStatus" class="small muted" role="status"></span>
+  </div>
+  <section class="stats" aria-label="全部50題統計">
+    <div class="stat"><strong id="answered">0/50</strong><span>已作答</span></div>
+    <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+    <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+    <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+  </section>
+
+  <section id="notes" hidden>
+    <div class="card">
+      <h2>Lecture 7｜全課重點</h2>
+      <div class="highlight">
+        <strong>Respect diversity → Integrate evidence → Reflect on self → Co-design innovation → Evaluate and sustain</strong><br>
+        尊重多元 → 整合證據 → 自我反思 → 共創服務 → 評估及持續發展。
+      </div>
+      <div class="notice small">
+        本頁按上載講義及三張圖片整理。中文是溫習意譯。
+        「補充理解」表示概念延伸或自製情境，不是老師已提供的標準答案。
+        講義未提供的影片內容、ICCMW圖像觀察及研究結果，不自行補寫。
+      </div>
+      <div class="row noprint">
+        <button class="primary" onclick="startPractice()">開始50題MC</button>
+        <button onclick="expandAll()">展開全部</button>
+        <button onclick="collapseAll()">收起全部</button>
+        <button onclick="printSection('notes')">列印／另存PDF</button>
+      </div>
+      <label class="noprint">搜尋筆記<input id="noteSearch" type="search" placeholder="例如 self-sensitive、五步、FSA"></label>
+    </div>
+    <div id="noteList"></div>
+  </section>
+
+  <section id="figures" hidden>
+    <div class="card">
+      <h2>三張圖片內容｜清晰表格及圖解</h2>
+      <p>重建圖片中的文字及資料，不依賴外部圖片連結。手機可左右滑動較闊的表格。</p>
+      <button class="noprint" onclick="printSection('figures')">列印／另存本頁PDF</button>
+    </div>
+
+    <div class="card" id="matrix">
+      <h3>圖片1｜Factors × Results：四格評估表</h3>
+      <p><strong>Factors：</strong>理論認為與結果有關、希望透過介入改變的因素。<br>
+      <strong>Results：</strong>希望改善的案主或服務結果。</p>
+      <div class="tablewrap"><table>
+        <caption>按講義圖片的四種組合</caption>
+        <thead><tr><th scope="col">Results ↓ / Factors →</th><th scope="col">No change｜因素未變</th><th scope="col">Changed｜因素已變</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">No change｜結果未變</th>
+            <td><strong>Intervention fails to change factor</strong><br>介入未能改變因素。</td>
+            <td><strong>Problem in Theory</strong><br>理論可能有問題：預期因素變了，結果卻未變。</td></tr>
+          <tr><th scope="row">Changed｜結果已變</th>
+            <td><strong>Objective achieved but reasons unknown</strong><br>目標達成，但原因未知。</td>
+            <td><strong>Theory supported and Objective achieved</strong><br>理論獲支持，目標達成。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="notice">
+        <strong>先記講義答案，再理解研究限制。</strong>
+        此表的Changed在教學脈絡中指朝預期方向改變；一般評估不能把任何變化都當作改善。
+        「Problem in Theory」提示檢視理論，不是一次觀察便確定推翻理論；
+        「Theory supported」也不是已證明因果。
+        測量、時間、其他因素、介入執行及研究設計仍須考慮。
+      </div>
+      <p><strong>自製例子：</strong>因素＝親子互動品質；結果＝兒童情緒困擾減少。</p>
+      <ul>
+        <li>兩者都未改善：先檢視介入是否真的改變互動。</li>
+        <li>互動改善、困擾未改善：檢視預期機制及其他解釋。</li>
+        <li>互動未改善、困擾改善：結果改善，但可能由其他因素造成。</li>
+        <li>兩者改善：與理論預期一致，但仍非單憑前後比較證明因果。</li>
+      </ul>
+      <button class="primary noprint" onclick="startPractice('evidence')">練習證據與四格表20題</button>
+    </div>
+
+    <div class="card" id="innovationDiagram">
+      <h3>圖片2｜Innovation in Service Delivery</h3>
+      <p class="en">Innovation lies in changing how people act and interact, intentionally addressing social needs.</p>
+      <p>創新重點在於改變人們行動及互動的方式，有意識地回應社會需要。</p>
+      <div class="diagram" role="group" aria-label="創新的三個相互關聯面向">
+        <div><strong>Content｜內容</strong>
+          New practices, methods, processes, structures and regulations.
+          <p>新的實務、方法、流程、結構及規則。</p></div>
+        <div><strong>Process｜過程</strong>
+          Co-creation, user involvement, empowerment of citizens and cross-sector collaboration.
+          <p>共創、使用者參與、公民充權及跨界別合作。</p></div>
+        <div><strong>Objective｜目標</strong>
+          New demands, social needs, societal challenges and social value creation.
+          <p>回應新需求、社會需要及挑戰，創造社會價值。</p></div>
+      </div>
+      <div class="highlight"><strong>Co-evolution of social innovation and social change</strong><br>
+        社會創新與社會變遷相互演進。三個面向不是互不相干的清單。</div>
+      <p class="small muted">圖片標示來源：Howaldt et al., 2016。原圖片沒有完整書目，本頁不臆造篇名或出版資料。</p>
+      <p><strong>Process一詞的陷阱：</strong>「新的流程」可列在Content；「如何透過共創及參與推進創新」是此圖的Process面向。按完整意思判斷，不只看單字。</p>
+    </div>
+
+    <div class="card" id="population">
+      <h3>圖片3｜Culturally Diverse People in Hong Kong</h3>
+      <p>以下按講義圖片轉錄。年份為<strong>2006、2011、2016、2021</strong>，不是2026年最新人口。</p>
+      <div class="tablewrap"><table class="population">
+        <caption>人口數目及百分比｜原圖資料重建</caption>
+        <thead>
+          <tr><th scope="col" rowspan="2">Ethnicity</th><th colspan="2">2006</th><th colspan="2">2011</th><th colspan="2">2016</th><th colspan="2">2021</th></tr>
+          <tr><th>Number</th><th>%</th><th>Number</th><th>%</th><th>Number</th><th>%</th><th>Number</th><th>%</th></tr>
+        </thead>
+        <tbody id="populationRows"></tbody>
+      </table></div>
+      <div class="notice small">
+        原圖「Others (1)」的註釋未完整顯示，不自行推斷其詳細分類。
+        百分比按圖片轉錄，受四捨五入影響。
+        族裔分類不能用來推斷個人的語言、宗教、身份、需要或服務使用率。
+        本表未另行剔除外籍家庭傭工，不可把表內比例直接当作「不包括外傭的少數族裔比例」。
+      </div>
+      <h3>較值得記住的趨勢</h3>
+      <ul>
+        <li>Chinese人口比例由2006年的<strong>95.0%</strong>降至2021年的<strong>91.6%</strong>，但人口數目增加。</li>
+        <li>2021年表中最大的非Chinese族裔類別是<strong>Filipino：201,291人，2.7%</strong>。</li>
+        <li>Indonesian：2021年<strong>142,065人，1.9%</strong>，較2016年數目下降。</li>
+        <li>非Chinese比例依表中Chinese比例推算，2021年約為<strong>8.4%</strong>；這是按已四捨五入比例計算。</li>
+        <li>人口多元不只是人數問題，也涉及語言、遷移經驗、家庭、性取向、制度障礙及服務可及性。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="practice" hidden>
+    <div class="card">
+      <h2>50題英文MC＋中文解說</h2>
+      <div class="filters">
+        <label>課題<select id="topic"></select></label>
+        <label>範圍<select id="scope">
+          <option value="all">全部題目</option>
+          <option value="unanswered">未作答</option>
+          <option value="wrong">目前錯題</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin-top:13px">
+        <button id="shuffle">隨機排序</button>
+        <button id="ordered">原本次序</button>
+        <button id="refresh">更新篩選</button>
+      </div>
+      <p class="small muted">文化多元10題、證據知情及四格表20題、創新16題、照顧者及科技4題。記錄每題最新答案，不是首次作答模擬考分數。</p>
+      <progress id="progress" value="0" max="50" aria-label="目前範圍作答進度"></progress>
+      <div id="scopeText" class="small muted"></div>
+    </div>
+    <div id="questionCard" class="card"></div>
+    <div class="notice small">自製溫習題，非老師原題。「補充理解」題以實務或研究方法概念延伸；未提供影片內容及研究數據不設猜測題。</div>
+  </section>
+
+  <section id="records" hidden>
+    <div class="card">
+      <h2>作答紀錄</h2><div id="recordSummary"></div>
+      <p class="small muted">重做答對後會從目前錯題移除。不保存每次作答歷史，不跨裝置同步。</p>
+      <div class="row">
+        <button id="reviewWrong" class="primary">重溫全部錯題</button>
+        <button id="export">匯出JSON紀錄</button>
+        <button id="reset">清除全部紀錄</button>
+      </div>
+    </div>
+    <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+  </section>
+
+  <footer>
+    來源：使用者上載的SS5117_Lecture 7_2026.pptx及三張補充圖片。
+    按原講義版本整理，不宣稱資料或文獻清單是最新版本。
+    中文為溫習意譯，情境為教學應用，非法律或實務指令。
+    無外部圖片、字型、程式庫或網絡題庫依賴。
+    GitHub Pages需網絡開啟；本地HTML使用方式視裝置而定。
+    紀錄保存在本瀏覽器；私密模式、清除資料或更換網址可能令紀錄消失。
+    JSON匯出供備份閱讀，本頁沒有匯入功能。
+    請停下來或坐好才使用，不要在過馬路或駕駛時溫習。
+  </footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const TOPICS={
+  culture:"文化多元與敏感度｜10題",
+  evidence:"證據知情、五步及四格表｜20題",
+  innovation:"服務創新｜16題",
+  applications:"照顧者支援及科技｜4題"
+};
+const POPULATION=[
+  ["Chinese","6,522,148","95.0","6,620,393","93.6","6,752,202","92","6,793,502","91.6"],
+  ["Indonesian","87,840","1.3","133,377","1.9","153,299","2","142,065","1.9"],
+  ["Filipino","112,453","1.6","133,018","1.9","184,081","2.5","201,291","2.7"],
+  ["White","36,384","0.5","55,236","0.8","58,209","0.8","61,582","0.8"],
+  ["Indian","20,444","0.3","28,616","0.4","36,462","0.5","42,569","0.6"],
+  ["Pakistani","11,111","0.2","18,042","0.3","18,094","0.2","24,385","0.3"],
+  ["Nepalese","15,950","0.2","16,518","0.2","25,472","0.3","29,701","0.4"],
+  ["Japanese","13,189","0.2","12,580","0.2","9,976","0.1","10,291","0.1"],
+  ["Thai","11,900","0.2","11,213","0.2","10,215","0.1","12,972","0.2"],
+  ["Other Asian","12,663","0.2","12,247","0.2","19,589","0.3","19,274","0.2"],
+  ["Others (1)","20,264","0.3","30,336","0.4","68,986","0.9","70,124","0.9"],
+  ["Total","6,864,346","100.0","7,071,576","100.0","7,336,585","100","7,413,030","100"]
+];
+const NOTES=[
+  ["1｜Three current trends：三大趨勢",[
+    ["Respect for cultural diversity.","尊重文化多元：族裔、語言、性取向、家庭結構及遷移經驗，避免刻板印象或強加個人價值。"],
+    ["Evidence-informed practice.","證據知情實務：整合研究、專業判斷、使用者選擇及香港情境。"],
+    ["Developing innovative projects.","創新：與社區共創、評估成果，並思考如何在短期資助結束後持續。"]
+  ]],
+  ["2｜Dignity and diversity：尊嚴與差異",[
+    ["Respect the unique value and dignity of every human being.","人的尊嚴不取決於族裔、身份、財富、教育、性取向、殘疾或對社會的貢獻。"],
+    ["Cultural diversity is broader than ethnicity.","文化差異不只族裔，也涉及語言、信念、家庭及遷移經驗。"],
+    ["Group-level knowledge is not a substitute for individual assessment.","補充理解：文化知識可幫助提問，但不能預設同一群體的人都一樣。"]
+  ]],
+  ["3｜Cultural sensitivity：Attitude / Knowledge / Skills",[
+    ["Attitude: recognise differences, respect cultures and be aware of personal bias.","態度：尊重差異，辨識自身偏見。"],
+    ["Knowledge: understand worldviews, values and customs and their influence on everyday life.","知識：世界觀、價值、習俗及其對學習、育兒、解難和求助的影響。"],
+    ["Skills: communicate respectfully, show care and support service engagement.","技巧：不冒犯的溝通、表達尊重及關心、促進服務參與。"],
+    ["The three dimensions work together.","只知道文化事實、卻沒有尊重態度及恰當溝通，仍不足以稱為文化敏感。講義引Sue & Sue (2016)。"]
+  ]],
+  ["4｜Hong Kong diversity：人口與服務",[
+    ["The supplied population table covers 2006–2021.","表中最新年份是2021，不是2026；完整數據在「三張圖片／圖表」頁。"],
+    ["In 2021: Chinese 91.6%; Filipino 2.7%; Indonesian 1.9%.","按講義表，Filipino是2021年最大的非Chinese類別；Chinese比例下降但數目增加。"],
+    ["Population figures do not establish service utilisation or individual needs.","人口數據不能直接證明ICCMW使用率、宗教、語言或求助偏好。"],
+    ["ICCMW: Integrated Community Centre for Mental Wellness.","補充名稱：精神健康綜合社區中心。講義的使用者圖像及研究詳細結果未提供，不臆造服務比例。"],
+    ["Potential access questions include language, information, stigma and service design.","補充評估方向：語言、資訊、污名及服務安排可成為提問方向，但不能假設每位使用者都有同一障礙。"]
+  ]],
+  ["5｜EBSW：Evidence-based social work",[
+    ["Use research evidence while integrating practitioner expertise and service users' preferences.","講義的EBSW本身已包含研究、實務專長及使用者選擇；不應歪曲成只看研究。"],
+    ["It is an inquiry process that searches for and evaluates interventions.","提出問題、搜尋及評估介入證據，不是凭權威或傳統便接受做法。"],
+    ["Evidence helps identify which interventions work for which situations.","選擇須看對象及情境，不是某方法有研究便適合所有人。"],
+    ["The lecture gives CBT for certain anxiety disorders as an example.","CBT例子不代表所有焦慮、所有案主、所有社工都可直接採用；能力、需要、偏好及適用性仍須評估。"]
+  ]],
+  ["6｜Five steps：問、找、評、用、驗",[
+    ["1. Create an answerable practice question.","問：把實務需要轉成可回答的問題。"],
+    ["2. Find the best available research evidence.","找：搜尋最合適及可取得的研究證據。"],
+    ["3. Critically examine the evidence and its usefulness.","評：批判評讀質素、相關性及適用性。"],
+    ["4. Apply findings with practice expertise and client values.","用：結合實務專長及案主價值，在情境中運用。"],
+    ["5. Evaluate the outcome.","驗：評估結果，作出調整。"],
+    ["The mnemonic is a study aid, not an official label.","「問、找、評、用、驗」為自製記憶口訣。"]
+  ]],
+  ["7｜Theory is not evidence：理論與證據",[
+    ["A theory offers an explanation; evidence helps assess it.","理論解釋事情如何運作；證據有助檢視解釋是否與觀察一致。"],
+    ["A theory can be wrong and can be tested.","不能因為有理論支持便當作介入已有效。"],
+    ["Assess both the target factor and the desired result.","四格表要分開看因素及結果；完整表在圖片頁。"],
+    ["Support is not conclusive causal proof.","補充研究提醒：因素及結果一起改善可支持理論，但單一前後比較不足以確定因果。"]
+  ]],
+  ["8｜Challenges and learning",[
+    ["Time, search skills, relevant evidence and disagreement about evidence.","講義列：耗時、搜尋收集能力不足、相關證據不足、對何謂證據有爭論。"],
+    ["Practice situations may be ambiguous and goals may be difficult to define.","Sellick et al. (2002)提醒：社工自身會影響如何理解和敘述模糊處境。"],
+    ["Learn from mistakes without using guilt as the main response.","講義鼓勵從錯誤學習；不是忽略傷害或免除責任。"],
+    ["Review safety, responsibility and improvements when a mistake occurs.","補充：需要適當處理安全與責任，督導及修正，不把trial and error當作任意試驗。"]
+  ]],
+  ["9｜Evidence-informed practice：證據知情實務",[
+    ["Evidence is one consideration informing practice, rather than the sole base.","講義引Forrester & Harwin (2011)：證據是其中一項考慮，亦參照其他資訊。"],
+    ["Research, professional judgment, user preferences and local context must be considered.","不機械套用研究；考慮專業判斷、使用者選擇及香港情境。"],
+    ["Evidence-informed does not mean evidence-free.","不是研究無關緊要，也不是只凭直覺。"],
+    ["Do not assume evidence-based practice always ignores preferences.","講義的EBP定義本身已有專長及偏好；兩者區分應按本課的強調理解，不作絕對二分。"]
+  ]],
+  ["10｜Self-sensitive practice：自我敏感實務",[
+    ["Recognise how the worker's self influences selection and interpretation of evidence.","察覺自身經驗、信念及偏好，如何影響搜尋、選擇及理解證據。"],
+    ["Know why some evidence attracts you more than other evidence.","不只問證據說甚麼，也問為何自己特別接受某一類證據。"],
+    ["Humbly review alternative and opposing evidence.","願意看不同甚至相反證據，避免只挑支持自己的研究。"],
+    ["Self-sensitivity can work with evidence-informed practice.","自我反思與證據知情可兼容，不是互相取代。"]
+  ]],
+  ["11｜Innovation：new is not necessarily better",[
+    ["Critically review existing practices and explore alternatives.","跳出框框是批判檢視及探索，不是為新而新。"],
+    ["Make services more responsive to needs through evidence-informed innovation.","創新須回應需要，有證據知情及評估安排。"],
+    ["Examples include mindfulness, arts, play, movement and animal-assisted programmes.","這些是講義例子，不是保證對所有人有效的清單；仍需評估適用性、能力及安全。"],
+    ["Content, process and objective are interconnected.","完整圖解在圖片頁：新方法等內容、共創參與過程、社會價值目標。"]
+  ]],
+  ["12｜Seven innovation steps：按講義次序",[
+    ["1. Start with service users in mind.","先從使用者需要出發。"],
+    ["2. Write down your idea.","把構想寫下來。"],
+    ["3. Gain internal support.","取得機構內部支持。"],
+    ["4. 'Sell' the idea to outsiders.","向外部持份者說明理念及爭取支持，不一定指商業出售。"],
+    ["5. Overcome obstacles.","處理資源、制度及推行障礙。"],
+    ["6. Learn by trial and error.","試行、檢視及修正；仍須保障參與者。"],
+    ["7. Demonstrate effectiveness and efficiency.","展示效能及效率，不只報告參與人次。"]
+  ]],
+  ["13｜FSA, evaluation and sustainability",[
+    ["FSA: Funding and Service Agreement.","資助及服務協議。"],
+    ["Why might FSAs discourage innovation? The slide poses a discussion question.","講義沒有完整標準答案；以下屬補充分析。"],
+    ["Fixed targets, short timelines and accountability pressures may discourage uncertain pilots.","固定目標、短期成果及問責壓力可能壓縮試行空間，但FSA不等於全面禁止創新。"],
+    ["Effectiveness concerns outcomes; efficiency concerns resource use.","效能看目標成果；效率看投入產出。人次不是唯一成果。"],
+    ["Plan ownership, resources, partnerships and ongoing evaluation beyond short-term funding.","補充：持續發展可考慮資源、負責團隊、伙伴及長期評估，不能只看首次資助成功。"]
+  ]],
+  ["14｜Support For Carers Project：層次判斷",[
+    ["The project trains frontline property management personnel to identify and assist older people and carers in need.","講義所述：培訓前線物業管理人員，辨識及協助有需要長者與照顧者。"],
+    ["For the training and organizational capacity-building component, mezzo is a reasonable primary classification.","補充判斷：若焦點是工作人員培訓及組織能力，mezzo較貼切；這不是講義已填的標準答案。"],
+    ["Direct support to an individual may be micro; wider system reform may be macro.","個別支援可micro；廣泛政策或制度推行可macro。要按具體組件及改變目標。"],
+    ["Older beneficiaries do not automatically make the training micro.","不能只看最終受惠者是個人，就忽略介入的組織目標。"]
+  ]],
+  ["15｜Technology-mediated social work",[
+    ["The lecture cites Afrouz and Lucas (2023), a systematic review.","講義列：A systematic review of technology-mediated social work practice: Benefits, uncertainties, and future directions，Journal of Social Work, 23(5), 953–974。"],
+    ["The supplied slides do not provide the review's detailed findings.","不能單凭文章標題臆造結果、效果量或成功率。"],
+    ["Potential considerations: access, privacy, reliability, competence and human relationships.","補充理解：考慮數碼可及性、私隱、可靠性、能力及關係，不保證科技一定較好。"],
+    ["Technology is a means, not proof of innovation or effectiveness.","使用App、AI或視像不自動證明創新或成效；看需要、互動、參與及評估。"]
+  ]]
+];
+
+// [topic, question, correct option, three distractors, explanation, supplement]
+const RAW=[
+  ["culture","Which set reflects the three main trends in this lecture?",
+    "Cultural diversity, evidence-informed practice and innovative projects",
+    "Licensing, salary grading and private billing",
+    "Casework only, compulsory treatment and standardised values",
+    "Technology replacement, tradition and unquestioned authority",
+    "講義三大趨勢是文化多元、證據知情及服務創新，不只是科技。"],
+  ["culture","Culturally respectful practice is best described as:",
+    "Respecting differences while assessing the person's own preferences",
+    "Assuming all people of one ethnicity have identical needs",
+    "Imposing the worker's values to improve compliance",
+    "Avoiding cultural discussion in every assessment",
+    "尊重群體差異也要理解個人，不能用文化知識取代案主的聲音。"],
+  ["culture","Awareness of one's own bias most directly belongs to which cultural-sensitivity dimension?",
+    "Attitude","Knowledge of customs only","Programme outputs","Financial efficiency",
+    "態度包括尊重差異及覺察偏見；其他維度仍可共同影響實務。"],
+  ["culture","Understanding how cultural values influence help-seeking most directly illustrates:",
+    "Knowledge","An intervention outcome","Budget allocation","Unexamined intuition",
+    "文化知識包括價值、習俗及其對求助、育兒等日常活動的影響。"],
+  ["culture","Communicating respectfully and supporting service engagement most directly illustrates:",
+    "Skills","Population counting","A guarantee of cultural expertise","Research evidence alone",
+    "技巧是把尊重轉化為溝通、關心及促進服務參與。"],
+  ["culture","Which response avoids stereotyping?",
+    "Ask the client about language and family preferences instead of inferring them from ethnicity",
+    "Assign preferences based only on a population category",
+    "Assume minority users reject mental health support",
+    "Treat nationality as proof of religious beliefs",
+    "族裔不能直接推斷語言、宗教、家庭或求助偏好；要作個別評估。"],
+  ["culture","In the supplied 2021 table, which is the largest non-Chinese ethnic category?",
+    "Filipino","Indonesian","White","Indian",
+    "按2021年表：Filipino 201,291人（2.7%），高於Indonesian 142,065人（1.9%）。"],
+  ["culture","Which statement about the Chinese population from 2006 to 2021 matches the supplied table?",
+    "Its number increased while its percentage decreased",
+    "Both number and percentage decreased",
+    "Its percentage increased from 91.6% to 95.0%",
+    "Its number remained exactly unchanged",
+    "數目由6,522,148增至6,793,502；比例由95.0%降至91.6%。"],
+  ["culture","What can the supplied ethnic population table establish?",
+    "Population counts and proportions for its stated years",
+    "Each ethnic group's ICCMW utilisation rate",
+    "Every individual's preferred language",
+    "The effectiveness of all culturally adapted services",
+    "人口表沒有服務使用、語言偏好或成效資料；也不是2026最新數據。"],
+  ["culture","A service has low engagement among a diverse group. What is the most appropriate initial approach?",
+    "Explore users' experiences and possible access barriers without assuming a single cultural cause",
+    "Conclude the whole group does not value mental health",
+    "Ignore language and service arrangements",
+    "Use ethnicity alone to prescribe the same response",
+    "補充情境：評估語言、資訊、污名、安排等可能因素，但不把群體當作同質。",true],
+
+  ["evidence","According to the lecture, EBSW combines research evidence with:",
+    "Practitioner expertise and service users' preferences",
+    "Tradition and authority as the only sources",
+    "Agency targets regardless of client needs",
+    "Research findings while excluding all judgment",
+    "講義EBSW本身已整合實務專長及使用者偏好，不是只看研究。"],
+  ["evidence","Which statement best describes evidence-informed practice in this lecture?",
+    "Evidence is one important consideration alongside other relevant information",
+    "Research must never influence practice",
+    "Evidence automatically overrides every client preference",
+    "Intuition alone determines the intervention",
+    "證據是其中一項考慮，不是唯一基礎；也不是完全不用證據。"],
+  ["evidence","What is the first of the five EBSW steps?",
+    "Create an answerable practice question",
+    "Apply the first familiar treatment",
+    "Evaluate outcomes before identifying a question",
+    "Select only research supporting the worker's belief",
+    "先把需要轉成可回答問題，然後搜尋。"],
+  ["evidence","Which is the correct sequence of the five steps?",
+    "Question, search, critically appraise, apply, evaluate",
+    "Apply, question, evaluate, search, appraise",
+    "Search, apply, ignore preferences, evaluate, question",
+    "Evaluate, apply, search, question, accept authority",
+    "問、找、評、用、驗；運用時須結合專長及案主價值。"],
+  ["evidence","After finding research, what should happen before applying it?",
+    "Critically examine its quality, relevance and usefulness",
+    "Accept it because it is published",
+    "Ignore whether the study population is relevant",
+    "Use the conclusion without assessing limitations",
+    "搜尋後須批判評读，不是出版便自動可靠或適用。"],
+  ["evidence","Which application of research best matches the lecture?",
+    "Adapt decisions using evidence, expertise, client values and context",
+    "Copy every study procedure regardless of local conditions",
+    "Choose the most fashionable method without assessment",
+    "Treat the client as unable to express preferences",
+    "研究要结合專業判斷、案主及本地情境，不機械照搬。"],
+  ["evidence","Why is outcome evaluation part of EBSW?",
+    "It checks what happened in practice and informs adjustment",
+    "It guarantees the original theory can never be wrong",
+    "It replaces the need to ask a practice question",
+    "It matters only if the intervention is new",
+    "所有介入都可需要檢視結果，不只是創新；評估帮助學習及調整。"],
+  ["evidence","What follows from the lecture's CBT example?",
+    "Evidence about suitable methods can inform choices for particular needs and situations",
+    "CBT is the best intervention for every person",
+    "Any registered worker can use every CBT technique without training",
+    "Preferences and cultural context become irrelevant",
+    "例子是某些焦慮問題可受益，不是所有人、所有問題或所有工作者都適用。"],
+  ["evidence","Which statement about theory and evidence is correct?",
+    "A theory offers an explanation that can be examined using evidence",
+    "Having a theory proves effectiveness",
+    "A theory can never be challenged",
+    "Evidence and theory are identical terms",
+    "Theory不等於Evidence；理論可以被檢視及修正。"],
+  ["evidence","In the lecture's matrix, neither the target factor nor the desired result changes. Which interpretation is shown?",
+    "Intervention fails to change the factor",
+    "Theory supported and objective achieved",
+    "Objective achieved but reasons unknown",
+    "The factor changed but the theory is challenged",
+    "左上格：因素未變、結果未變，講義標示介入未能改變因素。"],
+  ["evidence","In the matrix, the factor changes but the result does not. Which interpretation is shown?",
+    "Problem in Theory",
+    "Objective achieved but reasons unknown",
+    "Theory supported and objective achieved",
+    "Intervention fails to change the factor",
+    "右上格：預期因素變了，結果未變，提示檢視理論。不是一次便確定推翻。"],
+  ["evidence","In the matrix, the result improves but the target factor does not change. Which interpretation is shown?",
+    "Objective achieved but reasons unknown",
+    "Theory conclusively proven",
+    "Intervention changed the target factor",
+    "Neither factor nor result changed",
+    "左下格：目標改善但預期因素沒變，改善原因未知，可能有其他因素。"],
+  ["evidence","In the matrix, both factor and desired result change as expected. Which interpretation is shown?",
+    "Theory supported and objective achieved",
+    "Problem in Theory",
+    "Intervention fails to change the factor",
+    "Objective not achieved",
+    "右下格：與理論預期一致、目標達成；支持不等於確定因果。"],
+  ["evidence","Why does simultaneous improvement in factor and result not conclusively prove causation?",
+    "Other explanations and research-design limitations may remain",
+    "Because evidence can never support any theory",
+    "Because improvements are always meaningless",
+    "Because evaluation is unnecessary",
+    "補充研究理解：時間、其他變化、測量及設計等仍可能影響結果。",true],
+  ["evidence","Which set contains challenges to adopting EBSW mentioned in the lecture?",
+    "Time demands, search skills, limited relevant evidence and debate over evidence",
+    "Too much certainty and no need for skills",
+    "Client preferences being legally irrelevant",
+    "Research always covering every Hong Kong situation",
+    "講義列四類挑戰，另提實務處境及目標可能模糊。"],
+  ["evidence","Why might a worker examine whether overseas research applies locally?",
+    "Participants, services and cultural or institutional conditions may differ",
+    "All overseas evidence must be rejected",
+    "Hong Kong practice should use no research",
+    "Publication location alone determines truth",
+    "補充應用：看適用性，不是外地研究一律拒絕或一律照搬。",true],
+  ["evidence","Which statement best reflects self-sensitive practice?",
+    "Recognise how personal assumptions influence evidence selection and interpretation",
+    "Use only evidence matching personal beliefs",
+    "Treat the worker's preferences as objective proof",
+    "Avoid reflecting on the worker's role",
+    "自我敏感：知道自身如何影響证據選擇及處境理解。"],
+  ["evidence","A worker finds only studies supporting a favoured method. What is the most appropriate next step?",
+    "Review alternative and opposing evidence as well",
+    "Stop searching because agreement proves correctness",
+    "Hide contradictory studies from discussion",
+    "Assume preference is sufficient justification",
+    "願意檢視相反證據，避免只挑支持自己的資料。"],
+  ["evidence","What is the best interpretation of learning from practice mistakes?",
+    "Reflect, address responsibilities and improve practice rather than remaining trapped in guilt",
+    "Mistakes never require action",
+    "Trial and error permits ignoring client safety",
+    "Workers should conceal errors to protect confidence",
+    "講義鼓勵學習，不是免責。安全、適當督導及修正属于補充實務提醒。",true],
+  ["evidence","How are self-sensitive and evidence-informed practice related?",
+    "They can complement one another",
+    "Reflection must replace all evidence",
+    "Evidence makes self-awareness unnecessary",
+    "They cannot be used together",
+    "講義明示兩者可兼容；反思帮助更負責任地使用證據。"],
+
+  ["innovation","Which statement best reflects innovation in the supplied diagram?",
+    "Changing how people act and interact to address social needs intentionally",
+    "Using a new logo without changing any practice",
+    "Replacing traditional methods solely because they are old",
+    "Purchasing technology as proof of effectiveness",
+    "創新焦點是行動、互動及社會需要，不是只換名稱或工具。"],
+  ["innovation","New practices, methods, structures and regulations belong primarily to which diagram dimension?",
+    "Content","Process as user participation","Objective","Population distribution",
+    "Content列新實務、方法、流程、結構及規則。"],
+  ["innovation","Co-creation, user involvement and cross-sector collaboration belong primarily to:",
+    "Process","Objective only","Content as the programme title","Financial output",
+    "此圖Process是如何向社會開放創新過程及參與。"],
+  ["innovation","Responding to social needs and creating social value belong primarily to:",
+    "Objective","Process as recruitment only","Content as rules only","An unrelated population category",
+    "Objective是回應新需求、社會挑戰及創造社會價值。"],
+  ["innovation","What does co-evolution of social innovation and social change suggest?",
+    "Innovation and social change can influence one another over time",
+    "Innovation occurs independently of society",
+    "Social change must stop before innovation begins",
+    "Content, process and objective are always unrelated",
+    "相互演進表示創新及變遷有關連，不是互不影響。"],
+  ["innovation","Are new approaches necessarily better than traditional methods?",
+    "No; appropriateness and effectiveness require assessment",
+    "Yes; novelty is sufficient evidence",
+    "Yes; newer methods have no risks",
+    "No; all innovation should be rejected",
+    "新不自動等於好；也不代表應拒絕所有新方法。"],
+  ["innovation","What is the first step in developing an innovative project?",
+    "Start with service users in mind",
+    "Sell the idea before identifying needs",
+    "Buy technology before assessment",
+    "Choose the most fashionable programme name",
+    "七步第一步：由使用者及需要出發。"],
+  ["innovation","What follows writing down the idea in the lecture's seven-step sequence?",
+    "Gain internal support",
+    "Demonstrate final outcomes immediately",
+    "End evaluation",
+    "Ignore organizational concerns",
+    "次序：使用者→寫構想→內部支持→外部支持→克服障礙→試行學習→展示效能效率。"],
+  ["innovation","What does 'sell the idea to outsiders' most reasonably mean here?",
+    "Explain its value and seek external stakeholder support",
+    "Always charge clients for the proposal",
+    "Replace evidence with promotional claims",
+    "Avoid telling partners about limitations",
+    "這裡sell主要是說服及爭取支持，不一定指商業出售。"],
+  ["innovation","Which sequence follows the lecture?",
+    "Users, idea, internal support, external support, obstacles, trial learning, effectiveness and efficiency",
+    "External promotion, final evaluation, users, internal support, idea, stop learning, obstacles",
+    "Technology, branding, publicity, no assessment, no users, no review, funding",
+    "Trial learning, ignore users, avoid support, finalise without evidence",
+    "按講義七步記憶；真實推行可反覆修正，但題目問講義次序。"],
+  ["innovation","Responsible learning by trial and error requires:",
+    "A monitored pilot with attention to safety, feedback and revision",
+    "Unlimited experimentation without consent",
+    "Ignoring harms because innovation matters more",
+    "Keeping the programme unchanged after negative feedback",
+    "補充：試行要有安全、回饋及修正，不是任意試驗。",true],
+  ["innovation","Which observation best demonstrates effectiveness rather than output alone?",
+    "Evidence that the programme achieved its intended user outcomes",
+    "A large number of posters printed",
+    "An attractive programme title",
+    "A high attendance count without examining outcomes",
+    "效能看目標成果；人次、海報數是產出，不能單獨证明成效。"],
+  ["innovation","Which question concerns efficiency most directly?",
+    "How well were staff time and resources converted into useful outputs?",
+    "Was the logo new?",
+    "Did the worker prefer the method?",
+    "Was the project described as innovative?",
+    "效率關注資源投入與產出；也要兼顧質素與倫理。"],
+  ["innovation","Why might FSA arrangements discourage some innovation?",
+    "Fixed targets and short-term accountability pressures may reduce space for uncertain pilots",
+    "FSAs legally prohibit every new idea",
+    "No funded programme may ever change",
+    "Accountability and innovation can never coexist",
+    "補充分析：目標與時間壓力可能影響試行，不可說FSA全面禁止創新。",true],
+  ["innovation","Which approach best supports sustainability after short-term funding?",
+    "Plan ongoing resources, ownership, partnerships and evaluation",
+    "Assume an initial grant guarantees permanent operation",
+    "Avoid discussing future costs",
+    "Measure publicity while ignoring continued needs",
+    "補充：持續發展須看資源、負責團隊、伙伴及評估，不能只看首次資助。",true],
+  ["innovation","Which practice best illustrates co-design rather than token consultation?",
+    "Users help shape priorities, programme decisions and evaluation",
+    "Users only hear about the finished project",
+    "One comment is collected after all decisions are irreversible",
+    "Staff assume they already know every preference",
+    "補充：共創要有實質影響，不是只在最後收集象徵性意見。",true],
+
+  ["applications","The Support For Carers Project described in the lecture primarily trains:",
+    "Frontline property management personnel",
+    "Only hospital surgeons",
+    "Only children receiving counselling",
+    "Only university researchers",
+    "講義明列前線物業管理人員，培訓辨識及協助有需要長者與照顧者。"],
+  ["applications","If the focus is staff training and organizational capacity in the carers project, which primary level is most reasonable?",
+    "Mezzo","Micro solely because older people eventually benefit","Macro solely because training is mentioned","No level because no social worker is involved",
+    "補充判斷：培訓及組織能力通常mezzo；不是老師已填答案，具體組件可有不同層次。",true],
+  ["applications","Which statement about technology-mediated social work is most responsible?",
+    "Assess accessibility, privacy, competence and suitability rather than assuming technology is superior",
+    "Online delivery automatically removes all access barriers",
+    "AI guarantees unbiased decisions",
+    "Digital tools make human relationships irrelevant",
+    "補充應用：科技可提供機會也有障礙及風險，不能保証較好。",true],
+  ["applications","What can be concluded from the Afrouz and Lucas (2023) reference as supplied?",
+    "The lecture cites a systematic review, but does not supply its detailed results",
+    "Every online intervention has a guaranteed success rate",
+    "The slide proves technology should replace all face-to-face work",
+    "The review's exact effect sizes can be inferred from its title",
+    "只列參考文獻，沒有結果；不能自行臆造效果量或結論。"]
+];
+
+function makeQuestions(){
+  return RAW.map((r,i)=>{
+    const id=i+1;
+    const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+    let seed=(271831+id*7919)>>>0;
+    function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+    for(let n=entries.length-1;n>0;n--){
+      const j=Math.floor(rnd()*(n+1));[entries[n],entries[j]]=[entries[j],entries[n]];
+    }
+    return {id,topic:r[0],q:r[1],options:entries.map(x=>x.text),
+      answer:entries.findIndex(x=>x.right),explanation:r[6],supplement:!!r[7]};
+  });
+}
+const QUESTIONS=makeQuestions();
+if(QUESTIONS.length!==50)throw new Error("Expected 50 questions.");
+Object.entries({culture:10,evidence:20,innovation:16,applications:4}).forEach(([k,n])=>{
+  if(QUESTIONS.filter(q=>q.topic===k).length!==n)throw new Error("Topic count mismatch.");
+});
+const KEY="ss5117_lecture7_trends_50_v1";
+let state={answers:{},large:false,last:1};
+let storageOK=true;
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    state.large=!!saved.large;
+    if(Number.isInteger(saved.last))state.last=saved.last;
+    QUESTIONS.forEach(q=>{
+      const v=saved.answers&&saved.answers[q.id];
+      if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+    });
+  }
+}catch(e){storageOK=false;}
+let active=[],position=0;
+const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+function el(tag,text,cls){
+  const e=document.createElement(tag);
+  if(text!==undefined)e.textContent=text;
+  if(cls)e.className=cls;
+  return e;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+  catch(e){storageOK=false;}
+  $("saveStatus").textContent=storageOK
+    ?"本瀏覽器儲存進度，不會自動跨裝置同步。"
+    :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+}
+function total(qs){
+  const a=qs.filter(has).length,w=qs.filter(wrong).length;
+  return {total:qs.length,answered:a,correct:a-w,wrong:w};
+}
+function updateStats(){
+  const t=total(QUESTIONS);
+  $("answered").textContent=t.answered+"/50";$("correct").textContent=t.correct;
+  $("wrong").textContent=t.wrong;
+  $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+  const done=active.filter(has).length;
+  $("progress").max=Math.max(active.length,1);$("progress").value=done;
+  $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+}
+function showView(view,changeHash=true){
+  if(!["notes","figures","practice","records"].includes(view))view="notes";
+  ["notes","figures","practice","records"].forEach(id=>$(id).hidden=id!==view);
+  document.querySelectorAll(".tab").forEach(b=>{
+    const on=b.dataset.view===view;
+    b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+  });
+  if(view==="records")renderRecords();
+  if(changeHash&&location.hash!=="#"+view){
+    try{history.replaceState(null,"","#"+view);}catch(e){}
+  }
+}
+function buildScope(shuffle=false,resume=false){
+  const topic=$("topic").value,scope=$("scope").value;
+  active=QUESTIONS.filter(q=>(topic==="all"||q.topic===topic)&&
+    (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+  if(shuffle){
+    for(let i=active.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]];
+    }
+  }
+  position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+  renderQuestion();
+}
+function renderQuestion(){
+  updateStats();const card=$("questionCard");card.replaceChildren();
+  if(!active.length){
+    card.append(el("h2","沒有符合條件的題目"),el("p","請調整課題或範圍。","muted"));
+    const b=el("button","顯示全部50題","primary");
+    b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+    card.append(b);return;
+  }
+  position=Math.min(Math.max(position,0),active.length-1);
+  const q=active[position];state.last=q.id;save();
+  card.append(el("span",TOPICS[q.topic].split("｜")[0],"badge"));
+  card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+  if(q.supplement)card.append(el("span","補充理解","badge"));
+  const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+  const group=el("div",undefined,"options");
+  group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+  q.options.forEach((text,i)=>{
+    const b=el("button",undefined,"option");
+    b.append(el("span","ABCD"[i],"letter"),el("span",text));
+    if(has(q)){
+      b.disabled=true;
+      if(i===q.answer)b.classList.add("correct");
+      if(i===state.answers[q.id])b.classList.add("selected");
+      if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      b.setAttribute("aria-label","ABCD"[i]+". "+text+
+        (i===q.answer?"，正確答案":i===state.answers[q.id]?"，你的答案，答錯":""));
+    }
+    b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};group.append(b);
+  });
+  card.append(group);
+  const feedback=el("div");feedback.setAttribute("aria-live","polite");
+  if(has(q)){
+    const good=state.answers[q.id]===q.answer;
+    feedback.className="feedback "+(good?"good":"bad");
+    feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+    feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+    feedback.append(el("strong","中文解說"),el("p",q.explanation));
+    const retry=el("button","重新作答此題");
+    retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+    feedback.append(retry);
+  }else feedback.append(el("p","Choose the best answer. 選擇後顯示中文解說。","small muted"));
+  card.append(feedback);
+  const nav=el("div",undefined,"navigation");
+  const previous=el("button","← 上一題");previous.disabled=position===0;
+  previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+  const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+  next.onclick=()=>{
+    if(position===active.length-1){showView("records");window.scrollTo({top:0,behavior:"smooth"});}
+    else{position++;renderQuestion();focusQuestion();}
+  };
+  nav.append(previous,next);card.append(nav);
+  if($("scope").value!=="all")card.append(el("p","此輪清單保持不變；按「更新篩選」才按最新答案重建錯題或未答題清單。","small muted"));
+}
+function focusQuestion(){
+  const h=$("questionHeading");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+}
+function startPractice(topic="all"){
+  $("topic").value=topic;$("scope").value="all";showView("practice");buildScope();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderRecords(){
+  const summary=$("recordSummary");summary.replaceChildren();
+  const all=total(QUESTIONS);
+  summary.append(el("p","全部50題：已答 "+all.answered+" · 答對 "+all.correct+" · 答錯 "+all.wrong+" · 未答 "+(all.total-all.answered)));
+  Object.entries(TOPICS).forEach(([key,name])=>{
+    const t=total(QUESTIONS.filter(q=>q.topic===key));
+    summary.append(el("p",name+"：已答 "+t.answered+"/"+t.total+"，目前答錯 "+t.wrong+"題。","small"));
+  });
+  const list=$("wrongList");list.replaceChildren();const ws=QUESTIONS.filter(wrong);
+  if(!ws.length){list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;}
+  ws.forEach(q=>{
+    const item=el("div",undefined,"review");
+    item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic].split("｜")[0]),el("p",q.q));
+    item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+    item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+    const b=el("button","查看此題及解說");
+    b.onclick=()=>{
+      $("topic").value="all";$("scope").value="all";active=QUESTIONS.slice();position=q.id-1;
+      showView("practice");renderQuestion();focusQuestion();
+    };
+    item.append(b);list.append(item);
+  });
+}
+function renderNotes(){
+  NOTES.forEach((note,index)=>{
+    const d=el("details");d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+    if(index===0)d.open=true;d.append(el("summary",note[0]));
+    const content=el("div");
+    note[1].forEach(([en,zh])=>content.append(el("p",en,"en"),el("p",zh,"zh")));
+    d.append(content);$("noteList").append(d);
+  });
+  POPULATION.forEach(row=>{
+    const tr=el("tr");
+    row.forEach((text,i)=>{
+      const cell=el(i===0?"th":"td",text);
+      if(i===0)cell.scope="row";
+      tr.append(cell);
+    });
+    $("populationRows").append(tr);
+  });
+}
+function filterNotes(query){
+  const needle=query.trim().toLowerCase();
+  $("noteList").querySelectorAll("details").forEach(d=>{
+    d.hidden=!d.dataset.search.includes(needle);
+    if(needle&&!d.hidden)d.open=true;
+  });
+}
+function expandAll(){$("noteList").querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});}
+function collapseAll(){$("noteList").querySelectorAll("details").forEach(d=>d.open=false);}
+function printSection(section){
+  if(section==="notes"){$("noteSearch").value="";filterNotes("");expandAll();}
+  showView(section);window.print();
+}
+function applyFont(){
+  document.body.classList.toggle("large",state.large);
+  $("fontBtn").setAttribute("aria-pressed",String(state.large));
+  $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+}
+[["all","全部50題"],...Object.entries(TOPICS)].forEach(([value,name])=>{
+  const o=el("option",name);o.value=value;$("topic").append(o);
+});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("topic").onchange=()=>buildScope();$("scope").onchange=()=>buildScope();
+$("shuffle").onclick=()=>buildScope(true);$("ordered").onclick=()=>buildScope(false);
+$("refresh").onclick=()=>buildScope(false);
+$("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+$("noteSearch").oninput=()=>filterNotes($("noteSearch").value);
+$("reviewWrong").onclick=()=>{
+  $("topic").value="all";$("scope").value="wrong";showView("practice");buildScope();focusQuestion();
+};
+$("reset").onclick=()=>{
+  if(!confirm("確定清除全部50題作答紀錄？此操作不能復原。"))return;
+  state.answers={};state.last=1;save();$("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+};
+$("export").onclick=()=>{
+  const data={quiz:"SS5117 Lecture 7",version:"v1",exportedAt:new Date().toISOString(),summary:total(QUESTIONS),
+    records:QUESTIONS.filter(has).map(q=>({
+      id:q.id,topic:TOPICS[q.topic],supplement:q.supplement,question:q.q,
+      selected:"ABCD"[state.answers[q.id]],selectedText:q.options[state.answers[q.id]],
+      correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+      isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+    }))};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="SS5117-Lecture7-records.json";document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+renderNotes();applyFont();buildScope(false,true);showView(location.hash.slice(1)||"notes",false);
+</script>
+</body>
+</html>
