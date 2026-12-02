@@ -1,0 +1,840 @@
+  <!DOCTYPE html>
+  <html lang="zh-Hant">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1e4e68">
+  <title>SS5117 Lecture 8｜Becoming a Competent Social Worker＋40題MC</title>
+  <style>
+  :root{--bg:#f4f7fa;--ink:#1f3340;--muted:#566a77;--main:#1e4e68;--accent:#2f7496;--line:#d5e0e8;--good:#176543;--bad:#a33039}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+  .wrap{max-width:1080px;margin:auto}
+  header{background:var(--main);color:#fff;padding:25px 18px}
+  h1{font-size:clamp(1.45rem,4vw,2.05rem);line-height:1.35;margin:0 0 8px}
+  h2{font-size:1.32rem;margin:0 0 12px}
+  h3{font-size:1.08rem;margin:12px 0 8px}
+  header p{margin:5px 0;color:#e3eff8}
+  main{padding:18px 16px 46px}
+  button,select,input{font:inherit}
+  button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--main)}
+  button:disabled{cursor:default;opacity:.65}
+  button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+  .primary,.tab.active{background:var(--main);border-color:var(--main);color:#fff}
+  .row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .tabs{margin-bottom:14px}
+  .tabs button{flex:1}
+  .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  .notice{background:#fff7e5;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+  .highlight{background:#ebf3fa;border-left:4px solid var(--main);padding:14px;border-radius:9px;margin:12px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+  .stat strong{display:block;color:var(--main);font-size:1.4rem}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{font-size:.92rem;font-weight:650}
+  select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  progress{width:100%;height:12px;accent-color:var(--main)}
+  .badge{display:inline-block;background:#eaf1f7;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+  .badge.sup{background:#fff2d9;color:#7a4f00}
+  .question{font-size:1.18rem;line-height:1.65;margin:8px 0 18px}
+  .options{display:grid;gap:10px}
+  .option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+  .letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf2f6;text-align:center;font-weight:700}
+  .option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+  .option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+  .option.selected .letter{background:var(--main);color:#fff}
+  .feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;margin-top:17px}
+  .feedback.good{border-color:var(--good);background:#edf8f1}
+  .feedback.bad{border-color:var(--bad);background:#fff2f1}
+  .feedback p{margin:8px 0}
+  .navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+  summary{font-weight:700;cursor:pointer;min-height:35px}
+  .en{font-weight:650;color:var(--main);margin-bottom:2px}
+  .zh{margin:4px 0 14px}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  caption{text-align:left;font-weight:700;margin-bottom:10px}
+  th,td{text-align:left;vertical-align:top;padding:10px;border:1px solid var(--line)}
+  th{background:#eef3f8}
+  /* Visual reconstructions */
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:8px;margin:16px 0}
+  .tier{border-radius:10px;padding:12px 16px;text-align:center;border:1px solid rgba(0,0,0,.1);font-size:.95rem}
+  .tier strong{display:block}
+  .t4{width:54%;background:#d8f0ff}
+  .t3{width:69%;background:#dcf5dc}
+  .t2{width:84%;background:#fff7cc}
+  .t1{width:100%;background:#ffe1e1}
+  .bar721{display:flex;border-radius:12px;overflow:hidden;margin:14px 0;font-weight:700;color:#fff;text-align:center}
+  .b70{flex:70;background:#e06a2b;padding:14px 8px}
+  .b20{flex:20;background:#29a3b8;padding:14px 6px}
+  .b10{flex:10;background:#1e6b87;padding:14px 4px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+  .box{background:#f5f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .formula{font-size:1.55rem;font-weight:800;color:var(--main);margin:4px 0 8px}
+  .cycle{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+  .step{background:#f2f8fb;border:1px solid #c9dce7;border-radius:12px;padding:12px}
+  .step .num{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#d96226;color:#fff;font-weight:700;margin-bottom:6px}
+  ul,ol{padding-left:23px}
+  li{margin:7px 0}
+  .review{border-top:1px solid var(--line);padding:14px 0}
+  .review p{margin:7px 0}
+  .large{font-size:1.13rem}
+  .large .question{font-size:1.45rem}
+  [hidden]{display:none!important}
+  footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+  @media(max-width:750px){
+    .cycle{grid-template-columns:1fr}
+    .grid3,.grid2,.filters{grid-template-columns:1fr}
+    .t4,.t3,.t2,.t1{width:100%}
+    .bar721{flex-direction:column}
+  }
+  @media(max-width:650px){
+    .tabs{display:grid;grid-template-columns:1fr 1fr}
+    .card{padding:16px}
+    .navigation button{flex:1}
+    th,td{padding:8px}
+  }
+  @media print{
+    header{background:#fff;color:#000}header p{color:#000}
+    nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}
+    body{background:#fff}details,.card{break-inside:avoid}
+  }
+  </style>
+  </head>
+  <body>
+  <header><div class="wrap">
+    <h1>SS5117 Lecture 8｜Becoming a Competent Social Worker</h1>
+    <p>能力層次 · 學習原則與方法 · 反思循環 · 倦怠預防 · 課堂補充（PCS／SWRB／CSWE EPAS）</p>
+    <p>Kwan Chi Kin · 2026 · 中英筆記＋講義圖解重建＋40題英文MC</p>
+  </div></header>
+
+  <main class="wrap">
+    <nav class="tabs" aria-label="溫習頁面">
+      <button class="tab" data-view="notes">中英筆記</button>
+      <button class="tab" data-view="figures">圖解與制度對照</button>
+      <button class="tab" data-view="practice">40題MC</button>
+      <button class="tab" data-view="records">紀錄／錯題</button>
+    </nav>
+
+    <div class="row" id="toolbar">
+      <button id="fontBtn" aria-pressed="false">大字模式</button>
+      <span id="saveStatus" class="small muted" role="status"></span>
+    </div>
+
+    <section class="stats" aria-label="全部40題統計">
+      <div class="stat"><strong id="answered">0/40</strong><span>已作答</span></div>
+      <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+      <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+      <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+    </section>
+
+    <section id="notes" hidden>
+      <div class="card">
+        <h2>Lecture 8｜全課與補充重點</h2>
+        <div class="highlight">
+          <strong>Conscious Competence → 721 / L ≥ C / L = P + Q → Work-based Learning &amp; Reflective Cycle → Burnout Prevention → PCS &amp; EPAS</strong><br>
+          察覺能力層次 → 掌握學習原則 → 運用職場學習與反思循環 → 預防職業倦怠 → 認識香港 PCS 與美國 EPAS 課程標準。
+        </div>
+        <div class="notice small">
+          本頁按上載之 <strong>SS5117_Lecture 8_2026.pptx</strong>、4 張講義截圖及課堂補充筆記（PCS／SWRB／CSWE EPAS）整理。
+          標示「課堂補充」或「補充理解」者，屬課堂口頭提及或概念延伸；其中 PCS 第 9 版動向未有正式定稿條文，應與現行制度區分記憶。
+        </div>
+        <div class="row noprint">
+          <button class="primary" onclick="startPractice()">開始40題MC</button>
+          <button onclick="expandAll()">展開全部</button>
+          <button onclick="collapseAll()">收起全部</button>
+          <button onclick="printSection('notes')">列印／另存PDF</button>
+        </div>
+        <label class="noprint">搜尋筆記<input id="noteSearch" type="search" placeholder="例如 721、Revans、Reflective、Burnout、PCS、EPAS"></label>
+      </div>
+      <div id="noteList"></div>
+    </section>
+
+    <section id="figures" hidden>
+      <div class="card">
+        <h2>講義圖解與制度對照表</h2>
+        <p>重建 Lecture 8 的 4 張核心講義圖表，並附上「美國 CSWE EPAS vs 香港 SWRB PCS」比較表，方便快速背誦。</p>
+        <button class="noprint" onclick="printSection('figures')">列印／另存本頁PDF</button>
+      </div>
+
+      <div class="card">
+        <h3>圖表 1｜Conscious Competence Model（意識能力金字塔）</h3>
+        <p class="small muted">講義配圖名言：《禮記・學記》「學然後知不足，教然後知困」。由底層往上進階：</p>
+        <div class="pyramid" role="list" aria-label="能力四層次，由高至低顯示">
+          <div class="tier t4" role="listitem"><strong>4. Unconscious Competence（無意識有能力）</strong>Right Intuition（正確直覺）</div>
+          <div class="tier t3" role="listitem"><strong>3. Conscious Competence（有意識有能力）</strong>Right Analysis（正確分析）</div>
+          <div class="tier t2" role="listitem"><strong>2. Conscious Incompetence（有意識無能力）</strong>Wrong Analysis（錯誤分析）</div>
+          <div class="tier t1" role="listitem"><strong>1. Unconscious Incompetence（無意識無能力）</strong>Wrong Intuition（錯誤直覺）</div>
+        </div>
+        <div class="notice small">
+          <strong>記憶口訣：</strong>底層到頂層是 <strong>錯直覺 → 錯分析 → 對分析 → 對直覺</strong>。進入第 2 層（知道自己不懂）正是「學然後知不足」的學習起點。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>圖表 2｜"721" Model for Learning（721 學習模型）</h3>
+        <p class="small muted">出處：關志健 (2024)《7 天改不了社會》。香港：香港城市大學出版社，p.198–199。</p>
+        <div class="bar721" aria-label="70%在職經驗，20%非正式學習，10%正式學習">
+          <div class="b70">70% On-the-job Experience</div>
+          <div class="b20">20% Informal</div>
+          <div class="b10">10% Formal</div>
+        </div>
+        <div class="grid3">
+          <div class="box"><strong>70% On-the-job Experience</strong><br>在職經驗<br><span class="small muted">e.g. challenging assignments（具挑戰性的工作任務）</span></div>
+          <div class="box"><strong>20% Informal Learning</strong><br>非正式學習<br><span class="small muted">e.g. developmental relationships（促進發展的人際關係，如督導、同儕）</span></div>
+          <div class="box"><strong>10% Formal Learning</strong><br>正式學習<br><span class="small muted">e.g. coursework and training（課堂課程與正規培訓）</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>圖表 3｜兩條學習原則公式（L ≥ C 與 L = P + Q）</h3>
+        <div class="grid2">
+          <div class="box">
+            <div class="formula">L ≥ C</div>
+            <strong>Rate of Learning ≥ Rate of Change</strong>
+            <p class="small">Revans (1980)；關志健 (2024), p.190–191。個人與組織要生存，學習速度（L）必須等於或大於面對的改變速度（C）。講義例子：COVID 疫情衝擊。</p>
+          </div>
+          <div class="box">
+            <div class="formula">L = P + Q</div>
+            <strong>Programmed Knowledge (P) + Questioning Insight (Q)</strong>
+            <p class="small"><strong>P</strong> 由專家提出（proposed by the expert）；<strong>Q</strong> 由你自己發問（asked by you!）。真實實務情境不會與專家提出的完全一樣，必須靠 Q 補足。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>圖表 4｜The Reflective Cycle（反思循環：講義 5 步版）</h3>
+        <div class="cycle">
+          <div class="step"><span class="num">1</span><br><strong>Description</strong><br><span class="small">What happened?（發生了甚麼事？）</span></div>
+          <div class="step"><span class="num">2</span><br><strong>Feelings</strong><br><span class="small">What were you thinking and feeling?（當時在想與感受甚麼？）</span></div>
+          <div class="step"><span class="num">3</span><br><strong>Evaluation</strong><br><span class="small">What was good and bad about the experience?（有甚麼好與不好？）</span></div>
+          <div class="step"><span class="num">4</span><br><strong>Conclusions</strong><br><span class="small">What alternatives did you have?（當時還有甚麼其他選擇？）</span></div>
+          <div class="step"><span class="num">5</span><br><strong>Action</strong><br><span class="small">What would you do if it happened again?（再發生會怎樣做？）</span></div>
+        </div>
+        <div class="notice small">
+          <strong>⚠️ 防混淆提醒：</strong>傳統 Gibbs 反思循環有 6 步（含獨立的 Analysis），但<strong>本課講義第 11 頁只有上述 5 步</strong>。考試請按講義的 5 個步驟名稱及對應問句作答。
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>圖表 5｜課堂補充：美國 CSWE EPAS vs 香港 SWRB PCS</h3>
+        <div class="tablewrap"><table>
+          <caption>社工課程標準與監管機構對照</caption>
+          <thead><tr><th>比較項目</th><th>美國（CSWE）</th><th>香港（SWRB）</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">監管／認證機構</th><td><strong>CSWE</strong>（Council on Social Work Education）</td><td><strong>SWRB</strong>（Social Workers Registration Board，法定機構）</td></tr>
+            <tr><th scope="row">課程標準文件</th><td><strong>EPAS</strong>（Educational Policy and Accreditation Standards）</td><td><strong>PCS</strong>（Principles, Criteria and Standards for Recognising Qualifications in Social Work）</td></tr>
+            <tr><th scope="row">制度約束力</th><td>影響國際教材與教育理念，但對香港院校無香港法定約束力</td><td>香港認可社工課程（如 CityU MSW）必須遵循 PCS 以維持學歷認可地位（含小班教學等要求）</td></tr>
+            <tr><th scope="row">最新動向</th><td>現行 2022 EPAS 含 ADEI；2029 EPAS 草案擬移除獨立 ADEI／多元字眼，引發爭議</td><td>現行 <strong>PCS 第 8 版（PCS 8）</strong>；課堂提及未來 PCS 9 可能納入國家安全相關要求（未見正式定稿）</td></tr>
+            <tr><th scope="row">防混淆重點</th><td>EPAS 屬課程認證標準，亦可供自我檢視核心能力</td><td><strong>PCS ≠ RSW</strong>（修畢認可課程不自動等同註冊）；<strong>PCS ≠ PCF</strong>（能力框架）</td></tr>
+          </tbody>
+        </table></div>
+        <button class="primary noprint" style="margin-top:12px" onclick="startPractice('standards')">練習 PCS 與 EPAS 補充 8 題</button>
+      </div>
+    </section>
+
+    <section id="practice" hidden>
+      <div class="card">
+        <h2>40題英文MC＋中文解說</h2>
+        <div class="filters">
+          <label>課題<select id="topic"></select></label>
+          <label>範圍<select id="scope">
+            <option value="all">全部題目</option>
+            <option value="unanswered">未作答</option>
+            <option value="wrong">目前錯題</option>
+          </select></label>
+        </div>
+        <div class="row" style="margin-top:13px">
+          <button id="shuffle">隨機排序</button>
+          <button id="ordered">原本次序</button>
+          <button id="refresh">更新篩選</button>
+        </div>
+        <p class="small muted">能力與學習原則 12 題、學習方法與反思循環 10 題、倦怠警訊與預防 10 題、PCS／SWRB／CSWE EPAS 補充 8 題。</p>
+        <progress id="progress" value="0" max="40" aria-label="目前範圍作答進度"></progress>
+        <div id="scopeText" class="small muted"></div>
+      </div>
+      <div id="questionCard" class="card"></div>
+      <div class="notice small">本題庫為自製溫習題，非老師原題；標有「課堂補充」之題目涵蓋你提供的 PCS、SWRB 與 CSWE EPAS 課堂筆記。</div>
+    </section>
+
+    <section id="records" hidden>
+      <div class="card">
+        <h2>作答紀錄</h2><div id="recordSummary"></div>
+        <p class="small muted">重做答對後會從目前錯題移除。進度儲存在本機瀏覽器，不跨裝置同步。</p>
+        <div class="row">
+          <button id="reviewWrong" class="primary">重溫全部錯題</button>
+          <button id="export">匯出JSON紀錄</button>
+          <button id="reset">清除全部紀錄</button>
+        </div>
+      </div>
+      <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+    </section>
+
+    <footer>
+      來源：使用者上載之 SS5117_Lecture 8_2026.pptx、4 張講義截圖，以及課堂補充筆記（SWRB PCS 與 CSWE EPAS）。
+      中文為溫習意譯；PCS 9 與 EPAS 2029 草案屬動態趨勢，請以官方最終公佈及老師課堂指示為準。
+      無外部圖片、字型或程式庫依賴。紀錄保存於本機瀏覽器，私密模式或清除資料可能導致進度遺失。
+    </footer>
+  </main>
+
+  <script>
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const TOPICS={
+    competence:"能力模型與學習原則｜12題",
+    methods:"學習方法與反思循環｜10題",
+    burnout:"職業倦怠警訊與預防｜10題",
+    standards:"課堂補充：PCS、SWRB與EPAS｜8題"
+  };
+
+  const NOTES=[
+    ["1｜Social Work in the Mainland & Core Competencies：變遷與核心能力",[
+      ["Guangzhou has over 1 million registered active workers in new forms of employment (ride-hailing drivers, food delivery workers, couriers).","數碼與平台經濟迅速發展，廣州有逾百萬名註冊活躍的新就業形態勞動者（網約車司機、外賣員、快遞員）。這說明社會環境急劇變化，社工須持續學習以回應新需要。"],
+      ["You can test your level of competence by using the CSWE competencies.","可運用 CSWE 核心能力標準檢視自身的社工專業能力水平。"]
+    ]],
+    ["2｜Conscious Competence Model：意識能力模型（四層次）",[
+      ["Level 1 (Bottom): Unconscious Incompetence — Wrong Intuition.","無意識無能力（錯誤直覺）：不知道自己不懂，憑錯誤直覺行事。"],
+      ["Level 2: Conscious Incompetence — Wrong Analysis.","有意識無能力（錯誤分析）：察覺自身不足或分析有誤，對應名言「學然後知不足，教然後知困」。"],
+      ["Level 3: Conscious Competence — Right Analysis.","有意識有能力（正確分析）：能正確執行專業技巧，但需要刻意專注與分析。"],
+      ["Level 4 (Top): Unconscious Competence — Right Intuition.","無意識有能力（正確直覺）：能力已內化，能自然、純熟且準確地運用專業判斷。"]
+    ]],
+    ["3｜'721' Model for Learning：721 學習模型",[
+      ["70% On-the-job Experience (e.g., challenging assignments).","70% 來自在職經驗，例如處理具挑戰性的實務任務。"],
+      ["20% Informal Learning (e.g., developmental relationships).","20% 來自非正式學習，例如督導、同儕交流等促進發展的人際關係。"],
+      ["10% Formal Learning (e.g., coursework and training).","10% 來自正式學習，例如課堂課程與正規培訓。出處：關志健 (2024)《7天改不了社會》，p.198–199。"]
+    ]],
+    ["4｜Learning Formulas：L ≥ C 與 L = P + Q",[
+      ["L ≥ C (Revans, 1980): Rate of Learning must be equal to or greater than Rate of Change.","個人與組織若要生存，學習速度（L）必須等於或大於面對的改變速度（C）。講義以 COVID 疫情為例；出處：關志健 (2024), p.190–191。"],
+      ["L = P + Q: Programmed knowledge (P) + Questioning insight (Q).","學習包含兩大元素：P 是專家提出的既有系統化知識；Q 是由學習者自己發問的提問洞察。"],
+      ["Will real practice situations be identical to the ones the expert proposed?","真實實務情境不會與教科書或專家預設完全一致，因此不能只背誦 P，必須透過 Q 批判提問。"]
+    ]],
+    ["5｜Learning Methods & Work-based Learning：學習方法與職場學習",[
+      ["Voluntary continuing professional development (CPD) in the past; Self-managed learning (Rutter, 2012).","過去持續專業發展屬自願性質；現強調自我管理學習（Self-managed learning），主動規劃專業成長。"],
+      ["Six work-based learning activities: Shadowing, Demonstrating/modelling, Role-play, Case-study work, Simulation, Critical incident analysis.","六種職場為本學習活動：跟隨觀察、示範／模範學習、角色扮演、個案研討、模擬練習、關鍵事件分析。"]
+    ]],
+    ["6｜The Reflective Cycle（講義 5 步版反思循環）",[
+      ["1. Description: What happened?","描述：發生了甚麼事？"],
+      ["2. Feelings: What were you thinking and feeling?","感受：你當時在想甚麼、有甚麼感受？"],
+      ["3. Evaluation: What was good and bad about the experience?","評估：這次經驗有甚麼好與不好的地方？"],
+      ["4. Conclusions: What alternatives did you have?","結論：你當時還有甚麼其他選擇？"],
+      ["5. Action: What would you do if it happened again?","行動：如果同樣情況再次發生，你會怎樣做？（注意：本課講義為 5 步版，不含獨立的 Analysis 步驟。）"]
+    ]],
+    ["7｜Warning Signs of Burnout：倦怠六大警訊（Wilson, 2016）",[
+      ["Lack of enthusiasm about work; Reduced compassion or empathy for clients; Depression symptoms.","個人情緒與態度警訊：對工作缺乏熱誠、對案主的同理心／憐憫心下降、出現抑鬱症狀。"],
+      ["Mismatch between job rewards and performance; A non-collaborative workplace; Feeling a lack of job control (minimizing autonomy).","工作環境與回報警訊：薪酬／認可等回報與表現不匹配、職場缺乏協作、缺乏工作掌控感而削弱自主權。"]
+    ]],
+    ["8｜Preventing Social Work Burnout：預防倦怠七法",[
+      ["Set limits; Maintain boundaries; Make time for you; Take time off.","工作與生活界線：訂立限度、維持專業與個人界線、為自己預留時間、適時休假。"],
+      ["Eat, drink and sleep well; Engage in physical activity; Talk to someone.","身心與支持：飲食睡眠充足、保持體能活動、向他人傾訴尋求支援。"]
+    ]],
+    ["9｜課堂補充：SWRB 與 PCS 的關係（香港社工課程監管）",[
+      ["SWRB (Social Workers Registration Board) is the statutory regulator; PCS (Principles, Criteria and Standards for Recognising Qualifications in Social Work) is its standard document for assessing programmes.","SWRB 是法定規管機構，PCS 則是 SWRB 制定並用以評審及監察香港社工課程的準則文件。所有認可院校課程（如 CityU MSW）須跟足 PCS（包括小班教學等要求）。"],
+      ["Current version is PCS 8th edition; future PCS 9 was mentioned in class as possibly adding national security elements.","現行版本為 PCS 第 8 版（PCS 8）；課堂提及未來 PCS 9 或加入國家安全相關要求，溫習時應將現行制度與未來動向區分。"],
+      ["PCS ≠ RSW; PCS ≠ PCF.","修畢符合 PCS 的認可課程只代表符合學歷資格，不等於自動成為 RSW（須個人申請註冊）；PCS（課程認可標準）亦不同於 PCF（Professional Competency Framework，專業能力框架）。"]
+    ]],
+    ["10｜課堂補充：美國 CSWE EPAS 與 2029 年草案爭議",[
+      ["CSWE (Council on Social Work Education) issues EPAS (Educational Policy and Accreditation Standards) in the US.","CSWE 是美國社工教育認證機構，EPAS 規範美國社工課程的教學政策與核心能力標準。"],
+      ["2022 EPAS includes ADEI; the 2029 EPAS draft proposes removing standalone ADEI / diversity competency language, sparking debate.","2022 EPAS 設有獨立的 ADEI（反種族主義、多元、公平與共融）能力；2029 EPAS 草案在美國政治壓力下擬移除相關獨立字眼，引發專業爭議。"],
+      ["Intellectual influence vs. statutory jurisdiction.","香港社工教育在教材與理念上深受美國影響，但香港院校並不歸 CSWE 認證，法律與學歷認可只須遵循香港 SWRB 的 PCS。"]
+    ]]
+  ];
+
+  // [topic, question, correct, d1, d2, d3, explanation, isSupplement]
+  const RAW=[
+    // competence (12)
+    ["competence","Why does Lecture 8 mention over 1 million registered active workers in new forms of employment in Guangzhou?",
+      "To illustrate rapid social and economic change requiring ongoing professional learning",
+      "To argue that Hong Kong social workers must relocate to Guangzhou",
+      "To prove that traditional casework is no longer allowed",
+      "To show that platform workers do not need social services",
+      "講義以廣州數碼與平台經濟下的新就業形態勞動者為例，說明社會急劇變化，社工須持續學習回應新興需要。"],
+    ["competence","In the Conscious Competence Model, what is the lowest level of the hierarchy?",
+      "Unconscious Incompetence (Wrong Intuition)",
+      "Conscious Incompetence (Wrong Analysis)",
+      "Conscious Competence (Right Analysis)",
+      "Unconscious Competence (Right Intuition)",
+      "金字塔最底層是 Unconscious Incompetence（無意識無能力），對應 Wrong Intuition（錯誤直覺）。"],
+    ["competence","Which pairing in the Conscious Competence Model matches the lecture diagram?",
+      "Conscious Incompetence — Wrong Analysis",
+      "Conscious Incompetence — Right Intuition",
+      "Unconscious Competence — Wrong Analysis",
+      "Conscious Competence — Wrong Intuition",
+      "講義四層對應為：Unconscious Incompetence（Wrong Intuition）→ Conscious Incompetence（Wrong Analysis）→ Conscious Competence（Right Analysis）→ Unconscious Competence（Right Intuition）。"],
+    ["competence","At which level can a social worker perform skills accurately and naturally through 'Right Intuition'?",
+      "Unconscious Competence",
+      "Conscious Competence",
+      "Conscious Incompetence",
+      "Unconscious Incompetence",
+      "最高層 Unconscious Competence（無意識有能力）代表技巧已內化，對應 Right Intuition（正確直覺）。"],
+    ["competence","A trainee social worker realizes they made mistakes in an assessment and starts seeking supervision. Which stage best reflects this shift?",
+      "Conscious Incompetence",
+      "Unconscious Incompetence",
+      "Unconscious Competence",
+      "Permanent incompetence",
+      "察覺自己不足（學然後知不足）並開始尋求學習，正是由第 1 層進入第 2 層 Conscious Incompetence。"],
+    ["competence","In the '721' Model for Learning, what does the 70% represent?",
+      "On-the-job experience, such as challenging assignments",
+      "Formal learning, such as coursework and training",
+      "Informal learning, such as developmental relationships",
+      "Independent reading of academic journals only",
+      "721 模型中，70% 為 On-the-job Experience（在職經驗），講義例子為 challenging assignments。"],
+    ["competence","In the '721' Model for Learning, developmental relationships (e.g., mentoring and supervision) are given as an example of:",
+      "20% Informal Learning",
+      "70% On-the-job Experience",
+      "10% Formal Learning",
+      "0% Unplanned Learning",
+      "20% 是 Informal Learning（非正式學習），講義例子為 developmental relationships。"],
+    ["competence","According to the '721' Model for Learning, coursework and training account for:",
+      "10% (Formal Learning)",
+      "20% (Informal Learning)",
+      "70% (On-the-job Experience)",
+      "50% (Classroom Learning)",
+      "Coursework and training 屬於 Formal Learning（正式學習），在 721 模型中佔 10%。"],
+    ["competence","What does Revans' (1980) formula L ≥ C mean?",
+      "The rate of learning must be equal to or greater than the rate of change to survive",
+      "The level of competence must always be lower than caseload size",
+      "Formal lectures must exceed client contact hours",
+      "Learning stops once environmental change slows down",
+      "Revans (1980) 指出個人與組織若要生存，學習速度（L）必須等於或大於面對的改變速度（C）。"],
+    ["competence","In the formula L = P + Q, what do P and Q stand for?",
+      "Programmed knowledge (P) and Questioning insight (Q)",
+      "Practice hours (P) and Qualification standards (Q)",
+      "Personal values (P) and Quantitative data (Q)",
+      "Policy rules (P) and Quality assurance (Q)",
+      "L = P + Q 代表學習由 Programmed knowledge（既有系統化知識）與 Questioning insight（提問洞察）組成。"],
+    ["competence","According to the lecture slide on L = P + Q, who proposes P and who asks Q?",
+      "P is proposed by the expert, while Q is asked by you",
+      "P is asked by clients, while Q is written in textbooks",
+      "Both P and Q are fixed by statutory regulators",
+      "Q is proposed by the expert, while P is invented by the student",
+      "講義明確指出：P is proposed by the expert while Q is asked by you!"],
+    ["competence","Why is Questioning insight (Q) essential alongside Programmed knowledge (P)?",
+      "Real practice situations are rarely identical to the ones proposed by experts",
+      "Expert knowledge is always completely useless in social work",
+      "Asking questions replaces the need to learn any theory",
+      "Supervisors prohibit workers from using programmed knowledge",
+      "真實實務處境不會與專家預設的情況完全一致，因此不能只依賴 P，必須透過 Q 批判提問與調適。"],
+
+    // methods (10)
+    ["methods","According to Lecture 8, how was continuing professional development (CPD) characterized in the past?",
+      "Voluntary",
+      "Strictly prohibited",
+      "Managed exclusively by clients",
+      "Limited to written exams only",
+      "講義第 8 頁指出：Voluntary continuing professional development in the past（過去屬自願性質）。"],
+    ["methods","Which concept cited from Rutter (2012) emphasizes practitioners taking active responsibility for their own ongoing development?",
+      "Self-managed learning",
+      "Passive compliance",
+      "Unconscious incompetence",
+      "Compulsory rote memorization",
+      "講義引用 Rutter (2012) 強調 Self-managed learning（自我管理學習）。"],
+    ["methods","Which of the following is NOT listed among the six work-based learning activities in Lecture 8?",
+      "Standardized multiple-choice testing",
+      "Shadowing",
+      "Critical incident analysis",
+      "Demonstrating / modelling",
+      "講義所列六項職場學習活動為：Shadowing、Demonstrating/modelling、Role-play、Case-study work、Simulation、Critical incident analysis。"],
+    ["methods","Following an experienced social worker to observe how they conduct home visits best illustrates which work-based learning activity?",
+      "Shadowing",
+      "Critical incident analysis",
+      "Formal coursework",
+      "Burnout prevention",
+      "Shadowing（跟隨觀察／見習）是指跟隨資深同工觀察其真實工作過程。"],
+    ["methods","Examining a particularly challenging or emotionally intense practice event in depth to extract learning is known as:",
+      "Critical incident analysis",
+      "Shadowing",
+      "Wrong intuition",
+      "Voluntary CPD",
+      "Critical incident analysis（關鍵事件分析）是針對具衝擊性或關鍵性的實務事件作深入反思剖析。"],
+    ["methods","How many stages are shown in the Reflective Cycle diagram in Lecture 8?",
+      "5 stages",
+      "3 stages",
+      "7 stages",
+      "8 stages",
+      "注意防混淆：雖然傳統 Gibbs 模型有 6 步，但本課講義第 11 頁的 Reflective Cycle 圖示為 5 個步驟。"],
+    ["methods","Which sequence correctly matches the 5 stages of the Reflective Cycle in Lecture 8?",
+      "Description → Feelings → Evaluation → Conclusions → Action",
+      "Feelings → Description → Action → Evaluation → Conclusions",
+      "Evaluation → Description → Feelings → Action → Conclusions",
+      "Description → Action → Evaluation → Feelings → Conclusions",
+      "講義 5 步次序：1. Description → 2. Feelings → 3. Evaluation → 4. Conclusions → 5. Action。"],
+    ["methods","In the Lecture 8 Reflective Cycle, which question corresponds to 'Evaluation'?",
+      "What was good and bad about the experience?",
+      "What happened?",
+      "What were you thinking and feeling?",
+      "What would you do if it happened again?",
+      "Evaluation（評估）對應的問題是：What was good and bad about the experience?"],
+    ["methods","In the Lecture 8 Reflective Cycle, 'What alternatives did you have?' belongs to which stage?",
+      "Conclusions",
+      "Description",
+      "Feelings",
+      "Action",
+      "在講義 5 步版中，Conclusions（結論）對應的問題是：What alternatives did you have?（當時還有甚麼其他選擇？）。"],
+    ["methods","In the Lecture 8 Reflective Cycle, which stage asks 'What would you do if it happened again?'",
+      "Action",
+      "Evaluation",
+      "Feelings",
+      "Conclusions",
+      "第 5 步 Action（行動）對應：What would you do if it happened again?（如再發生會怎樣做？）。"],
+
+    // burnout (10)
+    ["burnout","According to Wilson (2016) in Lecture 8, which of the following is a warning sign of burnout?",
+      "Reduced compassion or empathy for clients",
+      "Increased enthusiasm for challenging assignments",
+      "Strong collaborative support among colleagues",
+      "High perceived autonomy and job control",
+      "Wilson (2016) 列出對案主同理心或憐憫心下降（Reduced compassion or empathy for clients）為倦怠警訊之一。"],
+    ["burnout","A social worker feels that their heavy workload and strong performance receive neither fair pay nor recognition. Which burnout warning sign (Wilson, 2016) does this illustrate?",
+      "Mismatch between job rewards and performance",
+      "Unconscious competence",
+      "Developmental relationships",
+      "Setting healthy limits",
+      "這對應 Mismatch between job rewards (e.g., compensation and recognition) and performance（回報與表現不匹配）。"],
+    ["burnout","According to Wilson (2016), feeling a lack of job control is a warning sign of burnout because it:",
+      "Minimizes autonomy",
+      "Increases formal learning",
+      "Eliminates the need for boundaries",
+      "Guarantees right intuition",
+      "講義明確列出：Feeling a lack of job control, which minimizes autonomy（缺乏工作掌控感，削弱自主權）。"],
+    ["burnout","Which group contains ONLY burnout warning signs listed by Wilson (2016) in Lecture 8?",
+      "Lack of enthusiasm, non-collaborative workplace, depression symptoms",
+      "Setting limits, taking time off, engaging in physical activity",
+      "Shadowing, role-play, simulation",
+      "Right intuition, right analysis, programmed knowledge",
+      "對工作缺乏熱誠、缺乏協作的工作環境、抑鬱症狀均屬 Wilson (2016) 所列警訊。"],
+    ["burnout","Which of the following is a workplace/organizational warning sign of burnout in Wilson (2016)?",
+      "A non-collaborative workplace",
+      "Eating and sleeping well",
+      "Talking to someone for support",
+      "Maintaining clear personal boundaries",
+      "A non-collaborative workplace（缺乏協作的職場）屬工作環境層面的倦怠警訊。"],
+    ["burnout","Which strategy is explicitly listed under 'Preventing Social Work Burnout' in Lecture 8?",
+      "Maintain boundaries",
+      "Work overtime continuously to prove commitment",
+      "Avoid discussing work stress with anyone",
+      "Suppress all emotional responses permanently",
+      "預防倦怠七法包括：Set limits、Eat/drink/sleep well、Maintain boundaries、Make time for you、Engage in physical activity、Take time off、Talk to someone。"],
+    ["burnout","A social worker decides not to answer non-urgent work messages after office hours and schedules weekly exercise. Which prevention strategies are being applied?",
+      "Maintaining boundaries, setting limits, and engaging in physical activity",
+      "Shadowing and critical incident analysis",
+      "Conscious incompetence and wrong analysis",
+      "Ignoring client safety and avoiding supervision",
+      "下班後不回覆非緊急訊息體現維持界線與訂立限度；安排運動則是體能活動（Engage in physical activity）。"],
+    ["burnout","Why is 'Talk to someone' included in preventing social work burnout?",
+      "Seeking support helps process emotional strain rather than carrying stress in isolation",
+      "It allows workers to breach client confidentiality freely",
+      "It replaces all professional supervision",
+      "It guarantees immediate promotion",
+      "向信任的對象、同工或督導傾訴有助紓緩情緒壓力，當然仍須遵守保密原則。"],
+    ["burnout","Which option is NOT one of the seven burnout prevention items listed in Lecture 8?",
+      "Increase caseload to build resilience",
+      "Eat, drink and sleep well",
+      "Make time for you",
+      "Take time off",
+      "增加個案量並非預防倦怠的方法；其餘三項均在講義七法之列。"],
+    ["burnout","A colleague who used to be energetic now appears emotionally detached from clients, feels powerless over work schedules, and reports persistent low mood. What is the most reasonable interpretation based on Lecture 8?",
+      "Multiple warning signs of burnout are present and support/intervention should be considered",
+      "The colleague has reached Unconscious Competence",
+      "This is normal and requires no attention",
+      "The colleague simply needs more formal lectures",
+      "同時出現同理心下降、缺乏工作掌控感及抑鬱／低落情緒，符合多項倦怠警訊，應正視並尋求支援。"],
+
+    // standards (8) - Class Supplement
+    ["standards","What is the relationship between SWRB and PCS in Hong Kong?",
+      "SWRB is the statutory regulatory body, and PCS is the standard document it uses to assess and monitor recognized social work programmes",
+      "PCS is the statutory regulator that monitors SWRB",
+      "PCS is a US accreditation manual enforced by CSWE in Hong Kong",
+      "SWRB and PCS are both voluntary student clubs",
+      "課堂補充核心：SWRB（社會工作者註冊局）是法定規管機構；PCS 是 SWRB 用以評審及監察香港認可社工課程的標準文件。",true],
+    ["standards","What does PCS stand for in Hong Kong social work education?",
+      "Principles, Criteria and Standards for Recognising Qualifications in Social Work",
+      "Professional Competency Standards for Clinical Supervision",
+      "Public Care System for Social Welfare Agencies",
+      "Practice Code of Service Agreements",
+      "PCS 全稱：Principles, Criteria and Standards for Recognising Qualifications in Social Work。",true],
+    ["standards","Why must recognized programmes in Hong Kong (such as CityU's MSW) follow requirements like small-class teaching for certain courses?",
+      "Because they must comply with SWRB's PCS to maintain their recognized qualification status",
+      "Because US CSWE legally inspects Hong Kong universities",
+      "Because every course in Hong Kong must have fewer than five students",
+      "Because HKSWGU mandates university class sizes",
+      "所有希望維持 SWRB 認可地位的香港社工課程，均須遵循 PCS 訂定的教學、師資及實習等準則。",true],
+    ["standards","Which statement accurately distinguishes PCS from RSW and PCF?",
+      "PCS sets programme recognition standards; graduating from a PCS-compliant programme does not automatically grant RSW status, and PCS differs from PCF",
+      "Completing a PCS-compliant programme automatically makes a graduate an RSW without registration",
+      "PCS and PCF are identical documents issued by HKSWA",
+      "PCS regulates individual salaries rather than academic programmes",
+      "防混淆：PCS 評審「院校課程」；畢業生仍須向 SWRB 申請成為 RSW；PCF 則是通才邁向專科的能力框架。",true],
+    ["standards","Regarding PCS versions discussed in class, which statement is most accurate?",
+      "The current edition is PCS 8, while a future PCS 9 was mentioned in class as possibly incorporating national security elements",
+      "Hong Kong currently uses PCS 2029 issued by CSWE",
+      "PCS has been abolished and replaced by voluntary CPD",
+      "PCS 9 has already been finalized and enforced since 2016",
+      "現行版本為 PCS 第 8 版（PCS 8）；課堂提及未來 PCS 9 或納入國安元素，作答時須區分現行制度與未來動向。",true],
+    ["standards","What does CSWE EPAS refer to?",
+      "The Educational Policy and Accreditation Standards issued by the US Council on Social Work Education",
+      "The statutory licensing law for Hong Kong social workers (Cap. 505)",
+      "The Funding and Service Agreement used by Hong Kong NGOs",
+      "A five-step reflective cycle for fieldwork students",
+      "CSWE（美國社會工作教育委員會）制定 EPAS（Educational Policy and Accreditation Standards）規範美國社工課程。",true],
+    ["standards","What controversy surrounding the 2029 CSWE EPAS draft was highlighted in relation to cultural diversity?",
+      "The draft proposed removing standalone ADEI / diversity competency language, triggering strong debate in the profession",
+      "The draft banned all social work research in universities",
+      "The draft required all US schools to follow Hong Kong's PCS 8",
+      "The draft eliminated fieldwork placements completely",
+      "2029 EPAS 草案在美國政治壓力下擬移除獨立的 ADEI／多元能力字眼，引發美國社工界及教育界激烈爭議。",true],
+    ["standards","Why is it useful for Hong Kong social work students to understand US CSWE EPAS even though Hong Kong programmes are regulated by SWRB's PCS?",
+      "US standards strongly influence international textbooks and curriculum debates, even though statutory compliance in Hong Kong follows PCS",
+      "Because Hong Kong graduates cannot register with SWRB without US CSWE approval",
+      "Because EPAS legally overrides Hong Kong's Cap. 505",
+      "Because SWRB no longer monitors local social work programmes",
+      "香港社工教育在教材與理念上受美國影響甚深，但法律與課程認可層面只須遵循香港 SWRB 的 PCS。",true]
+  ];
+
+  function makeQuestions(){
+    return RAW.map((r,i)=>{
+      const id=i+1;
+      const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+      let seed=(314159+id*8191)>>>0;
+      function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+      for(let n=entries.length-1;n>0;n--){
+        const j=Math.floor(rnd()*(n+1));[entries[n],entries[j]]=[entries[j],entries[n]];
+      }
+      return {id,topic:r[0],q:r[1],options:entries.map(x=>x.text),
+        answer:entries.findIndex(x=>x.right),explanation:r[6],supplement:!!r[7]};
+    });
+  }
+
+  const QUESTIONS=makeQuestions();
+  if(QUESTIONS.length!==40)throw new Error("Expected 40 questions.");
+  const KEY="ss5117_lecture8_competent_40_v1";
+  let state={answers:{},large:false,last:1};
+  let storageOK=true;
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(saved&&typeof saved==="object"){
+      state.large=!!saved.large;
+      if(Number.isInteger(saved.last))state.last=saved.last;
+      QUESTIONS.forEach(q=>{
+        const v=saved.answers&&saved.answers[q.id];
+        if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+      });
+    }
+  }catch(e){storageOK=false;}
+
+  let active=[],position=0;
+  const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+  const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+  function el(tag,text,cls){
+    const e=document.createElement(tag);
+    if(text!==undefined)e.textContent=text;
+    if(cls)e.className=cls;
+    return e;
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+    catch(e){storageOK=false;}
+    $("saveStatus").textContent=storageOK
+      ?"本機瀏覽器已自動儲存進度，不跨裝置同步。"
+      :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+  }
+  function total(qs){
+    const a=qs.filter(has).length,w=qs.filter(wrong).length;
+    return {total:qs.length,answered:a,correct:a-w,wrong:w};
+  }
+  function updateStats(){
+    const t=total(QUESTIONS);
+    $("answered").textContent=t.answered+"/40";
+    $("correct").textContent=t.correct;
+    $("wrong").textContent=t.wrong;
+    $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+    const done=active.filter(has).length;
+    $("progress").max=Math.max(active.length,1);
+    $("progress").value=done;
+    $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+  }
+  function showView(view,changeHash=true){
+    if(!["notes","figures","practice","records"].includes(view))view="notes";
+    ["notes","figures","practice","records"].forEach(id=>$(id).hidden=id!==view);
+    document.querySelectorAll(".tab").forEach(b=>{
+      const on=b.dataset.view===view;
+      b.classList.toggle("active",on);
+      b.setAttribute("aria-pressed",String(on));
+    });
+    if(view==="records")renderRecords();
+    if(changeHash&&location.hash!=="#"+view){
+      try{history.replaceState(null,"","#"+view);}catch(e){}
+    }
+  }
+  function buildScope(shuffle=false,resume=false){
+    const topic=$("topic").value,scope=$("scope").value;
+    active=QUESTIONS.filter(q=>(topic==="all"||q.topic===topic)&&
+      (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+    if(shuffle){
+      for(let i=active.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]];
+      }
+    }
+    position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+    renderQuestion();
+  }
+  function renderQuestion(){
+    updateStats();
+    const card=$("questionCard");
+    card.replaceChildren();
+    if(!active.length){
+      card.append(el("h2","沒有符合條件的題目"),el("p","請調整課題或範圍。","muted"));
+      const b=el("button","顯示全部40題","primary");
+      b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+      card.append(b);return;
+    }
+    position=Math.min(Math.max(position,0),active.length-1);
+    const q=active[position];
+    state.last=q.id;save();
+    card.append(el("span",TOPICS[q.topic].split("｜")[0],"badge"));
+    card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+    if(q.supplement)card.append(el("span","課堂補充","badge sup"));
+    const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+    const group=el("div",undefined,"options");
+    group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+    q.options.forEach((text,i)=>{
+      const b=el("button",undefined,"option");
+      b.append(el("span","ABCD"[i],"letter"),el("span",text));
+      if(has(q)){
+        b.disabled=true;
+        if(i===q.answer)b.classList.add("correct");
+        if(i===state.answers[q.id])b.classList.add("selected");
+        if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      }
+      b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};
+      group.append(b);
+    });
+    card.append(group);
+    const feedback=el("div");feedback.setAttribute("aria-live","polite");
+    if(has(q)){
+      const good=state.answers[q.id]===q.answer;
+      feedback.className="feedback "+(good?"good":"bad");
+      feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+      feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+      feedback.append(el("strong","中文解說"),el("p",q.explanation));
+      const retry=el("button","重新作答此題");
+      retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+      feedback.append(retry);
+    }else{
+      feedback.append(el("p","Choose the best answer. 選擇後顯示中文解說。","small muted"));
+    }
+    card.append(feedback);
+    const nav=el("div",undefined,"navigation");
+    const previous=el("button","← 上一題");previous.disabled=position===0;
+    previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+    const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+    next.onclick=()=>{
+      if(position===active.length-1){showView("records");window.scrollTo({top:0,behavior:"smooth"});}
+      else{position++;renderQuestion();focusQuestion();}
+    };
+    nav.append(previous,next);card.append(nav);
+  }
+  function focusQuestion(){
+    const h=$("questionHeading");
+    if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+  }
+  function startPractice(topic="all"){
+    $("topic").value=topic;$("scope").value="all";showView("practice");buildScope();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderRecords(){
+    const summary=$("recordSummary");summary.replaceChildren();
+    const all=total(QUESTIONS);
+    summary.append(el("p","全部40題：已答 "+all.answered+" · 答對 "+all.correct+" · 答錯 "+all.wrong+" · 未答 "+(all.total-all.answered)));
+    Object.entries(TOPICS).forEach(([key,name])=>{
+      const t=total(QUESTIONS.filter(q=>q.topic===key));
+      summary.append(el("p",name+"：已答 "+t.answered+"/"+t.total+"，目前答錯 "+t.wrong+"題。","small"));
+    });
+    const list=$("wrongList");list.replaceChildren();
+    const ws=QUESTIONS.filter(wrong);
+    if(!ws.length){list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;}
+    ws.forEach(q=>{
+      const item=el("div",undefined,"review");
+      item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic].split("｜")[0]),el("p",q.q));
+      item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+      item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+      const b=el("button","查看此題及解說");
+      b.onclick=()=>{
+        $("topic").value="all";$("scope").value="all";active=QUESTIONS.slice();position=q.id-1;
+        showView("practice");renderQuestion();focusQuestion();
+      };
+      item.append(b);list.append(item);
+    });
+  }
+  function renderNotes(){
+    NOTES.forEach((note,index)=>{
+      const d=el("details");
+      d.dataset.search=(note[0]+" "+note[1].flat().join(" ")).toLowerCase();
+      if(index===0)d.open=true;
+      d.append(el("summary",note[0]));
+      const content=el("div");
+      note[1].forEach(([en,zh])=>content.append(el("p",en,"en"),el("p",zh,"zh")));
+      d.append(content);
+      $("noteList").append(d);
+    });
+  }
+  function filterNotes(query){
+    const needle=query.trim().toLowerCase();
+    $("noteList").querySelectorAll("details").forEach(d=>{
+      d.hidden=!d.dataset.search.includes(needle);
+      if(needle&&!d.hidden)d.open=true;
+    });
+  }
+  function expandAll(){$("noteList").querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});}
+  function collapseAll(){$("noteList").querySelectorAll("details").forEach(d=>d.open=false);}
+  function printSection(section){
+    if(section==="notes"){$("noteSearch").value="";filterNotes("");expandAll();}
+    showView(section);window.print();
+  }
+  function applyFont(){
+    document.body.classList.toggle("large",state.large);
+    $("fontBtn").setAttribute("aria-pressed",String(state.large));
+    $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+  }
+
+  [["all","全部40題"],...Object.entries(TOPICS)].forEach(([value,name])=>{
+    const o=el("option",name);o.value=value;$("topic").append(o);
+  });
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+  $("topic").onchange=()=>buildScope();
+  $("scope").onchange=()=>buildScope();
+  $("shuffle").onclick=()=>buildScope(true);
+  $("ordered").onclick=()=>buildScope(false);
+  $("refresh").onclick=()=>buildScope(false);
+  $("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+  $("noteSearch").oninput=()=>filterNotes($("noteSearch").value);
+  $("reviewWrong").onclick=()=>{
+    $("topic").value="all";$("scope").value="wrong";showView("practice");buildScope();focusQuestion();
+  };
+  $("reset").onclick=()=>{
+    if(!confirm("確定清除全部40題作答紀錄？此操作無法復原。"))return;
+    state.answers={};state.last=1;save();$("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+  };
+  $("export").onclick=()=>{
+    const data={quiz:"SS5117 Lecture 8",version:"v1",exportedAt:new Date().toISOString(),summary:total(QUESTIONS),
+      records:QUESTIONS.filter(has).map(q=>({
+        id:q.id,topic:TOPICS[q.topic],supplement:q.supplement,question:q.q,
+        selected:"ABCD"[state.answers[q.id]],selectedText:q.options[state.answers[q.id]],
+        correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+        isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+      }))};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="SS5117-Lecture8-records.json";document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+  window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+  renderNotes();applyFont();buildScope(false,true);showView(location.hash.slice(1)||"notes",false);
+  </script>
+  </body>
+  </html>
