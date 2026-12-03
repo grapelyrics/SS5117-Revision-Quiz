@@ -1,0 +1,916 @@
+  <!DOCTYPE html>
+  <html lang="zh-Hant">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b4965">
+  <title>SS5117 全學期總複習｜防混淆大對比＋40題跨課MC</title>
+  <style>
+  :root{--bg:#f3f6f9;--ink:#1d313d;--muted:#566975;--main:#1b4965;--sub:#2c6e91;--line:#d5dfe8;--good:#176543;--bad:#a33039;--warn:#9a5b00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.75}
+  .wrap{max-width:1100px;margin:auto}
+  header{background:linear-gradient(135deg,#1b4965,#285f80);color:#fff;padding:26px 18px}
+  h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.35;margin:0 0 8px}
+  h2{font-size:1.34rem;margin:0 0 12px;color:var(--main)}
+  h3{font-size:1.1rem;margin:14px 0 8px;color:#234960}
+  header p{margin:5px 0;color:#e3eff8}
+  main{padding:18px 16px 50px}
+  button,select,input{font:inherit}
+  button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+  button:hover{border-color:var(--main)}
+  button:disabled{cursor:default;opacity:.65}
+  button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d79824;outline-offset:3px}
+  a{color:var(--main)}
+  .primary,.tab.active{background:var(--main);border-color:var(--main);color:#fff}
+  .row,.tabs{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .tabs{margin-bottom:14px}
+  .tabs button{flex:1}
+  .card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:21px;margin:16px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  .notice{background:#fff8e6;border:1px solid #ead39e;border-radius:10px;padding:14px;margin:13px 0}
+  .highlight{background:#ebf3fa;border-left:4px solid var(--main);padding:14px;border-radius:9px;margin:12px 0}
+  .tag{display:inline-block;background:#e6f0f7;color:var(--main);border-radius:18px;padding:2px 10px;font-size:.82rem;font-weight:700;margin-right:6px}
+  .tag.warn{background:#fff1d6;color:var(--warn)}
+  .tag.red{background:#fdecec;color:var(--bad)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:11px;text-align:center;padding:10px 5px}
+  .stat strong{display:block;color:var(--main);font-size:1.4rem}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .tablewrap{overflow-x:auto;margin:10px 0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  caption{text-align:left;font-weight:700;margin-bottom:8px;color:var(--main)}
+  th,td{text-align:left;vertical-align:top;padding:10px;border:1px solid var(--line)}
+  th{background:#eef4f9}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+  .box{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .box strong.title{display:block;color:var(--main);font-size:1rem;margin-bottom:4px}
+  .pillnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .pillnav a{display:inline-block;text-decoration:none;background:#eef4f9;border:1px solid var(--line);border-radius:20px;padding:6px 13px;font-size:.88rem;font-weight:600}
+  .pillnav a:hover{background:#dce9f5}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 17px;margin:12px 0}
+  summary{font-weight:700;cursor:pointer;min-height:34px}
+  .en{font-weight:650;color:var(--main);margin:8px 0 2px}
+  .zh{margin:2px 0 12px}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label{font-size:.92rem;font-weight:650}
+  select,input[type=search]{width:100%;min-height:44px;padding:9px;margin-top:5px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+  progress{width:100%;height:12px;accent-color:var(--main)}
+  .badge{display:inline-block;background:#eaf1f7;border-radius:20px;padding:3px 10px;font-size:.84rem;margin:0 6px 8px 0}
+  .question{font-size:1.18rem;line-height:1.65;margin:8px 0 18px}
+  .options{display:grid;gap:10px}
+  .option{width:100%;display:flex;gap:12px;text-align:left;padding:13px;align-items:flex-start}
+  .letter{flex-shrink:0;width:29px;height:29px;border-radius:6px;background:#edf2f6;text-align:center;font-weight:700}
+  .option.correct{background:#e9f6ee;border:2px solid var(--good);opacity:1}
+  .option.wrong{background:#fff0ef;border:2px solid var(--bad);opacity:1}
+  .option.selected .letter{background:var(--main);color:#fff}
+  .feedback{padding:15px;border-left:4px solid var(--main);border-radius:8px;margin-top:17px}
+  .feedback.good{border-color:var(--good);background:#edf8f1}
+  .feedback.bad{border-color:var(--bad);background:#fff2f1}
+  .feedback p{margin:8px 0}
+  .navigation{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+  ul,ol{padding-left:22px}
+  li{margin:6px 0}
+  .review{border-top:1px solid var(--line);padding:14px 0}
+  .large{font-size:1.13rem}
+  .large .question{font-size:1.44rem}
+  [hidden]{display:none!important}
+  footer{font-size:.85rem;color:var(--muted);margin-top:24px}
+  @media(max-width:850px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:650px){
+    .tabs{display:grid;grid-template-columns:1fr 1fr}
+    .grid2,.grid4,.filters{grid-template-columns:1fr}
+    .card{padding:16px}
+    .navigation button{flex:1}
+    th,td{padding:8px}
+  }
+  @media print{
+    header{background:#fff;color:#000}header p{color:#000}
+    nav,#toolbar,.stats,#practice,#records,.noprint,footer{display:none!important}
+    body{background:#fff}details,.card{break-inside:avoid}
+  }
+  </style>
+  </head>
+  <body>
+  <header><div class="wrap">
+    <h1>SS5117 全學期總複習｜防混淆大對比＋40題跨課MC</h1>
+    <p>涵蓋 Lecture 1、2、4、5、6、7、8 及所有 Additional 補充資料（不含未提供的 Lecture 3）</p>
+    <p>專攻「同數字撞車」、「機構與標準縮寫」、「相近概念辨析」與「跨課選擇題實戰」</p>
+  </div></header>
+
+  <main class="wrap">
+    <nav class="tabs" aria-label="總複習頁面">
+      <button class="tab" data-view="compare">防混淆大對比</button>
+      <button class="tab" data-view="overview">L1–L8 全課總覽</button>
+      <button class="tab" data-view="practice">40題跨課MC</button>
+      <button class="tab" data-view="records">紀錄／錯題</button>
+    </nav>
+
+    <div class="row" id="toolbar">
+      <button id="fontBtn" aria-pressed="false">大字模式</button>
+      <button class="noprint" onclick="window.print()">列印／另存目前頁面PDF</button>
+      <span id="saveStatus" class="small muted" role="status"></span>
+    </div>
+
+    <section class="stats" aria-label="全部40題統計">
+      <div class="stat"><strong id="answered">0/40</strong><span>已作答</span></div>
+      <div class="stat"><strong id="correct">0</strong><span>目前答對</span></div>
+      <div class="stat"><strong id="wrong">0</strong><span>目前答錯</span></div>
+      <div class="stat"><strong id="accuracy">—</strong><span>已答題正確率</span></div>
+    </section>
+
+    <!-- TAB 1: ANTI-CONFUSION COMPARISONS -->
+    <section id="compare" hidden>
+      <div class="card">
+        <h2>一、最容易搞錯的「同數字撞車」總整理</h2>
+        <div class="pillnav noprint">
+          <a href="#trap7">「7」字頭四大天王</a>
+          <a href="#trap56">「5」與「6」字頭</a>
+          <a href="#trap34">「3」與「4」字頭</a>
+          <a href="#trapOrg">機構／法例／標準縮寫</a>
+          <a href="#trapConcept">相似概念深度辨析</a>
+          <a href="#trapCaveats">講義矛盾與特別提醒</a>
+        </div>
+        <div class="highlight">
+          <strong>考場防混淆黃金法則：</strong>先看題目問的<strong>「主體與層次」</strong>（是「個案關係如何做」？「香港專業重視甚麼」？「創新專案步驟」？還是「預防倦怠」？），再對照英文關鍵字，切勿只憑「7 項」或「5 步」憑印象猜測。
+        </div>
+
+        <h3 id="trap7"><span class="tag red">最高頻考點</span>「7」字頭四大天王對照表</h3>
+        <div class="tablewrap"><table>
+          <caption>四組同樣是「7 項」的核心內容（L1、L6、L7、L8）</caption>
+          <thead><tr><th>名稱與課次</th><th>核心定位（問甚麼？）</th><th>完整 7 項內容</th><th>口訣／記憶錨點</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Biestek 7 Principles</strong><br><span class="small muted">L1 &amp; L6（老師明示重點）</span></td>
+              <td><strong>個案工作關係如何建立</strong><br>（社工與案主互動的原則）</td>
+              <td>1. Individualization<br>2. Purposeful Expression of Feelings<br>3. Controlled Emotional Involvement<br>4. Acceptance<br>5. Non-judgmental Attitude<br>6. Client Self-Determination<br>7. Confidentiality</td>
+              <td><strong>個、表、投、接、非、自、密</strong><br><span class="small muted">著眼於「一對一助人關係」。</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. HK SWRB 7 Basic Values</strong><br><span class="small muted">L6</span></td>
+              <td><strong>香港社工專業重視甚麼</strong><br>（本地法定專業基本價值）</td>
+              <td>1. 助人（Helping / Service）<br>2. 尊嚴（Dignity）<br>3. 潛能（Potential）<br>4. 社會公義（Social justice）<br>5. 社會福祉（Social well-being）<br>6. 專業知識（Professional knowledge）<br>7. 人際關係（Human relationships）</td>
+              <td><strong>助、尊、潛、公、福、知、關</strong><br><span class="small muted">注意：「尊嚴、公義、潛能、社會福祉」不是 Biestek！</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. 7 Steps of Developing Innovative Projects</strong><br><span class="small muted">L7</span></td>
+              <td><strong>如何由零推動創新服務專案</strong><br>（專案發展先後次序）</td>
+              <td>1. Start with service users in mind<br>2. Write down your idea<br>3. Gain internal support<br>4. "Sell" the idea to outsiders<br>5. Overcome obstacles<br>6. Learn by trial and error<br>7. Demonstrate effectiveness &amp; efficiency</td>
+              <td><strong>用戶→寫下→內援→外推→破障→試行→證效</strong></td>
+            </tr>
+            <tr>
+              <td><strong>4. 7 Strategies for Preventing Burnout</strong><br><span class="small muted">L8</span></td>
+              <td><strong>社工如何預防職業倦怠</strong><br>（自我照顧與工作界線）</td>
+              <td>1. Set limits<br>2. Eat, drink and sleep well<br>3. Maintain boundaries<br>4. Make time for you<br>5. Engage in physical activity<br>6. Take time off<br>7. Talk to someone</td>
+              <td><strong>4 項界線休息＋3 項身心支援</strong><br><span class="small muted">不要與 Wilson 的 6 項「警訊」混淆。</span></td>
+            </tr>
+          </tbody>
+        </table></div>
+        <div class="notice small">
+          <strong>同場加映「9」字頭：International Ethical Principles（L6）</strong><br>
+          講義列 <strong>9 項</strong>廣泛國際倫理原則（尊嚴、人權、社會公義、自決、參與、保密私隱、完整的人、<strong>科技／社交媒體倫理</strong>、專業誠信）。看到 <em>Human rights</em>、<em>Participation</em>、<em>Whole person</em> 或 <em>Ethical use of technology / social media</em>，即可鎖定為 International 框架，而非 Biestek 或 SWRB。
+        </div>
+
+        <h3 id="trap56">「5」字頭與「6」字頭容易混淆對照</h3>
+        <div class="grid2">
+          <div class="box">
+            <strong class="title">三組「5」字頭（L6、L7、L8）</strong>
+            <ul>
+              <li><strong>EBSW 5 步（L7）</strong>：Question → Search → Critically appraise → Apply → Evaluate（<strong>問、找、評、用、驗</strong>）。</li>
+              <li><strong>Reflective Cycle 5 步（L8 講義版）</strong>：Description → Feelings → Evaluation → Conclusions → Action（⚠️不含獨立 Analysis）。</li>
+              <li><strong>Humphrey 5 種知識（L6）</strong>：<strong>5 個 P</strong> — Propositional、Practical、Personal、Professional、Performative。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">三組「6」字頭（L4、L8）</strong>
+            <ul>
+              <li><strong>6 Practice Contexts（L4）</strong>：Client、Colleague、Agency、Profession、Society、Self（實務脈絡）。</li>
+              <li><strong>6 Work-based Learning Activities（L8）</strong>：Shadowing、Demonstrating/modelling、Role-play、Case-study work、Simulation、Critical incident analysis。</li>
+              <li><strong>6 Warning Signs of Burnout（L8，Wilson 2016）</strong>：沒熱誠、同理心下降、回報表現不匹配、職場不協作、缺掌控感／自主權、抑鬱症狀。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 id="trap34">「3」字頭與「4」字頭容易混淆對照</h3>
+        <div class="tablewrap"><table>
+          <thead><tr><th>數字組別</th><th>容易混在一起的概念</th><th>一眼分辨法</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>3E vs 3M</strong><br><span class="small muted">L4 管理主義</span></td>
+              <td><strong>3E</strong>：Economy（經濟）、Effectiveness（效能）、Efficiency（效率）<br><strong>3M</strong>：Market（市場）、Management（管理）、Measurement（量度）</td>
+              <td><strong>3E</strong> 是評估表現的準則（省錢、有成果、善用資源）；<strong>3M</strong> 是管理主義的運作機制。</td>
+            </tr>
+            <tr>
+              <td><strong>L7 三組「3」</strong></td>
+              <td><strong>3 Trends</strong>：Cultural diversity、Evidence-informed、Innovation<br><strong>Cultural Sensitivity（Sue &amp; Sue）</strong>：Attitude、Knowledge、Skills<br><strong>Innovation Diagram（Howaldt et al.）</strong>：Content、Process、Objective</td>
+              <td>Cultural Sensitivity 看人（態度／知識／技巧，與 L6 的 <strong>KVS</strong> 相似但換了 Attitude）；Innovation 看專案（內容／過程／目標）。</td>
+            </tr>
+            <tr>
+              <td><strong>L4 / L5 三組「3」</strong></td>
+              <td><strong>3 Methods（L4）</strong>：Casework、Group work、Community work<br><strong>3 Intervention Directions（L4）</strong>：Preventive、Remedial、Developmental<br><strong>3 Levels（L5）</strong>：Micro、Mezzo、Macro<br><strong>3 Systems Concepts（L5）</strong>：Wholeness、Relationship、Equilibrium</td>
+              <td><strong>Methods</strong>＝工作方法；<strong>Directions</strong>＝時間點／目的（事前預防／事後補救／發展）；<strong>Levels</strong>＝介入系統規模；<strong>Systems</strong>＝系統運作特徵。</td>
+            </tr>
+            <tr>
+              <td><strong>三組「4」字頭</strong></td>
+              <td><strong>Four Cs（L4）</strong>：Care、Cure、Change、Control<br><strong>4-Cell Matrix（L7）</strong>：Factors × Results（No change / Changed）<br><strong>Conscious Competence 4 層（L8）</strong>：Unconscious/Conscious × Incompetence/Competence</td>
+              <td>Four Cs 談社工社會功能；L7 四格表用來檢驗理論與成效；L8 金字塔談社工個人專業能力進階（錯直覺→錯分析→對分析→對直覺）。</td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="trapOrg">
+        <h2>二、機構、法例、資格與標準文件防混淆（L1、L2、L4、L7、L8 補充）</h2>
+        <div class="tablewrap"><table>
+          <caption>香港與美國社工制度關鍵縮寫對照</caption>
+          <thead><tr><th>縮寫／名稱</th><th>正確定位</th><th>最常見錯誤迷思（千萬別選！）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>RSW</strong></td><td>個人註冊身分（Registered Social Worker）</td><td>❌ 修畢認可學位＝自動成為 RSW；❌ 加入 HKSWA＝成為 RSW。</td></tr>
+            <tr><td><strong>SWRB</strong></td><td>法定監管機構（社會工作者註冊局）</td><td>❌ 它是工會或自願專業協會。</td></tr>
+            <tr><td><strong>Cap. 505</strong></td><td>《社會工作者註冊條例》（法例本身）</td><td>❌ 把法例當成機構名稱。</td></tr>
+            <tr><td><strong>HKSWA / HKSWGU</strong></td><td>HKSWA＝專業協會；HKSWGU＝工會</td><td>❌ 兩者皆非發牌機構，會員資格不等於法定註冊。</td></tr>
+            <tr><td><strong>PCS</strong></td><td>SWRB 評審及監察<strong>香港社工課程</strong>的標準（現行 PCS 8；課堂提及未來 PCS 9 或加國安）</td><td>❌ 與 PCF 或個人註冊混淆；❌ 以為香港院校跟從美國 EPAS。</td></tr>
+            <tr><td><strong>PCF</strong></td><td>Professional Competency Framework（L2，助社工由通才邁向專科的能力框架）</td><td>❌ 與 PCS（課程認可標準）混淆。</td></tr>
+            <tr><td><strong>Code of Practice</strong></td><td>SWRB 執業守則（規範 RSW 專業操守與紀律）</td><td>❌ 收到投訴＝證實違規（投訴不等於成立）。</td></tr>
+            <tr><td><strong>CSWE EPAS</strong></td><td>美國社工課程認證標準（2022 含 ADEI；2029 草案擬移除獨立 ADEI 引爭議）</td><td>❌ 對香港院校有法定約束力（實際僅影響教材與學術理念）。</td></tr>
+            <tr><td><strong>FSA / ICCMW</strong></td><td>FSA＝資助及服務協議（L4, L7）；ICCMW＝精神健康綜合社區中心（L7）</td><td>❌ FSA 全面合法禁止創新（實際是固定指標可能壓縮試行空間）。</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="card" id="trapConcept">
+        <h2>三、意思相近的概念深度辨析</h2>
+        <div class="grid2">
+          <div class="box">
+            <strong class="title">1. Biestek 內部最易混淆的兩對原則（L1 &amp; L6）</strong>
+            <ul>
+              <li><strong>Purposeful Expression of Feelings（表）vs Controlled Emotional Involvement（投）</strong>：「表」著眼於<strong>案主</strong>表達情緒的需要；「投」著眼於<strong>社工</strong>有節制、具專業敏感度的回應。</li>
+              <li><strong>Acceptance（接）vs Non-judgmental Attitude（非）</strong>：「接」是接納案主這個人（不代表贊同其不當行為）；「非」是不將案主標籤為有罪或應受譴責（但仍須作專業評估與風險判斷）。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">2. 知識分類陷阱（L6）</strong>
+            <ul>
+              <li><strong>Humphrey 5P</strong>：Propositional、Practical、Personal、Professional、Performative。</li>
+              <li><strong>Wilson Formal vs Informal</strong>：按講義圖表，<strong>service users' and carers' perspectives 屬 Formal</strong>；<strong>"not knowing" 屬 Informal</strong>！</li>
+              <li>⚠️ <strong>防混淆</strong>：不可將 Humphrey 五類與 Wilson 二分法硬作一對一對應。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">3. 生態觀點 vs 系統理論 vs 殘疾模式（L5）</strong>
+            <ul>
+              <li><strong>Ecological</strong>：強調「人與環境的互動」（Person-in-Environment）。</li>
+              <li><strong>Systems</strong>：強調複雜性與元素間互相關係（Wholeness、Relationship、Equilibrium）。⚠️ <strong>Equilibrium（平衡）不等於健康</strong>（問題家庭也可處於失衡但穩定的平衡）。</li>
+              <li><strong>Medical vs Social Model</strong>：醫療模式聚焦個人缺陷與治療；社會模式聚焦環境與制度造成的障礙。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">4. EBSW vs Evidence-Informed vs Self-Sensitive（L7）</strong>
+            <ul>
+              <li><strong>EBSW</strong>：講義定義已包含「研究證據＋實務專長＋案主偏好」，勿誤以為只看研究。</li>
+              <li><strong>Evidence-Informed（Forrester &amp; Harwin）</strong>：強調證據只是「其中一項考慮」，而非唯一基礎。</li>
+              <li><strong>Self-Sensitive</strong>：覺察自身偏好如何影響證據選擇，並謙卑檢視相反證據；與 Evidence-Informed <strong>兼容互補</strong>。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">5. 方法 vs 介入方向 vs 層次 vs 社工角色（L4 &amp; L5）</strong>
+            <ul>
+              <li><strong>方法</strong>：Casework / Group work / Community work。</li>
+              <li><strong>方向</strong>：Preventive（問題前）/ Remedial（問題後）/ Developmental（發展）。</li>
+              <li><strong>層次</strong>：Micro / Mezzo / Macro（按<strong>主要改變對象與目標</strong>判斷，如 L7 培訓物業管理人員偏向 Mezzo，不因最終受惠者是長者就歸為 Micro）。</li>
+              <li><strong>角色</strong>：14 種角色（Broker、Advocate、Enabler 等）屬不同分類層次。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <strong class="title">6. 學習公式與反思步驟（L8）</strong>
+            <ul>
+              <li><strong>721 Model</strong>：70% 在職經驗、20% 非正式學習（人際關係）、10% 正式學習（課堂培訓）。</li>
+              <li><strong>L ≥ C（Revans, 1980）</strong>：學習速度須大於或等於改變速度。</li>
+              <li><strong>L = P + Q</strong>：P（專家既有知識）＋ Q（自己發問的洞察）。</li>
+              <li><strong>Burnout 警訊 vs 預防</strong>：Wilson (2016) 的 6 項是「出現倦怠的跡象」；7 項是「主動預防的行動」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="trapCaveats">
+        <h2>四、本學期講義矛盾、缺漏與特別提醒（避免誤踩）</h2>
+        <ul>
+          <li><strong>L2 PCF 範疇數目矛盾</strong>：講義文字稱「three」，但實際列出 4 個範疇（須留意老師課堂澄清，不自行臆測）。</li>
+          <li><strong>L4 介入方向缺漏與用語矛盾</strong>：標題稱 4 項，實際只列 Preventive、Remedial、Developmental；且 Preventive 與 reactive 描述有矛盾，溫習以「預防在問題前、補救在問題後」為核心。</li>
+          <li><strong>L7 四格表的研究限制</strong>：考試先記講義四格字眼（含 <em>Problem in Theory</em>、<em>Theory supported and Objective achieved</em>），但概念上須知「支持理論」不等於「已證明因果」。</li>
+          <li><strong>L7 香港族裔人口表</strong>：年份為 2006–2021（非 2026 最新資料）；2021 年 Chinese 91.6%（數目升、比例降），最大非華裔類別為 Filipino（2.7%）；人口表不能直接推斷個人語言、宗教或 ICCMW 使用率。</li>
+          <li><strong>L8 反思循環步數</strong>：講義第 11 頁為 <strong>5 步版</strong>（Description → Feelings → Evaluation → Conclusions → Action），不同於文獻常見的 Gibbs 6 步版（不含獨立 Analysis）。</li>
+          <li><strong>L8 課堂補充 PCS 9 與 EPAS 2029</strong>：PCS 8 為現行版本，PCS 9 加入國安元素屬課堂提及的未來動向；CSWE 2029 EPAS 屬草案爭議階段，作答須區分現行制度與趨勢。</li>
+        </ul>
+        <button class="primary noprint" onclick="startPractice()">立刻挑戰 40 題跨課防混淆 MC</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: OVERVIEW OF ALL LECTURES -->
+    <section id="overview" hidden>
+      <div class="card">
+        <h2>L1–L8 及 Additional 全課程速查總覽</h2>
+        <div class="pillnav noprint" aria-label="同網站各課連結">
+          <a href="lecture1.html">Lecture 1</a>
+          <a href="lecture1additional.html">L1 Additional</a>
+          <a href="lecture2.html">Lecture 2</a>
+          <a href="lecture4.html">Lecture 4</a>
+          <a href="lecture5.html">Lecture 5</a>
+          <a href="lecture6.html">Lecture 6</a>
+          <a href="lecture7.html">Lecture 7</a>
+          <a href="lecture8.html">Lecture 8</a>
+        </div>
+        <p class="small muted">註：上方快速連結需各課 HTML 檔案已上載於同一個 GitHub Pages 目錄下方可開啟。本學期未提供 Lecture 3 檔案。</p>
+        <div class="row noprint">
+          <button onclick="expandAll()">展開全部</button>
+          <button onclick="collapseAll()">收起全部</button>
+        </div>
+        <label class="noprint">全文搜尋（輸入中英文關鍵字）<input id="overviewSearch" type="search" placeholder="例如 Biestek、OTOLD、3E、Equilibrium、Humphrey、721、PCS"></label>
+      </div>
+      <div id="overviewList"></div>
+    </section>
+
+    <!-- TAB 3: 40 CROSS-LECTURE MC -->
+    <section id="practice" hidden>
+      <div class="card">
+        <h2>40題跨課防混淆英文MC＋繁體中文解說</h2>
+        <div class="filters">
+          <label>專攻類別<select id="topic"></select></label>
+          <label>篩選範圍<select id="scope">
+            <option value="all">全部題目</option>
+            <option value="unanswered">未作答</option>
+            <option value="wrong">目前錯題</option>
+          </select></label>
+        </div>
+        <div class="row" style="margin-top:13px">
+          <button id="shuffle">隨機排序</button>
+          <button id="ordered">原本次序</button>
+          <button id="refresh">更新篩選</button>
+        </div>
+        <p class="small muted">同數字撞車 12 題、機構與標準縮寫 10 題、相似概念辨析 12 題、跨課綜合情境 6 題。</p>
+        <progress id="progress" value="0" max="40" aria-label="作答進度"></progress>
+        <div id="scopeText" class="small muted"></div>
+      </div>
+      <div id="questionCard" class="card"></div>
+    </section>
+
+    <!-- TAB 4: RECORDS -->
+    <section id="records" hidden>
+      <div class="card">
+        <h2>作答紀錄與錯題重溫</h2>
+        <div id="recordSummary"></div>
+        <p class="small muted">進度儲存在本機瀏覽器，不跨裝置同步；重做答對後會自動移出錯題清單。</p>
+        <div class="row">
+          <button id="reviewWrong" class="primary">重溫全部錯題</button>
+          <button id="export">匯出JSON紀錄</button>
+          <button id="reset">清除全部紀錄</button>
+        </div>
+      </div>
+      <div class="card"><h3>目前錯題清單</h3><div id="wrongList"></div></div>
+    </section>
+
+    <footer>
+      SS5117 全學期總複習網頁（整理自 Lecture 1、2、4、5、6、7、8 及 Additional 課堂資料）。
+      中文為溫習意譯，題目為自製防混淆練習，非考試原題。進度僅存於本機瀏覽器。
+    </footer>
+  </main>
+
+  <script>
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const TOPICS={
+    numbers:"同數字撞車專區（7／5／6／3／4）｜12題",
+    org:"機構、法例與標準縮寫｜10題",
+    concepts:"相似概念深度辨析｜12題",
+    traps:"跨課綜合情境與陷阱｜6題"
+  };
+
+  const OVERVIEW=[
+    ["Lecture 1 & Additional｜Biestek、註冊制度、機構與認可課程",[
+      ["Biestek's 7 Casework Relationship Principles.","個、表、投、接、非、自、密：Individualization、Purposeful Expression of Feelings、Controlled Emotional Involvement、Acceptance、Non-judgmental Attitude、Client Self-Determination、Confidentiality。"],
+      ["RSW vs SWRB vs Cap. 505 vs HKSWA vs HKSWGU.","RSW 是個人註冊身分；SWRB 是法定監管機構；Cap. 505 是法例；HKSWA 是專業協會；HKSWGU 是工會。會員資格不等於法定註冊。"],
+      ["Recognized Programmes & Specialists.","認可課程名單會變動；修畢認可學歷只符合申請條件，不會自動成為 RSW。"]
+    ]],
+    ["Lecture 2 & Additional｜OTOLD、PCF 與 Code of Practice",[
+      ["OTOLD & PCF (Professional Competency Framework).","OTOLD 屬課堂核心框架；PCF 用於支持由通才邁向專科的能力發展（注意講義寫 three 但列四個範疇的數目矛盾），PCF 不同於課程認可標準 PCS。"],
+      ["Code of Practice (SWRB).","規範註冊社工專業行為；講義統計數據須保留日期與範圍，收到投訴不等於證實違規。"]
+    ]],
+    ["Lecture 4 & Additional｜實務脈絡、管理主義、介入方向與社工角色",[
+      ["6 Practice Contexts.","Client、Colleague、Agency、Profession、Society、Self。"],
+      ["Managerialism: 3E, 3M & FSA.","3E（Economy, Effectiveness, Efficiency）；3M（Market, Management, Measurement）；FSA（Funding and Service Agreement）。"],
+      ["Four Cs, Methods, Intervention Directions & 14 Roles.","Four Cs（Care, Cure, Change, Control）；三種方法（Casework, Group work, Community work）；介入方向列 Preventive、Remedial、Developmental（標題稱 4 項但只列 3 項）；14 種常見社工角色屬概念補充層次。"]
+    ]],
+    ["Lecture 5｜生態觀點、系統理論、介入層次與殘疾模式",[
+      ["Ecological Perspective vs Systems Theory.","生態觀點著眼人與環境互動；系統觀點著眼複雜性與互相關係，包含 Wholeness、Relationship、Equilibrium（平衡不等於健康）。"],
+      ["Generalist Practice & Micro / Mezzo / Macro.","通才實務整合多層次介入；層次邊界可能重疊，須按主要改變對象及目標判斷。"],
+      ["Medical Model vs Social Model of Disability.","醫療模式視殘疾為個人缺陷；社會模式指出環境與制度障礙造成殘疾處境。"]
+    ]],
+    ["Lecture 6｜KVS、知識分類與三套倫理價值框架",[
+      ["KVS & Knowing what / why / how.","知識（Knowledge）、價值（Values）、技巧（Skills）與三種「知道」層次。"],
+      ["Humphrey's 5 Types of Knowledge vs Wilson's Formal / Informal.","Humphrey 5P：Propositional、Practical、Personal、Professional、Performative。Wilson 二分法中，service users' & carers' perspectives 屬 Formal，'not knowing' 屬 Informal；兩套分類不可硬作一對一對應。"],
+      ["Three Ethical / Value Frameworks.","Biestek（7 項個案關係原則：個表投接非自密）、HK SWRB（7 項基本價值：助尊潛公福知關）、International（9 項廣泛倫理原則，含人權、參與、完整的人、科技／社交媒體倫理、專業誠信）。三套框架不互斥，重疊處須看題幹指明哪一套。"]
+    ]],
+    ["Lecture 7｜文化多元、證據知情實務、四格表與服務創新",[
+      ["3 Current Trends & Cultural Sensitivity (Sue & Sue, 2016).","文化多元、證據知情實務、服務創新。文化敏感度三維度：Attitude、Knowledge、Skills。香港 2006–2021 族裔表顯示 Chinese 比例降至 91.6%（數目增），Filipino 為 2021 最大非華裔類別（2.7%）。"],
+      ["EBSW (5 Steps), Evidence-Informed & Self-Sensitive Practice.","EBSW 整合研究、專長與偏好；五步：問、找、評、用、驗。Theory ≠ Evidence；四格表（Factors × Results）區分介入失敗、理論問題、原因未知及理論獲支持（支持≠證明因果）。Evidence-Informed（Forrester & Harwin）視證據為其中一項考慮；Self-Sensitive 覺察自身偏好並檢視相反證據。"],
+      ["Innovation (7 Steps & Howaldt et al., 2016), Carers & Technology.","新不一定較好；三面向：Content、Process、Objective（Co-evolution）；七步由使用者出發至展示效能與效率。Support For Carers Project 培訓物業管理人員（偏 Mezzo）；科技介入（Afrouz & Lucas, 2023）不自動等同創新或更有效。"]
+    ]],
+    ["Lecture 8 & Class Supplement｜能力模型、學習原則與方法、倦怠及 PCS / EPAS",[
+      ["Conscious Competence Model.","由底至頂：Unconscious Incompetence（Wrong Intuition）→ Conscious Incompetence（Wrong Analysis；學然後知不足）→ Conscious Competence（Right Analysis）→ Unconscious Competence（Right Intuition）。"],
+      ["Learning Principles: 721, L ≥ C, L = P + Q.","721：70% On-the-job、20% Informal、10% Formal。L ≥ C（Revans, 1980）：學習速度 ≥ 改變速度。L = P + Q：專家知識（P）＋自己提問洞察（Q）。"],
+      ["Learning Methods & Burnout.","Self-managed learning（Rutter, 2012）；6 種職場學習活動；講義 5 步版 Reflective Cycle（Description → Feelings → Evaluation → Conclusions → Action）。Wilson (2016) 6 項倦怠警訊 vs 7 項預防方法。"],
+      ["Class Supplement: SWRB PCS vs US CSWE EPAS.","SWRB 透過 PCS（現行 PCS 8；課堂提及未來 PCS 9 或加國安）評審香港認可課程（如 CityU MSW）。美國由 CSWE 制定 EPAS（2022 含 ADEI；2029 草案擬移除獨立多元字眼引爭議），對香港有學術影響但無法定約束力。"]
+    ]]
+  ];
+
+  // [topic, question, correct, d1, d2, d3, explanation]
+  const RAW=[
+    // numbers (12)
+    ["numbers","Which of the following belongs to Biestek's 7 Casework Relationship Principles rather than the HK SWRB 7 Basic Values?",
+      "Controlled Emotional Involvement",
+      "Social well-being",
+      "Social justice",
+      "Belief in human potential",
+      "「Controlled Emotional Involvement（有節制的情感投入）」屬 Biestek 七項（個表投接非自密）；其餘三項屬香港 SWRB 七項基本價值（助尊潛公福知關）。"],
+    ["numbers","Which item is part of the HK SWRB 7 Basic Values (Lecture 6) rather than Biestek's 7 Principles?",
+      "Pursuit of social justice and social well-being",
+      "Purposeful Expression of Feelings",
+      "Non-judgmental Attitude",
+      "Individualization",
+      "社會公義與社會福祉屬香港 SWRB 七項基本價值；其餘三項為 Biestek 個案關係原則。"],
+    ["numbers","'Ethical use of technology and social media' and 'treating each person as a whole' appear specifically in which framework in Lecture 6?",
+      "The 9 International Ethical Principles",
+      "Biestek's 7 Casework Relationship Principles",
+      "The 7 Steps of Developing Innovative Projects",
+      "The 7 Strategies for Preventing Burnout",
+      "科技／社交媒體倫理、完整的人、人權與參與等屬於講義列的 9 項國際倫理原則（International Ethical Principles）。"],
+    ["numbers","In Lecture 7, what is the FIRST step among the 7 steps of developing innovative projects?",
+      "Start with the service users in mind",
+      "Sell the idea to outsiders immediately",
+      "Demonstrate effectiveness and efficiency",
+      "Gain internal support before identifying needs",
+      "創新專案 7 步的第一步是 Start with the service users in mind（以服務使用者需要為起點）。"],
+    ["numbers","Which of the following is one of the 7 strategies for preventing social work burnout (Lecture 8), rather than a warning sign?",
+      "Set limits and maintain boundaries",
+      "Reduced compassion or empathy for clients",
+      "A non-collaborative workplace",
+      "Feeling a lack of job control",
+      "訂立限度與維持界線屬「預防倦怠 7 法」；其餘三項屬 Wilson (2016) 的「倦怠 6 大警訊」。"],
+    ["numbers","Which pair correctly distinguishes the two '5-step' sequences covered in Lectures 7 and 8?",
+      "EBSW: Question → Search → Appraise → Apply → Evaluate; Lecture 8 Reflective Cycle: Description → Feelings → Evaluation → Conclusions → Action",
+      "EBSW has 7 steps, while the Lecture 8 Reflective Cycle has 6 steps including Analysis",
+      "Both EBSW and the Reflective Cycle begin with 'Feelings'",
+      "The Lecture 8 Reflective Cycle is identical to Humphrey's 5 types of knowledge",
+      "防混淆：L7 EBSW 五步是「問、找、評、用、驗」；L8 講義的反思循環是 5 步版（Description → Feelings → Evaluation → Conclusions → Action），不含獨立 Analysis。"],
+    ["numbers","Which list represents Humphrey's 5 types of knowledge in Lecture 6?",
+      "Propositional, Practical, Personal, Professional, Performative",
+      "Preventive, Remedial, Developmental, Micro, Macro",
+      "Economy, Effectiveness, Efficiency, Market, Management",
+      "Description, Feelings, Evaluation, Conclusions, Action",
+      "Humphrey 五種知識全是 P 字頭（5P）：Propositional、Practical、Personal、Professional、Performative。"],
+    ["numbers","In Lecture 4, how do '3E' and '3M' of managerialism differ?",
+      "3E refers to Economy, Effectiveness and Efficiency; 3M refers to Market, Management and Measurement",
+      "3E refers to Empathy, Ethics and Empowerment; 3M refers to Micro, Mezzo and Macro",
+      "3E refers to Evidence, Evaluation and Execution; 3M refers to Methods, Models and Manuals",
+      "3E and 3M are two names for the Four Cs of social work",
+      "管理主義 3E＝Economy、Effectiveness、Efficiency（績效準則）；3M＝Market、Management、Measurement（運作機制）。勿與 Micro/Mezzo/Macro 混淆。"],
+    ["numbers","Which set accurately lists the 'Four Cs' of social work discussed in Lecture 4?",
+      "Care, Cure, Change, Control",
+      "Client, Colleague, Community, Context",
+      "Content, Collaboration, Cost, Compliance",
+      "Competence, Confidentiality, Compassion, Control",
+      "Lecture 4 的社工 Four Cs 是 Care（照顧）、Cure（治療）、Change（改變）、Control（控制）。"],
+    ["numbers","In Lecture 7, 'Attitude, Knowledge, and Skills' (Sue & Sue, 2016) belong to which concept, as distinct from Howaldt et al.'s (2016) 'Content, Process, and Objective'?",
+      "Cultural sensitivity vs. Innovation in service delivery",
+      "Systems theory vs. Ecological perspective",
+      "Managerialism 3E vs. 3M",
+      "Burnout warning signs vs. Work-based learning",
+      "Sue & Sue (2016) 的 Attitude/Knowledge/Skills 是「文化敏感度」；Howaldt et al. (2016) 的 Content/Process/Objective 是「服務創新三面向」。"],
+    ["numbers","Which set consists of the 6 Practice Contexts in Lecture 4 (as distinct from the 6 work-based learning activities in Lecture 8)?",
+      "Client, Colleague, Agency, Profession, Society, Self",
+      "Shadowing, Modelling, Role-play, Case-study, Simulation, Critical incident analysis",
+      "Care, Cure, Change, Control, Casework, Community",
+      "Dignity, Justice, Potential, Knowledge, Relationships, Well-being",
+      "L4 六個實務脈絡是 Client、Colleague、Agency、Profession、Society、Self；Shadowing 等六項是 L8 的職場學習活動。"],
+    ["numbers","In the Conscious Competence Model (4 levels, Lecture 8), which progression from bottom to top is accurate?",
+      "Wrong Intuition → Wrong Analysis → Right Analysis → Right Intuition",
+      "Right Analysis → Wrong Analysis → Wrong Intuition → Right Intuition",
+      "Unconscious Competence → Conscious Competence → Conscious Incompetence → Unconscious Incompetence",
+      "Informal Learning → Formal Learning → On-the-job Experience → Burnout",
+      "意識能力金字塔由底至頂：Unconscious Incompetence（錯直覺）→ Conscious Incompetence（錯分析）→ Conscious Competence（對分析）→ Unconscious Competence（對直覺）。"],
+
+    // org (10)
+    ["org","Which statement accurately distinguishes SWRB, RSW, and Cap. 505?",
+      "SWRB is the statutory regulatory body, Cap. 505 is the governing ordinance, and RSW is an individual's registered status",
+      "Cap. 505 is the professional union, SWRB is the individual title, and RSW is the law",
+      "RSW regulates SWRB under HKSWA rules",
+      "SWRB and RSW are voluntary memberships with no legal basis",
+      "必須分清三者角色：SWRB（法定機構）、Cap. 505（《社會工作者註冊條例》法例）、RSW（個人註冊社工身分）。"],
+    ["org","How do HKSWA and HKSWGU differ from SWRB?",
+      "HKSWA is a professional association and HKSWGU is a trade union; neither grants statutory RSW registration",
+      "Both HKSWA and HKSWGU issue RSW licences in Hong Kong",
+      "HKSWA is the statutory regulator, while SWRB is a trade union",
+      "Joining HKSWGU automatically satisfies PCS requirements",
+      "HKSWA（專業協會）與 HKSWGU（工會）均非發牌監管機構，入會不等於成為註冊社工（RSW）。"],
+    ["org","What is the precise difference between PCS and PCF?",
+      "PCS sets SWRB standards for recognizing social work programmes, whereas PCF is a competency framework supporting development from generalist to specialist practice",
+      "PCS is for individual burnout prevention, whereas PCF is a US accreditation standard",
+      "PCS and PCF are identical statutory ordinances",
+      "PCF monitors university class sizes, whereas PCS regulates NGO salaries",
+      "極易混淆縮寫：PCS（Principles, Criteria and Standards）評審「院校課程」；PCF（Professional Competency Framework，L2）是社工「專業能力框架」。"],
+    ["org","Which statement about graduating from a PCS-recognized social work programme (e.g., CityU MSW) is correct?",
+      "It meets the recognized qualification requirement, but graduates must still apply individually to SWRB to become an RSW",
+      "Graduation automatically grants RSW status without any registration procedure",
+      "The list of recognized programmes never changes once approved",
+      "PCS compliance is optional for programmes seeking SWRB recognition",
+      "認可學歷名單會隨覆檢變動；畢業只代表符合學歷資格，不會自動成為 RSW，仍須向 SWRB 辦理個人註冊。"],
+    ["org","Regarding PCS editions discussed in class, which description is most accurate?",
+      "PCS 8 is the current edition; a future PCS 9 was mentioned in class as possibly adding national security elements",
+      "PCS 9 has been legally enforced in Hong Kong since 2016",
+      "PCS is issued by the US Council on Social Work Education (CSWE)",
+      "Hong Kong replaced PCS with the 2029 EPAS draft",
+      "現行適用版本是 PCS 第 8 版（PCS 8）；未來 PCS 9 加入國安元素屬課堂提及動向，作答須區分現行制度與未來趨勢。"],
+    ["org","How does US CSWE EPAS relate to Hong Kong social work education?",
+      "It influences international textbooks and curriculum debates (such as the 2029 draft controversy over ADEI/diversity), but Hong Kong programmes are legally monitored under SWRB's PCS",
+      "CSWE directly accredits and legally inspects all Hong Kong universities",
+      "EPAS replaces Hong Kong's Code of Practice for RSWs",
+      "Hong Kong students must pass US CSWE exams to register under Cap. 505",
+      "美國 CSWE EPAS 影響國際社工教育理念與教材，但香港院校的課程認可只受香港 SWRB 的 PCS 規管。"],
+    ["org","In Lecture 2's discussion of SWRB's Code of Practice and complaint statistics, what caution must students keep in mind?",
+      "A complaint received does not automatically equal a substantiated breach, and statistics must be read with their specific dates and scope",
+      "Every complaint received automatically proves professional misconduct",
+      "The Code of Practice only applies to trade union members",
+      "Older complaint figures can be cited as current 2026 rates without dates",
+      "講義數據須保留年份及統計範圍；收到投訴不等於投訴成立或證實違規。"],
+    ["org","What does FSA stand for in Hong Kong's welfare context (Lectures 4 & 7), and why is it discussed under innovation?",
+      "Funding and Service Agreement; fixed outputs and short-term accountability pressures may discourage uncertain innovative pilots",
+      "Family Support Association; it legally bans all innovative projects",
+      "Formal Supervision Assessment; it measures student fieldwork hours",
+      "Framework of Social Action; it replaces Biestek's 7 principles",
+      "FSA 是資助及服務協議。講義討論其固定指標與短期問責壓力可能削弱試行空間，但不可說 FSA 全面禁止創新。"],
+    ["org","In Lecture 7, what does ICCMW stand for, and what can the supplied 2006–2021 ethnic population table tell us about it?",
+      "Integrated Community Centre for Mental Wellness; the population table provides census counts/proportions but does NOT establish ICCMW utilisation rates",
+      "International Council of Casework and Mental Welfare; the table proves exact utilisation rates for every group",
+      "Internal Care Committee for Minority Workers; the table gives 2026 live headcounts",
+      "Integrated Child Care and Migration Wing; the table identifies each user's religion",
+      "ICCMW 是精神健康綜合社區中心；人口表只有 2006–2021 年各族裔人口數目及比例，不能推斷服務使用率或個人偏好。"],
+    ["org","Regarding the PCF slides in Lecture 2 and the intervention directions slide in Lecture 4, what should a careful student note?",
+      "Both slides contain count discrepancies (PCF says 'three' yet lists 4 domains; L4 directions say 4 yet list 3), which should be flagged rather than guessed",
+      "Students should invent a 4th intervention direction and claim it came from the professor",
+      "PCF has 7 domains identical to Biestek's principles",
+      "Both slides are identical copies of Cap. 505",
+      "兩處講義均存在數目矛盾／缺漏（L2 PCF 稱三卻列四；L4 介入方向稱四卻列三），溫習應如實標記待澄清，切忌自行杜撰。"],
+
+    // concepts (12)
+    ["concepts","How do 'Purposeful Expression of Feelings' and 'Controlled Emotional Involvement' differ in Biestek's framework?",
+      "The former focuses on the client's need to express feelings freely; the latter focuses on the worker's sensitive, disciplined response",
+      "Both describe the worker sharing personal trauma with the client",
+      "The former forbids negative emotions; the latter requires total emotional detachment",
+      "The former is an SWRB value; the latter is an International principle",
+      "「表」著眼於案主有目的的情感表達；「投」著眼於社工有意識、有節制的情感回應，兩者主體不同。"],
+    ["concepts","Which statement accurately reflects 'Acceptance' and 'Non-judgmental Attitude' in Biestek's principles?",
+      "Acceptance values the person without necessarily approving harmful behaviour; non-judgmental attitude avoids condemning the client while still allowing professional risk assessment",
+      "Acceptance means agreeing with everything the client does, including illegal acts",
+      "Non-judgmental attitude forbids social workers from making any clinical or risk assessment",
+      "Both principles mean the social worker cannot set professional boundaries",
+      "接納人不等於贊同不當行為；非批判態度是不給案主定罪標籤，但不排除專業評估與風險判斷。"],
+    ["concepts","According to Wilson's Formal vs. Informal knowledge diagram in Lecture 6, which classification is CORRECT?",
+      "Service users' and carers' perspectives belong to Formal knowledge, while 'not knowing' belongs to Informal knowledge",
+      "Service users' perspectives belong to Informal knowledge, while 'not knowing' belongs to Formal knowledge",
+      "Both belong exclusively to Humphrey's Performative knowledge",
+      "Wilson's categories map one-to-one onto Humphrey's 5 types",
+      "L6 必考陷阱！按講義圖表：service users' and carers' perspectives 屬 Formal；'not knowing' 屬 Informal；且不可與 Humphrey 五類硬作一對一對應。"],
+    ["concepts","In Lecture 5, how do the Ecological Perspective and Systems Theory differ in emphasis, and what is true about 'Equilibrium'?",
+      "Ecological focuses on person-in-environment transactions; Systems focuses on complexity and interrelationships, and equilibrium does NOT automatically mean healthy functioning",
+      "Equilibrium always guarantees a healthy, problem-free family",
+      "Ecological perspective ignores the environment and focuses only on biology",
+      "Systems theory only applies to macro-level government policy",
+      "生態觀點重人與環境互動；系統觀點重複雜性與互相關係；Equilibrium（平衡）只代表系統維持某種穩定狀態，不等於健康。"],
+    ["concepts","How do the Medical Model and Social Model of disability (Lecture 5) differ?",
+      "The medical model locates disability primarily in individual impairment/deficit, whereas the social model emphasizes disabling environmental and institutional barriers",
+      "The medical model focuses on policy advocacy, whereas the social model focuses on surgery",
+      "Both models argue that society creates zero barriers for people with impairments",
+      "The social model is another name for Managerialism 3M",
+      "醫療模式把焦點放在個人缺陷與治療；社會模式指出環境、態度與制度障礙才是造成殘疾處境的主因。"],
+    ["concepts","In Lecture 4, how do 'Methods', 'Intervention Directions', and 'Social Work Roles' relate?",
+      "Casework/Group/Community are methods; Preventive/Remedial/Developmental are directions; Broker/Advocate/Enabler are roles—they represent different analytical layers",
+      "Preventive, Remedial, and Developmental are the three main social work methods",
+      "Broker and Advocate are the only two intervention directions",
+      "Casework is always remedial and can never be preventive or developmental",
+      "方法（個案／小組／社區）、介入方向（預防／補救／發展）及社工角色（14 種補充角色）屬於不同分類層次，切勿混為一談。"],
+    ["concepts","According to Lecture 7, how does Evidence-Informed Practice (Forrester & Harwin, 2011) relate to EBSW and Self-Sensitive Practice?",
+      "Evidence-informed practice treats research as one consideration rather than the sole base, and is compatible with self-sensitive practice",
+      "Evidence-informed practice rejects all research evidence and relies purely on intuition",
+      "Self-sensitive practice contradicts evidence-informed practice and cannot be used with it",
+      "Lecture 7 defines EBSW as completely ignoring client preferences and practitioner expertise",
+      "講義中 EBSW 已包含專長與偏好；Evidence-Informed 強調證據是「其中一項考慮」；Self-Sensitive 反思自身對證據的偏向，與證據知情實務兼容互補。"],
+    ["concepts","In Lecture 7's Factors × Results 4-cell matrix, if the target factor DOES change as expected, but the desired result does NOT change, what does the matrix indicate?",
+      "Problem in Theory",
+      "Intervention fails to change factor",
+      "Objective achieved but reasons unknown",
+      "Theory supported and Objective achieved",
+      "右上格：預期因素已變（Changed），但目標結果沒變（No change）→ Problem in Theory（提示檢視背後理論假設）。"],
+    ["concepts","In Lecture 7's Factors × Results matrix, why should 'Theory supported and Objective achieved' still be interpreted cautiously in research?",
+      "Simultaneous improvement aligns with the theory, but a simple before-and-after observation does not conclusively prove causation",
+      "Because theories can never be tested by evidence",
+      "Because 'Objective achieved' means the factor did not change",
+      "Because evaluation is only needed when an intervention fails",
+      "考試先記講義四格字眼，但研究方法上須明白「支持理論」不等於「已證明因果關係」，仍須考慮其他干擾變項與設計。"],
+    ["concepts","In Lecture 7's innovation diagram (Howaldt et al., 2016), why can the word 'process' be a trap?",
+      "'New processes' as a deliverable can sit under Content, whereas Process in the diagram specifically refers to opening innovation via co-creation, user involvement, and collaboration",
+      "Because the diagram does not include a Process dimension",
+      "Because Process only means filling out FSA financial forms",
+      "Because Content, Process, and Objective are completely unrelated",
+      "字眼陷阱：Content 裡有提到 new processes（新流程），但圖中三大面向之一的 Process 專指「透過共創、使用者參與及跨界協作推動創新的過程」。"],
+    ["concepts","How do Revans' (1980) L ≥ C and the formula L = P + Q (Lecture 8) complement each other?",
+      "L ≥ C stresses that learning speed must match or exceed environmental change; L = P + Q shows that learning combines expert programmed knowledge (P) with your own questioning insight (Q)",
+      "L ≥ C means caseloads must exceed learning; L = P + Q means policies override questions",
+      "P stands for personal intuition and Q stands for textbook answers",
+      "Both formulas state that formal classroom training accounts for 70% of learning",
+      "兩條公式各有焦點：L ≥ C 談「學習速度 vs 改變速度」；L = P + Q 談「學習組成＝專家知識 P＋自己提問 Q」。70% 在職經驗是 721 模型。"],
+    ["concepts","In the '721' Model for Learning (Lecture 8), how are 70%, 20%, and 10% allocated?",
+      "70% On-the-job experience, 20% Informal learning (e.g., developmental relationships), 10% Formal learning (e.g., coursework and training)",
+      "70% Formal coursework, 20% On-the-job experience, 10% Informal learning",
+      "70% Informal relationships, 20% Formal exams, 10% Shadowing",
+      "70% Policy advocacy, 20% Casework, 10% Group work",
+      "721 模型比例：70% 在職經驗（具挑戰性任務）、20% 非正式學習（促進發展的人際關係）、10% 正式學習（課堂與培訓）。"],
+
+    // traps (6)
+    ["traps","In Lecture 7's 'Support For Carers Project', frontline property management personnel are trained to identify and assist needy older people and carers. Why is 'Mezzo' a reasonable primary classification for this training component?",
+      "Because the primary target of the training component is organizational/staff capacity building, rather than direct individual therapy alone",
+      "Because any project that eventually helps older people must always be classified as Micro",
+      "Because property management staff are government legislators (Macro)",
+      "Because social work levels never overlap in generalist practice",
+      "L5＋L7 跨課整合：判斷 Micro/Mezzo/Macro 須看「主要改變對象與目標」。培訓物業管理團隊屬組織／群體能力建構（偏 Mezzo），不因最終受惠者是長者就機械歸為 Micro。"],
+    ["traps","A social worker realizes she only searches for studies supporting CBT because she personally prefers it, so she deliberately reviews opposing evidence as well. Which combination of concepts from Lecture 7 is best illustrated?",
+      "Self-sensitive practice integrated with evidence-informed practice",
+      "Unconscious incompetence and wrong intuition",
+      "Cultural stereotyping and managerialism 3M",
+      "Rejection of all scientific evidence",
+      "察覺自身偏好如何影響證據選擇，並謙卑檢視相反證據，正是 Self-sensitive practice 與 Evidence-informed practice 的結合。"],
+    ["traps","A newly registered social worker realizes during supervision that her initial family assessment missed key systemic dynamics, and she actively reflects using 'What happened? → Thinking/feeling? → Good/bad? → Alternatives? → Next time?'. Which two Lecture 8 frameworks are shown?",
+      "Conscious Incompetence (moving beyond wrong intuition) and the 5-stage Reflective Cycle",
+      "Unconscious Competence and the 721 Formal Learning stage",
+      "Burnout warning signs and Managerialism 3E",
+      "Biestek's Confidentiality and Cap. 505 enforcement",
+      "察覺自己不足（「學然後知不足」）屬 Conscious Incompetence；依序問五個反思問題對應 Lecture 8 的 5 步版 Reflective Cycle。"],
+    ["traps","A worker notices low mental health service uptake among an ethnic minority community and immediately concludes, 'Their culture does not believe in mental health.' Which Lecture 7 error is being made?",
+      "Stereotyping by inferring individual attitudes solely from group ethnicity instead of assessing diverse experiences and access barriers",
+      "Applying Sue & Sue's cultural sensitivity skills appropriately",
+      "Accurately reading the 2021 Hong Kong ethnic population table",
+      "Demonstrating co-creation in service innovation",
+      "不能以族裔標籤直接推斷整個群體的態度或需要；文化敏感度要求覺察偏見（Attitude）並作個別及障礙評估。"],
+    ["traps","An agency launches an AI chatbot and claims the project is automatically 'innovative and effective' because it uses new technology and had 5,000 clicks. Which cross-lecture critique (L4 & L7) is most accurate?",
+      "New technology is neither automatic proof of innovation nor effectiveness; clicks are an output rather than evidence of meaningful user outcomes or changed social interactions",
+      "Using technology automatically guarantees innovation under Afrouz & Lucas (2023)",
+      "5,000 clicks proves both Effectiveness and Economy under 3E",
+      "Traditional methods are always inferior to digital tools",
+      "L4（產出 vs 效能）＋L7（新不一定較好、科技不等於創新或成效）：點擊次數只是產出，創新重點在於改變互動以回應需要，並須評估實質成效。"],
+    ["traps","A Hong Kong MSW student says: 'Since I am studying a CityU MSW recognized under PCS 8, I am already an RSW once I join HKSWA, and I must also follow US CSWE EPAS legally.' How many misconceptions are in this statement?",
+      "Three: PCS recognition does not grant automatic RSW status, HKSWA membership is not registration, and US CSWE EPAS has no statutory jurisdiction in Hong Kong",
+      "Zero: all three claims are legally accurate in Hong Kong",
+      "One: only the HKSWA part is incorrect",
+      "Two: CityU MSW is legally regulated by US CSWE EPAS",
+      "三個概念全錯：①修畢 PCS 認可課程須另行向 SWRB 申請 RSW；②HKSWA 是專業協會，入會非註冊；③香港院校受 SWRB 的 PCS 規管，不受美國 CSWE EPAS 法律管轄。"]
+  ];
+
+  function makeQuestions(){
+    return RAW.map((r,i)=>{
+      const id=i+1;
+      const entries=[r[2],r[3],r[4],r[5]].map((text,j)=>({text,right:j===0}));
+      let seed=(987653+id*7907)>>>0;
+      function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+      for(let n=entries.length-1;n>0;n--){
+        const j=Math.floor(rnd()*(n+1));[entries[n],entries[j]]=[entries[j],entries[n]];
+      }
+      return {id,topic:r[0],q:r[1],options:entries.map(x=>x.text),
+        answer:entries.findIndex(x=>x.right),explanation:r[6]};
+    });
+  }
+
+  const QUESTIONS=makeQuestions();
+  if(QUESTIONS.length!==40)throw new Error("Expected 40 questions.");
+  const KEY="ss5117_master_summary_40_v1";
+  let state={answers:{},large:false,last:1};
+  let storageOK=true;
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(saved&&typeof saved==="object"){
+      state.large=!!saved.large;
+      if(Number.isInteger(saved.last))state.last=saved.last;
+      QUESTIONS.forEach(q=>{
+        const v=saved.answers&&saved.answers[q.id];
+        if(Number.isInteger(v)&&v>=0&&v<4)state.answers[q.id]=v;
+      });
+    }
+  }catch(e){storageOK=false;}
+
+  let active=[],position=0;
+  const has=q=>Object.prototype.hasOwnProperty.call(state.answers,q.id);
+  const wrong=q=>has(q)&&state.answers[q.id]!==q.answer;
+  function el(tag,text,cls){
+    const e=document.createElement(tag);
+    if(text!==undefined)e.textContent=text;
+    if(cls)e.className=cls;
+    return e;
+  }
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;}
+    catch(e){storageOK=false;}
+    $("saveStatus").textContent=storageOK
+      ?"本機瀏覽器已自動儲存進度，不跨裝置同步。"
+      :"瀏覽器無法儲存；仍可作答，建議匯出紀錄。";
+  }
+  function total(qs){
+    const a=qs.filter(has).length,w=qs.filter(wrong).length;
+    return {total:qs.length,answered:a,correct:a-w,wrong:w};
+  }
+  function updateStats(){
+    const t=total(QUESTIONS);
+    $("answered").textContent=t.answered+"/40";
+    $("correct").textContent=t.correct;
+    $("wrong").textContent=t.wrong;
+    $("accuracy").textContent=t.answered?Math.round(t.correct/t.answered*100)+"%":"—";
+    const done=active.filter(has).length;
+    $("progress").max=Math.max(active.length,1);
+    $("progress").value=done;
+    $("scopeText").textContent="目前範圍 "+active.length+"題 · 已答 "+done+"題 · 未答 "+(active.length-done)+"題";
+  }
+  function showView(view,changeHash=true){
+    if(!["compare","overview","practice","records"].includes(view))view="compare";
+    ["compare","overview","practice","records"].forEach(id=>$(id).hidden=id!==view);
+    document.querySelectorAll(".tab").forEach(b=>{
+      const on=b.dataset.view===view;
+      b.classList.toggle("active",on);
+      b.setAttribute("aria-pressed",String(on));
+    });
+    if(view==="records")renderRecords();
+    if(changeHash&&location.hash!=="#"+view){
+      try{history.replaceState(null,"","#"+view);}catch(e){}
+    }
+  }
+  function buildScope(shuffle=false,resume=false){
+    const topic=$("topic").value,scope=$("scope").value;
+    active=QUESTIONS.filter(q=>(topic==="all"||q.topic===topic)&&
+      (scope==="all"||(scope==="unanswered"&&!has(q))||(scope==="wrong"&&wrong(q))));
+    if(shuffle){
+      for(let i=active.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));[active[i],active[j]]=[active[j],active[i]];
+      }
+    }
+    position=resume?Math.max(0,active.findIndex(q=>q.id===state.last)):0;
+    renderQuestion();
+  }
+  function renderQuestion(){
+    updateStats();
+    const card=$("questionCard");
+    card.replaceChildren();
+    if(!active.length){
+      card.append(el("h2","沒有符合條件的題目"),el("p","請調整專攻類別或範圍。","muted"));
+      const b=el("button","顯示全部40題","primary");
+      b.onclick=()=>{$("topic").value="all";$("scope").value="all";buildScope();};
+      card.append(b);return;
+    }
+    position=Math.min(Math.max(position,0),active.length-1);
+    const q=active[position];
+    state.last=q.id;save();
+    card.append(el("span",TOPICS[q.topic].split("｜")[0],"badge"));
+    card.append(el("span","範圍 "+(position+1)+"/"+active.length+" · 題庫 #"+q.id,"badge"));
+    const h=el("h2",q.q,"question");h.id="questionHeading";card.append(h);
+    const group=el("div",undefined,"options");
+    group.setAttribute("role","group");group.setAttribute("aria-labelledby","questionHeading");
+    q.options.forEach((text,i)=>{
+      const b=el("button",undefined,"option");
+      b.append(el("span","ABCD"[i],"letter"),el("span",text));
+      if(has(q)){
+        b.disabled=true;
+        if(i===q.answer)b.classList.add("correct");
+        if(i===state.answers[q.id])b.classList.add("selected");
+        if(i===state.answers[q.id]&&i!==q.answer)b.classList.add("wrong");
+      }
+      b.onclick=()=>{state.answers[q.id]=i;save();renderQuestion();};
+      group.append(b);
+    });
+    card.append(group);
+    const feedback=el("div");feedback.setAttribute("aria-live","polite");
+    if(has(q)){
+      const good=state.answers[q.id]===q.answer;
+      feedback.className="feedback "+(good?"good":"bad");
+      feedback.append(el("strong",good?"✓ 答對了":"✗ 此題答錯"));
+      feedback.append(el("p","Correct answer: "+"ABCD"[q.answer]+". "+q.options[q.answer]));
+      feedback.append(el("strong","中文解說"),el("p",q.explanation));
+      const retry=el("button","重新作答此題");
+      retry.onclick=()=>{delete state.answers[q.id];save();renderQuestion();};
+      feedback.append(retry);
+    }else{
+      feedback.append(el("p","Choose the best answer. 作答後顯示繁體中文解說。","small muted"));
+    }
+    card.append(feedback);
+    const nav=el("div",undefined,"navigation");
+    const previous=el("button","← 上一題");previous.disabled=position===0;
+    previous.onclick=()=>{position--;renderQuestion();focusQuestion();};
+    const next=el("button",position===active.length-1?"查看紀錄":"下一題 →","primary");
+    next.onclick=()=>{
+      if(position===active.length-1){showView("records");window.scrollTo({top:0,behavior:"smooth"});}
+      else{position++;renderQuestion();focusQuestion();}
+    };
+    nav.append(previous,next);card.append(nav);
+  }
+  function focusQuestion(){
+    const h=$("questionHeading");
+    if(h){h.tabIndex=-1;h.focus({preventScroll:true});$("questionCard").scrollIntoView({behavior:"smooth",block:"start"});}
+  }
+  function startPractice(topic="all"){
+    $("topic").value=topic;$("scope").value="all";showView("practice");buildScope();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  function renderRecords(){
+    const summary=$("recordSummary");summary.replaceChildren();
+    const all=total(QUESTIONS);
+    summary.append(el("p","全部40題：已答 "+all.answered+" · 答對 "+all.correct+" · 答錯 "+all.wrong+" · 未答 "+(all.total-all.answered)));
+    Object.entries(TOPICS).forEach(([key,name])=>{
+      const t=total(QUESTIONS.filter(q=>q.topic===key));
+      summary.append(el("p",name+"：已答 "+t.answered+"/"+t.total+"，目前答錯 "+t.wrong+"題。","small"));
+    });
+    const list=$("wrongList");list.replaceChildren();
+    const ws=QUESTIONS.filter(wrong);
+    if(!ws.length){list.append(el("p","目前沒有錯題，或尚未作答。","muted"));return;}
+    ws.forEach(q=>{
+      const item=el("div",undefined,"review");
+      item.append(el("strong","#"+q.id+" · "+TOPICS[q.topic].split("｜")[0]),el("p",q.q));
+      item.append(el("p","你的答案："+"ABCD"[state.answers[q.id]]+". "+q.options[state.answers[q.id]],"small"));
+      item.append(el("p","正確答案："+"ABCD"[q.answer]+". "+q.options[q.answer],"small"));
+      const b=el("button","查看此題及解說");
+      b.onclick=()=>{
+        $("topic").value="all";$("scope").value="all";active=QUESTIONS.slice();position=q.id-1;
+        showView("practice");renderQuestion();focusQuestion();
+      };
+      item.append(b);list.append(item);
+    });
+  }
+  function renderOverview(){
+    OVERVIEW.forEach((sec,i)=>{
+      const d=el("details");
+      d.dataset.search=(sec[0]+" "+sec[1].flat().join(" ")).toLowerCase();
+      if(i===0)d.open=true;
+      d.append(el("summary",sec[0]));
+      const c=el("div");
+      sec[1].forEach(([en,zh])=>c.append(el("p",en,"en"),el("p",zh,"zh")));
+      d.append(c);
+      $("overviewList").append(d);
+    });
+  }
+  function filterOverview(q){
+    const needle=q.trim().toLowerCase();
+    $("overviewList").querySelectorAll("details").forEach(d=>{
+      d.hidden=!d.dataset.search.includes(needle);
+      if(needle&&!d.hidden)d.open=true;
+    });
+  }
+  function expandAll(){$("overviewList").querySelectorAll("details").forEach(d=>{if(!d.hidden)d.open=true;});}
+  function collapseAll(){$("overviewList").querySelectorAll("details").forEach(d=>d.open=false);}
+  function applyFont(){
+    document.body.classList.toggle("large",state.large);
+    $("fontBtn").setAttribute("aria-pressed",String(state.large));
+    $("fontBtn").textContent=state.large?"恢復正常字體":"大字模式";
+  }
+
+  [["all","全部40題"],...Object.entries(TOPICS)].forEach(([v,n])=>{
+    const o=el("option",n);o.value=v;$("topic").append(o);
+  });
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+  $("topic").onchange=()=>buildScope();
+  $("scope").onchange=()=>buildScope();
+  $("shuffle").onclick=()=>buildScope(true);
+  $("ordered").onclick=()=>buildScope(false);
+  $("refresh").onclick=()=>buildScope(false);
+  $("fontBtn").onclick=()=>{state.large=!state.large;applyFont();save();};
+  $("overviewSearch").oninput=()=>filterOverview($("overviewSearch").value);
+  $("reviewWrong").onclick=()=>{
+    $("topic").value="all";$("scope").value="wrong";showView("practice");buildScope();focusQuestion();
+  };
+  $("reset").onclick=()=>{
+    if(!confirm("確定清除全部40題作答紀錄？此操作無法復原。"))return;
+    state.answers={};state.last=1;save();$("topic").value="all";$("scope").value="all";buildScope();renderRecords();
+  };
+  $("export").onclick=()=>{
+    const data={quiz:"SS5117 Master Summary",version:"v1",exportedAt:new Date().toISOString(),summary:total(QUESTIONS),
+      records:QUESTIONS.filter(has).map(q=>({
+        id:q.id,topic:TOPICS[q.topic],question:q.q,
+        selected:"ABCD"[state.answers[q.id]],selectedText:q.options[state.answers[q.id]],
+        correctAnswer:"ABCD"[q.answer],correctText:q.options[q.answer],
+        isCorrect:state.answers[q.id]===q.answer,explanation:q.explanation
+      }))};
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download="SS5117-Master-Summary-records.json";document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  };
+  window.addEventListener("hashchange",()=>showView(location.hash.slice(1),false));
+  renderOverview();applyFont();buildScope(false,true);showView(location.hash.slice(1)||"compare",false);
+  </script>
+  </body>
+  </html>
